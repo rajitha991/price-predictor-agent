@@ -1,0 +1,38 @@
+{
+  "group": "natural_gas",
+  "version": 1,
+  "seed_hash": "5d9e66ca7e",
+  "news_tickers": [
+    "EQT",
+    "EXE",
+    "LNG",
+    "AR"
+  ],
+  "news_focus": [
+    "EIA weekly natural gas storage report (Thursdays 10:30 AM ET) - actual versus consensus",
+    "US weather forecasts (heating/cooling degree days, cold snaps, heat waves, hurricanes in the Gulf)",
+    "LNG export terminal outages or restarts (Freeport, Sabine Pass, Corpus Christi) and feed-gas flows",
+    "US dry gas production and pipeline maintenance"
+  ],
+  "sentiment_sources": [
+    "Henry Hub front-month futures (NG=F) overnight move",
+    "European (TTF) and Asian (JKM) gas prices",
+    "Commitments of Traders positioning in natural gas",
+    "weather-model changes (GFS and European models) reported by energy news"
+  ],
+  "news_rules": "Natural gas reacts most to weather-model shifts and the weekly storage number. Note when the futures contract rolls.",
+  "sentiment_rules": "The overnight futures move is the strongest signal for the 6 AM run.",
+  "calibration": {
+    "BOIL": {
+      "width_multiplier": 1.0,
+      "llm_shift_cap": 0.5
+    }
+  },
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-10-08T08:46-04:00",
+      "note": "created from config.yaml"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+slot_id,ticker,created_at,session,target_time,price,price_source,low,high,mid,direction,confidence,news_score,sentiment_score,news_summary,sentiment_summary,reasoning,strategy_version,status,actual,hit,direction_ok,error_pct,validated_at
+2026-10-08-AM-test,SOXL,2026-10-08T08:46-04:00,AM,2026-10-08T20:46-04:00,149.60,yahoo-1m,136.56,162.64,149.03,down,0.50,,,,,AI step unavailable - statistical band only.,1,test,,,,,
+2026-10-08-AM-test,SOXS,2026-10-08T08:46-04:00,AM,2026-10-08T20:46-04:00,32.40,yahoo-1m,29.59,34.89,32.13,down,0.50,,,,,AI step unavailable - statistical band only.,1,test,,,,,
+2026-10-08-AM-test,BOIL,2026-10-08T08:46-04:00,AM,2026-10-08T20:46-04:00,22.69,yahoo-1m,21.45,23.88,22.63,down,0.50,,,,,AI step unavailable - statistical band only.,1,test,,,,,
+2026-10-08-AM-test,BTC,2026-10-08T08:46-04:00,AM,2026-10-08T20:46-04:00,36.32,yahoo-1m,35.55,37.16,36.35,up,0.50,,,,,AI step unavailable - statistical band only.,1,test,,,,,
+2026-10-08-AM-test,AGQ,2026-10-08T08:46-04:00,AM,2026-10-08T20:46-04:00,63.21,yahoo-1m,59.67,66.41,62.95,down,0.50,,,,,AI step unavailable - statistical band only.,1,test,,,,,

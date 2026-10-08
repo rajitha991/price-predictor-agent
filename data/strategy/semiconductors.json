@@ -1,0 +1,49 @@
+{
+  "group": "semiconductors",
+  "version": 1,
+  "seed_hash": "0ff098314e",
+  "news_tickers": [
+    "NVDA",
+    "AMD",
+    "AVGO",
+    "TSM",
+    "MU",
+    "ASML",
+    "AMAT",
+    "LRCX",
+    "INTC",
+    "QCOM"
+  ],
+  "news_focus": [
+    "earnings, guidance or pre-announcements from large semiconductor companies",
+    "US export controls, tariffs, China/Taiwan policy affecting chips",
+    "AI data-centre capex news (hyperscalers, OpenAI, sovereign AI deals)",
+    "US macro releases (CPI, PCE, jobs, FOMC, Fed speakers) and Treasury yields"
+  ],
+  "sentiment_sources": [
+    "Nasdaq-100 and S&P 500 futures direction",
+    "Philadelphia Semiconductor Index (SOX) and SMH in the previous session",
+    "VIX level and change",
+    "Asian semiconductor stocks overnight (TSMC, Tokyo Electron, SK Hynix, Samsung)",
+    "retail and analyst tone on social media and financial news about chip stocks"
+  ],
+  "news_rules": "Weight confirmed, scheduled events above rumours. Ignore news older than 12 hours unless it is still moving prices.",
+  "sentiment_rules": "Futures and Asian chip stocks matter most for the 6 AM run; after-hours earnings reactions matter most for the 6 PM run.",
+  "calibration": {
+    "SOXL": {
+      "width_multiplier": 1.0,
+      "llm_shift_cap": 0.5
+    },
+    "SOXS": {
+      "width_multiplier": 1.0,
+      "llm_shift_cap": 0.5
+    }
+  },
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-10-08T08:46-04:00",
+      "note": "created from config.yaml"
+    }
+  ]
+}
