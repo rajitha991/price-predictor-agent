@@ -133,19 +133,14 @@ groups:
 # -----------------------------------------------------------------------------
 # Email report sent as the last step of every run.
 # The sender account and its app password are GitHub Secrets (SMTP_USERNAME,
-# SMTP_PASSWORD).
-# RECIPIENTS: while this repository is PUBLIC, keep addresses out of this file
-# and put them in the GitHub Secret EMAIL_TO, comma-separated, e.g.
-#     you@gmail.com,someone@yahoo.com
-# EMAIL_TO always wins. If you make the repository private you may list them
-# here instead, one per line:
-#   to:
-#     - you@gmail.com
-#     - someone@yahoo.com
+# SMTP_PASSWORD). Recipients are listed below - add or remove lines any time.
+# (Optional: a GitHub Secret named EMAIL_TO, comma-separated, overrides this list.)
 # -----------------------------------------------------------------------------
 email:
   enabled: true
-  to: []
+  to:
+    - rajitha.ammu@gmail.com
+    - nc_rohith@yahoo.com
   subject_prefix: "[Price Predictor]"
   smtp_host: smtp.gmail.com   # Gmail. For Yahoo Mail use smtp.mail.yahoo.com
   smtp_port: 465              # 465 = SSL. Use 587 for STARTTLS servers.

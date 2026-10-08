@@ -54,6 +54,7 @@ def env(tmp_path, monkeypatch):
 def test_config_has_five_etfs():
     cfg = load_config()
     assert [t["symbol"] for t in cfg["tickers"]] == ["SOXL", "SOXS", "BOIL", "BTC", "AGQ"]
+    assert len(cfg["email"]["to"]) == 2
 
 
 def test_email_to_secret_overrides_config(monkeypatch):

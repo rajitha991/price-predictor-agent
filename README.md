@@ -132,11 +132,8 @@ Steps 1–4 take about 20 minutes. Until `GEMINI_API_KEY` is set, scheduled runs
 "GEMINI_API_KEY is not set yet - skipping this run" and stop without recording anything, so
 it is safe to leave the schedule on while you gather the keys.
 
-- [ ] **1. Make the repository private (recommended).** The prediction log and strategy files
-      are committed to this repository, so anyone can read them while it is public.
-      *Settings → General → Danger Zone → Change repository visibility → Private.*
-      (Either way works; GitHub Actions is free for both. If you stay public, keep email
-      addresses in the `EMAIL_TO` secret, not in `config.yaml`.)
+- [x] **1. Keep the repository private.** The prediction log, strategy files and email
+      recipients are committed here. (Done.)
 - [ ] **2. Allow the agent to save its log.** *Settings → Actions → General → Workflow
       permissions →* **Read and write permissions** *→ Save.*
 - [ ] **3. Create the keys** (section 4) and add each one under
@@ -162,7 +159,7 @@ Keys are **never** stored in files in this repository. On GitHub they live in
 | `GEMINI_API_KEY` | **Required** | The AI brain (research + prediction) | [aistudio.google.com](https://aistudio.google.com) → **Get API key** → **Create API key**. Do **not** add billing — without billing you can never be charged. |
 | `SMTP_USERNAME` | Required for email | The email address that **sends** the report | Use a Gmail account you own. |
 | `SMTP_PASSWORD` | Required for email | An **app password** for that account (not its normal password) | Turn on 2-Step Verification, then create one at [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords) (name it "Price predictor"). Paste the 16 characters without spaces. |
-| `EMAIL_TO` | Required for email while public | Recipients, comma-separated, e.g. `me@gmail.com,partner@yahoo.com` | — |
+| `EMAIL_TO` | Optional | Overrides the recipients in `config.yaml`, comma-separated | — |
 | `FINNHUB_API_KEY` | Recommended | Backup prices + company headlines | [finnhub.io](https://finnhub.io) → sign up → key on the dashboard |
 | `ALPHAVANTAGE_API_KEY` | Optional | News-sentiment scores | [alphavantage.co/support/#api-key](https://www.alphavantage.co/support/#api-key) |
 | `GROQ_API_KEY` | Optional | Backup AI for the prediction step if Gemini is rate-limited | [console.groq.com/keys](https://console.groq.com/keys) |
@@ -202,8 +199,9 @@ tickers:
 
 ### Change email recipients
 
-Update the `EMAIL_TO` secret (it wins), or — in a private repository — list addresses under
-`email.to`. Turn emails off with `email.enabled: false`.
+Edit the list under `email.to` in `config.yaml` (one address per line). A secret named
+`EMAIL_TO` (comma-separated) overrides the list if set. Turn emails off with
+`email.enabled: false`.
 
 ### Change the schedule
 
@@ -297,9 +295,9 @@ day; results are marked `test`, are not scored, and do not affect accuracy.
 
 ### 6.7 Keep-alive
 
-GitHub pauses schedules in **public** repositories after 60 days without commits. The agent
-commits its log every run, so this only matters if runs stop for two months; re-enable under
-*Actions → Price predictor → Enable workflow*.
+GitHub pauses scheduled workflows in *public* repositories after 60 days without activity. This
+repository is private, and the agent commits its log every run anyway. If runs ever stop,
+re-enable under *Actions → Price predictor → Enable workflow*.
 
 ---
 
@@ -330,7 +328,7 @@ that run's email.
 | Gemini, reasoning calls | 1 (+1 per group being improved) | 2–10 | Flash / Flash-Lite are free |
 | Finnhub | ~20 | ~40 | ~60 calls per minute |
 | Alpha Vantage | 4 | 8 | 25 per day |
-| GitHub Actions | ~3–5 min | ~10 min | Free for public repos; private repos get a monthly free-minutes allowance far above this |
+| GitHub Actions | ~3–5 min | ~10 min (~200 min/month) | Private repos on GitHub Free include 2,000 minutes/month |
 
 On the free tier Google may use prompts to improve its products. The agent only sends public
 market information — never put personal details into `config.yaml` descriptions or prompts.
@@ -343,7 +341,7 @@ market information — never put personal details into `config.yaml` description
 |--------------|-------------|-----|
 | Run log says "GEMINI_API_KEY is not set yet - skipping this run" | Secret missing or misnamed | Add `GEMINI_API_KEY` exactly (section 4) |
 | `429` / `RESOURCE_EXHAUSTED` in the log | Gemini free limit hit | Agent retries and switches model; if it persists, check AI Studio limits, reorder `llm.search_models`, add `GROQ_API_KEY` |
-| "email skipped: SMTP_USERNAME / SMTP_PASSWORD secrets or recipients missing" | Email secrets or `EMAIL_TO` missing | Add them (section 4) |
+| "email skipped: SMTP_USERNAME / SMTP_PASSWORD secrets or recipients missing" | Email secrets missing, or `email.to` empty | Add the secrets (section 4) / recipients (section 5) |
 | `SMTPAuthenticationError` | Normal password used, or 2-Step Verification off | Create an **app password** and use that |
 | "Outside the 6 AM / 6 PM windows" | The duplicate cron line, or a manual run without test mode | Normal. Tick **Test run now** for tests |
 | "already done for all ETFs" | A second trigger for the same slot | Normal |
