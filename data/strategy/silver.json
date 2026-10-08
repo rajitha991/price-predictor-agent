@@ -1,11 +1,24 @@
 {
   "group": "silver",
-  "version": 1,
-  "seed_hash": "e806c6b4b4",
+  "version": 2,
+  "seed_hash": "d4efc01e46",
+  "news_queries": [
+    "silver price",
+    "gold price Fed rate",
+    "US dollar Treasury yields"
+  ],
   "news_tickers": [
     "PAAS",
     "WPM",
     "HL"
+  ],
+  "market_indicators": [
+    "SI=F",
+    "GC=F",
+    "HG=F",
+    "DX-Y.NYB",
+    "^TNX",
+    "NQ=F"
   ],
   "news_focus": [
     "US dollar index and real Treasury yields",
@@ -13,14 +26,8 @@
     "gold price moves and central-bank buying",
     "industrial demand (solar panels, electronics), China data, mine supply"
   ],
-  "sentiment_sources": [
-    "silver futures (SI=F) and gold futures overnight move",
-    "US dollar index (DXY) direction",
-    "Commitments of Traders positioning in silver",
-    "precious-metals tone in financial news and social media"
-  ],
   "news_rules": "Silver follows gold and the dollar most days; industrial news matters on slower days.",
-  "sentiment_rules": "The overnight futures move is the strongest signal for the 6 AM run.",
+  "sentiment_rules": "The overnight SI=F futures move is the strongest signal for the 6 AM run; a rising dollar (DX-Y.NYB) or yields (^TNX) is bearish.",
   "calibration": {
     "AGQ": {
       "width_multiplier": 1.0,
@@ -32,6 +39,11 @@
       "version": 1,
       "date": "2026-10-08T08:46-04:00",
       "note": "created from config.yaml"
+    },
+    {
+      "version": 2,
+      "date": "2026-10-08T09:05-04:00",
+      "note": "re-seeded because config.yaml changed"
     }
   ]
 }

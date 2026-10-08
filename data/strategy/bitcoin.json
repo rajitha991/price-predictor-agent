@@ -1,23 +1,30 @@
 {
   "group": "bitcoin",
-  "version": 1,
-  "seed_hash": "bf69d287cd",
+  "version": 2,
+  "seed_hash": "0bba5ee43f",
+  "news_queries": [
+    "bitcoin price",
+    "bitcoin ETF inflows OR outflows",
+    "crypto regulation SEC OR CFTC OR Congress"
+  ],
   "news_tickers": [
     "COIN",
     "MSTR",
     "HOOD"
   ],
+  "market_indicators": [
+    "BTC-USD",
+    "ETH-USD",
+    "COIN",
+    "MSTR",
+    "NQ=F",
+    "DX-Y.NYB"
+  ],
   "news_focus": [
-    "spot bitcoin ETF flows (inflows/outflows of IBIT, FBTC, GBTC, BTC)",
-    "crypto regulation and enforcement (SEC, CFTC, Congress), exchange incidents or hacks",
+    "spot bitcoin ETF flows (IBIT, FBTC, GBTC, BTC)",
+    "crypto regulation and enforcement, exchange incidents or hacks",
     "US macro and Fed liquidity, US dollar strength",
     "large liquidations, whale or treasury-company purchases or sales"
-  ],
-  "sentiment_sources": [
-    "bitcoin spot price (BTC-USD) over the past 12 hours - it trades 24/7",
-    "perpetual futures funding rates and open interest",
-    "Crypto Fear and Greed Index",
-    "Nasdaq futures (risk-on / risk-off)"
   ],
   "news_rules": "Because bitcoin trades around the clock, most news is already in the BTC-USD price; focus on what is scheduled next.",
   "sentiment_rules": "The ETF gaps toward the BTC-USD move made while US markets were closed.",
@@ -32,6 +39,11 @@
       "version": 1,
       "date": "2026-10-08T08:46-04:00",
       "note": "created from config.yaml"
+    },
+    {
+      "version": 2,
+      "date": "2026-10-08T09:05-04:00",
+      "note": "re-seeded because config.yaml changed"
     }
   ]
 }
