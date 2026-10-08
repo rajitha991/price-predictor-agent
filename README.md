@@ -6,7 +6,8 @@ accuracy drops, and emails a report after every run.
 
 - **Runs:** about 6 AM and 6 PM US Eastern, Monday to Friday, on GitHub Actions (free).
 - **ETFs:** set in [`config.yaml`](config.yaml). Starts with SOXL, SOXS, BOIL, BTC, AGQ.
-- **Brain:** Google Gemini (free tier from Google AI Studio) with Google Search grounding.
+- **Brain:** Google Gemini (free tier from Google AI Studio), fed with evidence the agent
+  gathers from free news and market-data feeds.
 - **Cost:** $0. No server, and your computer can be off.
 
 > **Not financial advice.** This is a forecasting experiment. Leveraged and inverse ETFs
@@ -37,11 +38,11 @@ accuracy drops, and emails a report after every run.
 | # | Step | What the agent does |
 |---|------|---------------------|
 | Gate | Time check | Skips weekends, anything outside the 6 AM / 6 PM windows, ETFs already done this slot, and ETFs whose last trade is stale (market holiday). |
-| 1 | **Price** | Latest trade for each ETF *including pre-market (6 AM run) and after-hours (6 PM run)*: Yahoo Finance 1-minute bars, then Finnhub, then a Gemini web search as last resort. |
+| 1 | **Price** | Latest trade for each ETF *including pre-market (6 AM run) and after-hours (6 PM run)*: Yahoo Finance 1-minute bars, then Finnhub. |
 | 0 | **Validate** | Scores the previous prediction for each ETF against that price: hit/miss, direction right/wrong, error %. Computes rolling accuracy (last 20). |
 | ↻ | **Self-improve** | If an ETF's rolling hit rate is below **80%** (after at least 5 scores), Gemini reviews the misses next to the news and sentiment it used and rewrites that research group's strategy for steps 2 and 3. |
-| 2 | **News** | Per research group: news from the past 12 h and events scheduled in the next 12 h (Finnhub headlines + Gemini with Google Search). |
-| 3 | **Sentiment** | Per research group: market sentiment over the past 12 h and the next-12 h outlook (futures, VIX, Asian markets, positioning, social tone, Alpha Vantage scores). |
+| 2 | **News** | Per research group the agent collects headlines from the past 12 h (Google News searches, Finnhub company and market news, Alpha Vantage) and what is scheduled in the next 12 h (economic calendar, earnings calendar). |
+| 3 | **Sentiment** | Per research group it measures market indicators over the past 12 h and 24 h (futures, indices, VIX, Asian chip stocks, FX, yields, crypto), plus Alpha Vantage sentiment scores and the Crypto Fear & Greed index. One Gemini call per group then analyses all of this evidence (steps 2 and 3 together). |
 | 4 | **Predict** | Builds a statistical 80% band from each ETF's own history, then one Gemini call shifts and scales every band (within caps) using the research and the overnight move of a proxy (futures/crypto). Logs everything. |
 | ✉ | **Email** | Sends the report: ETF, previous prediction (and whether it hit), current price, current prediction, reasoning, accuracy. |
 
@@ -63,11 +64,12 @@ flowchart TD
     C2 --> R
     C3 --> R
     R[python -m agent] --> CFG[config.yaml<br/>ETFs, groups, email, models]
-    R --> P1[1. Prices<br/>Yahoo → Finnhub → Gemini search]
+    R --> P1[1. Prices<br/>Yahoo → Finnhub]
     P1 --> V[0. Validate previous prediction<br/>+ rolling accuracy per ETF]
     V -->|hit rate below 80%| SI[Self-improve<br/>Gemini rewrites group strategy]
     V --> RS
-    SI --> RS[2+3. Research per group<br/>news + sentiment<br/>Gemini + Google Search,<br/>Finnhub, Alpha Vantage]
+    SI --> G[Gather evidence per group<br/>Google News, Finnhub, Alpha Vantage,<br/>economic + earnings calendars,<br/>market indicators, Fear & Greed]
+    G --> RS[2+3. Gemini analyses news + sentiment]
     RS --> PR[4. Predict all ETFs<br/>statistical band + AI shift within caps]
     PR --> LOG[(data/predictions.csv<br/>data/strategy/*.json<br/>data/reports/latest.html)]
     PR --> EM[Email report<br/>SMTP: Gmail app password]
@@ -106,7 +108,7 @@ price-predictor-agent/
 │   ├── main.py                  ← orchestrates one run (gate → 1 → 0 → improve → 2/3 → 4 → email)
 │   ├── config.py                ← loads config.yaml, validates it, reads secrets
 │   ├── market.py                ← step 1 prices, statistical band, overnight proxy
-│   ├── research.py              ← steps 2 + 3 (Finnhub, Alpha Vantage, Gemini + Search)
+│   ├── research.py              ← steps 2 + 3: gathers evidence from free feeds, Gemini analyses it
 │   ├── evaluate.py              ← step 0 scoring, accuracy, self-improvement
 │   ├── predict.py               ← step 4
 │   ├── report.py                ← email (HTML + plain text), failure notice
@@ -156,7 +158,7 @@ Keys are **never** stored in files in this repository. On GitHub they live in
 
 | Secret name | Required? | What it is | Where to get it (free) |
 |-------------|-----------|-----------|------------------------|
-| `GEMINI_API_KEY` | **Required** | The AI brain (research + prediction) | [aistudio.google.com](https://aistudio.google.com) → **Get API key** → **Create API key**. Do **not** add billing — without billing you can never be charged. |
+| `GEMINI_API_KEY` | **Required** | The AI brain (research + prediction) | [aistudio.google.com](https://aistudio.google.com) → **Get API key** → **Create API key**. Do **not** add billing — without billing you can never be charged. The agent picks a model your key can use from `llm.models`. |
 | `SMTP_USERNAME` | Required for email | The email address that **sends** the report | Use a Gmail account you own. |
 | `SMTP_PASSWORD` | Required for email | An **app password** for that account (not its normal password) | Turn on 2-Step Verification, then create one at [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords) (name it "Price predictor"). Paste the 16 characters without spaces. |
 | `EMAIL_TO` | Optional | Overrides the recipients in `config.yaml`, comma-separated | — |
@@ -194,7 +196,7 @@ tickers:
 - **Add an ETF in an existing theme** (e.g. `SMH` → `semiconductors`): add a block. Done.
 - **Add an ETF in a new theme** (e.g. `UCO`, 2x crude oil): add a block with `group: crude_oil`
   **and** a `crude_oil:` entry under `groups` with `news_tickers`, `news_focus`,
-  `sentiment_sources`, `news_rules`, `sentiment_rules` (copy an existing group and adapt it).
+  `news_queries`, `market_indicators`, `news_rules`, `sentiment_rules` (copy an existing group and adapt it).
 - Each extra group adds one AI call per run (see section 8).
 
 ### Change email recipients
@@ -218,7 +220,9 @@ run cover both daylight-saving and standard time; the agent ignores the one outs
 | `accuracy.rolling_window` | 20 | Recent scored predictions counted |
 | `accuracy.min_validated` | 5 | Scores needed before self-improvement starts |
 | `accuracy.stale_minutes` | 90 | Older last trade = market closed, ETF skipped |
-| `llm.search_models` / `reasoning_models` | gemini-2.5-flash, -flash-lite | Tried in order; put whichever AI Studio shows as free first |
+| `llm.models` | gemini-3.8-flash, 3.7-flash, 3.5-flash-lite, 3.1-flash-lite, flash-latest | Tried in order; models your key can't use are skipped automatically |
+| `groups.<name>.news_queries` | per group | Google News searches the agent runs (self-improvement edits these) |
+| `groups.<name>.market_indicators` | per group | Yahoo symbols measured for sentiment (self-improvement edits these) |
 | `llm.seconds_between_calls` | 6 | Pacing to stay under free per-minute limits |
 
 ---
@@ -265,9 +269,13 @@ re-seeds from it, keeping calibration and changelog) or delete the JSON file.
 
 ### 6.4 Manual runs
 
-*Actions → Price predictor → Run workflow.* Without the test box ticked it behaves like a
-scheduled run (so outside the windows it just exits). With the box ticked it runs now on any
-day; results are marked `test`, are not scored, and do not affect accuracy.
+*Actions → Price predictor → Run workflow.* Two boxes:
+
+- **Test run now** — runs immediately on any day; results are marked `test`, are not scored, and
+  do not affect accuracy. Unticked, it behaves like a scheduled run (outside the 6 AM / 6 PM
+  windows it just exits).
+- **Send the email report** — untick it to try things out without emailing everyone. The
+  report is still saved to `data/reports/latest.html` and shown in the run summary.
 
 ### 6.5 Optional: exact-time runs with cron-job.org
 
@@ -312,7 +320,8 @@ re-enable under *Actions → Price predictor → Enable workflow*.
 **When an ETF is below 80% (after ≥5 scores)**, before researching, the agent sends Gemini the
 missed predictions together with the news and sentiment summaries and reasoning that produced
 them, and asks it to diagnose what steps 2 and 3 missed. Gemini returns an updated strategy for
-that research group: companies to watch, news focus areas, sentiment sources, weighting rules,
+that research group: the news searches it runs, companies to watch, market indicators it measures,
+news focus areas, weighting rules,
 and per-ETF calibration. Guardrails stop it from "cheating" by widening ranges:
 `width_multiplier` is clamped to 0.8–2.0 and the prompt forbids widening just to score hits;
 `llm_shift_cap` is clamped to 0.2–0.8. Every change is versioned in the changelog and noted in
@@ -324,8 +333,8 @@ that run's email.
 
 | Service | Per run | Per day (2 runs) | Free allowance (Oct 2026, changes without notice) |
 |---------|---------|------------------|-----------------------------------------------|
-| Gemini, web-search calls | 4 (one per group) | 8 | Search grounding is free on the Flash models; limits are per Google Cloud project |
-| Gemini, reasoning calls | 1 (+1 per group being improved) | 2–10 | Flash / Flash-Lite are free |
+| Gemini calls | 5 (one per group + one prediction) +1 per group being improved | 10–18 | Flash / Flash-Lite models are free; limits are per model and per project (see AI Studio) |
+| Google News RSS, economic calendar, Fear & Greed | ~15 requests | ~30 | Free, no key |
 | Finnhub | ~20 | ~40 | ~60 calls per minute |
 | Alpha Vantage | 4 | 8 | 25 per day |
 | GitHub Actions | ~3–5 min | ~10 min (~200 min/month) | Private repos on GitHub Free include 2,000 minutes/month |
@@ -340,13 +349,15 @@ market information — never put personal details into `config.yaml` description
 | What you see | Likely cause | Fix |
 |--------------|-------------|-----|
 | Run log says "GEMINI_API_KEY is not set yet - skipping this run" | Secret missing or misnamed | Add `GEMINI_API_KEY` exactly (section 4) |
-| `429` / `RESOURCE_EXHAUSTED` in the log | Gemini free limit hit | Agent retries and switches model; if it persists, check AI Studio limits, reorder `llm.search_models`, add `GROQ_API_KEY` |
+| `429` / `RESOURCE_EXHAUSTED` in the log | Gemini free limit hit | Agent retries and switches model; if it persists, check AI Studio limits, reorder `llm.models`, add `GROQ_API_KEY` |
 | "email skipped: SMTP_USERNAME / SMTP_PASSWORD secrets or recipients missing" | Email secrets missing, or `email.to` empty | Add the secrets (section 4) / recipients (section 5) |
 | `SMTPAuthenticationError` | Normal password used, or 2-Step Verification off | Create an **app password** and use that |
 | "Outside the 6 AM / 6 PM windows" | The duplicate cron line, or a manual run without test mode | Normal. Tick **Test run now** for tests |
 | "already done for all ETFs" | A second trigger for the same slot | Normal |
 | "stale - market closed" | US market holiday | Normal |
-| `price_source` = `web-search` | Yahoo blocked/empty and no Finnhub key | Add `FINNHUB_API_KEY` |
+| `price_source` = `finnhub` | Yahoo blocked or empty this run | Normal fallback |
+| "model ... is no longer available to new users" (404) | Google retired that model for new keys | The agent skips it automatically; if *all* fail, put the model [Google recommends](https://ai.google.dev/gemini-api/docs/models) first in `llm.models` |
+| "no headlines could be fetched" | A news feed blocked or down | Usually temporary; the AI still uses market indicators |
 | Run fails at "Save log" with permission denied | Workflow can't write | Setup step 2 (Read and write permissions) |
 | "config.yaml has problems" | Typo in config | Fix the line named in the message |
 | No runs at all | Schedule paused or delayed | *Actions → Enable workflow*; add cron-job.org (6.5) |
@@ -398,7 +409,11 @@ whenever code or `config.yaml` changes (*Actions → Tests*).
   (an Arca-only feed is paid data). NYSE Arca's planned 22-hour session (targeted for late
   2026) will flow through automatically once data providers carry it.
 - **Data sources are free and unofficial** (Yahoo via `yfinance`); expect occasional gaps. The
-  agent falls back to Finnhub, then to web search, and says so in `price_source`.
+  agent falls back to Finnhub and says so in `price_source`.
+- **No live web search.** Google Search grounding is not free for the current Gemini models, so the
+  agent reads specific free feeds instead. News that none of the feeds or Google News searches
+  carry will be missed; self-improvement adjusts the searches over time. If your project ever
+  has grounding, set `llm.google_search_grounding: true`.
 - **Timing:** GitHub schedules can run late; use cron-job.org (6.5) for exact times.
 - **Free AI limits change.** If Google changes which models are free, update `llm.*_models`.
 - **BTC** here is the *Grayscale Bitcoin Mini Trust ETF* (NYSE Arca: BTC), which trades only in

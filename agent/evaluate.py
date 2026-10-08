@@ -65,10 +65,17 @@ Predictions that MISSED (actual price outside the predicted range):
 {json.dumps(misses, indent=1)[:14000]}
 
 Diagnose why the NEWS research (step 2) and the SENTIMENT research (step 3) missed these moves:
-wrong topics, missing companies, missed scheduled events, wrong weighting, timing assumptions.
-Then return the improved strategy.
+wrong news searches, missing companies, missing market indicators, missed scheduled events,
+wrong weighting, timing assumptions. Then return the improved strategy.
+What each key controls:
+- news_queries: Google News searches run every time (max 6, short and specific)
+- news_tickers: companies whose news and earnings dates are pulled (max 10, US tickers)
+- market_indicators: Yahoo Finance symbols whose 12 h / 24 h moves are measured
+  (max 12; e.g. NQ=F, ES=F, ^VIX, ^SOX, NG=F, TTF=F, SI=F, GC=F, DX-Y.NYB, ^TNX, BTC-USD, 2330.TW)
+- news_focus, news_rules, sentiment_rules: guidance for the analyst
 Rules:
-- Return the same keys: news_tickers, news_focus, sentiment_sources, news_rules, sentiment_rules, calibration.
+- Return the same keys: news_queries, news_tickers, market_indicators, news_focus, news_rules,
+  sentiment_rules, calibration.
 - calibration has one entry per ETF with width_multiplier (0.8-2.0) and llm_shift_cap (0.2-0.8).
   Raise width_multiplier only if the misses look like genuine volatility, not bad research.
   Never widen just to score more hits.
@@ -76,9 +83,16 @@ Rules:
 Reply with JSON only."""
     new = llm.ask_json(prompt)
     note = str(new.pop("change_note", "strategy updated"))[:400]
-    for key in ("news_tickers", "news_focus", "sentiment_sources", "news_rules", "sentiment_rules"):
-        if new.get(key):
-            strategy[key] = new[key]
+    limits = {"news_queries": 6, "news_tickers": 10, "market_indicators": 12, "news_focus": 8}
+    for key in ("news_queries", "news_tickers", "market_indicators", "news_focus", "news_rules", "sentiment_rules"):
+        value = new.get(key)
+        if not value:
+            continue
+        if key in limits:
+            if not isinstance(value, list):
+                continue
+            value = [str(v).strip() for v in value if str(v).strip()][:limits[key]]
+        strategy[key] = value
     for sym, cal in (new.get("calibration") or {}).items():
         if sym in strategy["calibration"] and isinstance(cal, dict):
             c = strategy["calibration"][sym]

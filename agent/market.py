@@ -31,8 +31,8 @@ def latest_price(symbol, tz, finnhub_key=""):
 
 def search_prices(llm, symbols, now):
     """Last resort: ask Gemini (web search) for prices Yahoo/Finnhub could not give."""
-    if not symbols:
-        return {}
+    if not symbols or not llm.grounding:
+        return {}  # without live web search the AI would only guess a price
     try:
         reply = llm.ask_json(
             f"Search the web for the most recent extended-hours (pre-market or after-hours) trade "

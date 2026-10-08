@@ -109,6 +109,9 @@ def send_email(cfg, subject, text, body_html):
     if not e.get("enabled", True):
         log("email disabled in config.yaml")
         return False
+    if os.environ.get("SKIP_EMAIL", "").strip().lower() in ("1", "true", "yes"):
+        log("email skipped for this run (send email box unticked)")
+        return False
     if not (user and password and to):
         log("email skipped: SMTP_USERNAME / SMTP_PASSWORD secrets or recipients missing")
         return False

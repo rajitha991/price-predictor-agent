@@ -12,6 +12,10 @@ on:
         description: "Test run now (ignores the time window; result marked 'test', never scored)"
         type: boolean
         default: false
+      send_email:
+        description: "Send the email report"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -45,6 +49,7 @@ jobs:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           FORCE_RUN: ${{ inputs.force && '1' || '0' }}
+          SKIP_EMAIL: ${{ github.event_name == 'workflow_dispatch' && !inputs.send_email && '1' || '0' }}
         run: python -m agent
 
       - name: Save log, strategies and report to the repository

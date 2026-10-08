@@ -1,5 +1,11 @@
-"""Thin wrapper around the free Gemini API (with Google Search grounding) and an
-optional Groq fallback for calls that do not need web search."""
+"""Wrapper around the free Gemini API, with an optional Groq fallback.
+
+- Checks which of the configured models this API key can actually use (Google retires
+  models for new users without notice), and skips retired ones for the rest of the run.
+- Retries on rate limits / overload, then moves to the next model.
+- Google Search grounding is OFF by default: it is not part of the free tier for the
+  current models. Research data is gathered by agent/research.py instead.
+"""
 import json
 import re
 import time
@@ -22,18 +28,56 @@ def parse_json(text):
     return json.loads(m.group(0))
 
 
+def _short(err):
+    """One-line reason from an API error."""
+    msg = str(err)
+    m = re.search(r"'message': '([^']+)'", msg) or re.search(r'"message": "([^"]+)"', msg)
+    text = m.group(1) if m else msg
+    code = re.match(r"\s*(\d{3})", msg)
+    return ((code.group(1) + " ") if code else "") + text[:140]
+
+
 class LLM:
     def __init__(self, cfg):
         c = cfg["llm"]
-        self.search_models = list(c["search_models"])
-        self.reasoning_models = list(c["reasoning_models"])
+        self.models = [m.strip() for m in c.get("models") or c.get("reasoning_models") or [] if m.strip()]
         self.groq_model = c.get("groq_fallback_model")
         self.pause = float(c.get("seconds_between_calls", 6))
+        self.grounding = bool(c.get("google_search_grounding", False))
         self.gemini_key = secret("GEMINI_API_KEY")
         self.groq_key = secret("GROQ_API_KEY")
         self._client = None
         self._last = 0.0
+        self._dead = set()
+        self._checked = False
         self.calls = 0
+        self.used = {}
+
+    # ------------------------------------------------------------------ gemini
+    def _gemini_client(self):
+        if self._client is None:
+            from google import genai
+            self._client = genai.Client(api_key=self.gemini_key)
+        return self._client
+
+    def check_models(self):
+        """Drop configured models this key cannot use. Never fails the run."""
+        if self._checked or not self.gemini_key:
+            return
+        self._checked = True
+        try:
+            names = {m.name.split("/")[-1] for m in self._gemini_client().models.list()}
+        except Exception as e:  # noqa: BLE001
+            log(f"could not list Gemini models ({_short(e)}); trying the configured list")
+            return
+        usable = [m for m in self.models if m in names or m.endswith("-latest")]
+        missing = [m for m in self.models if m not in usable]
+        if missing:
+            log(f"Gemini models not offered to this key, skipped: {', '.join(missing)}")
+        if usable:
+            self.models = usable
+        else:
+            log("none of the configured Gemini models are listed for this key; trying them anyway")
 
     def _wait(self):
         gap = time.time() - self._last
@@ -42,54 +86,71 @@ class LLM:
         self._last = time.time()
 
     def _gemini(self, prompt, model, search):
-        from google import genai
         from google.genai import types
-        if self._client is None:
-            self._client = genai.Client(api_key=self.gemini_key)
         tools = [types.Tool(google_search=types.GoogleSearch())] if search else None
-        resp = self._client.models.generate_content(
+        resp = self._gemini_client().models.generate_content(
             model=model, contents=prompt,
             config=types.GenerateContentConfig(tools=tools, temperature=0.2))
         if not resp.text:
             raise LLMError("empty reply")
         return resp.text
 
+    # ------------------------------------------------------------------ groq
     def _groq(self, prompt):
         r = requests.post("https://api.groq.com/openai/v1/chat/completions", timeout=90,
                           headers={"Authorization": f"Bearer {self.groq_key}"},
                           json={"model": self.groq_model, "temperature": 0.2,
                                 "messages": [{"role": "user", "content": prompt}]})
-        r.raise_for_status()
+        if r.status_code >= 400:
+            raise LLMError(f"{r.status_code} {r.text[:140]}")
         return r.json()["choices"][0]["message"]["content"]
 
+    # ------------------------------------------------------------------ public
     def ask(self, prompt, search=False):
+        search = search and self.grounding
         errors = []
         if self.gemini_key:
-            for model in (self.search_models if search else self.reasoning_models):
+            self.check_models()
+            for model in self.models:
+                if model in self._dead:
+                    continue
                 for attempt in range(3):
                     try:
                         self._wait()
                         self.calls += 1
-                        return self._gemini(prompt, model.strip(), search)
+                        text = self._gemini(prompt, model, search)
+                        self.used[model] = self.used.get(model, 0) + 1
+                        return text
                     except Exception as e:  # noqa: BLE001 - any API failure -> retry / next model
                         msg = str(e)
-                        errors.append(f"{model}: {msg[:160]}")
-                        busy = any(s in msg for s in ("429", "RESOURCE_EXHAUSTED", "503", "UNAVAILABLE", "500"))
+                        reason = _short(e)
+                        if any(s in msg for s in ("404", "NOT_FOUND", "no longer available", "not found for API")):
+                            self._dead.add(model)
+                            errors.append(f"{model}: {reason}")
+                            log(f"Gemini {model} unavailable: {reason}")
+                            break
+                        busy = any(s in msg for s in ("429", "RESOURCE_EXHAUSTED", "503", "UNAVAILABLE", "500", "overloaded"))
                         if busy and attempt < 2:
                             wait = 20 * (attempt + 1)
-                            log(f"Gemini {model} busy/limited; retrying in {wait}s")
+                            log(f"Gemini {model} busy/limited ({reason}); retrying in {wait}s")
                             time.sleep(wait)
                             continue
+                        errors.append(f"{model}: {reason}")
+                        log(f"Gemini {model} failed: {reason}")
+                        if "429" in msg or "RESOURCE_EXHAUSTED" in msg:
+                            self._dead.add(model)  # daily quota gone for this model
                         break
         else:
             errors.append("GEMINI_API_KEY is not set")
-        if not search and self.groq_key:
+        if self.groq_key and self.groq_model:
             try:
                 self.calls += 1
-                return self._groq(prompt)
+                text = self._groq(prompt)
+                self.used[f"groq:{self.groq_model}"] = self.used.get(f"groq:{self.groq_model}", 0) + 1
+                return text
             except Exception as e:  # noqa: BLE001
-                errors.append(f"groq: {str(e)[:160]}")
-        raise LLMError("; ".join(errors[-4:]))
+                errors.append(f"groq: {_short(e)}")
+        raise LLMError(" | ".join(errors[-3:]) or "no model available")
 
     def ask_json(self, prompt, search=False):
         return parse_json(self.ask(prompt, search=search))

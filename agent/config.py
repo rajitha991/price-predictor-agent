@@ -12,9 +12,9 @@ DEFAULTS = {
     "accuracy": {"target": 0.80, "rolling_window": 20, "min_validated": 5, "stale_minutes": 90},
     "email": {"enabled": True, "to": [], "subject_prefix": "[Price Predictor]",
               "smtp_host": "smtp.gmail.com", "smtp_port": 465, "send_on_error": True},
-    "llm": {"search_models": ["gemini-2.5-flash", "gemini-2.5-flash-lite"],
-            "reasoning_models": ["gemini-2.5-flash", "gemini-2.5-flash-lite"],
-            "groq_fallback_model": "llama-3.3-70b-versatile", "seconds_between_calls": 6},
+    "llm": {"models": ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-flash-latest"],
+            "groq_fallback_model": "llama-3.3-70b-versatile", "seconds_between_calls": 6,
+            "google_search_grounding": False},
 }
 
 
@@ -70,7 +70,8 @@ def load_config(path=None):
         t.setdefault("overnight_proxy", "")
     for name, g in groups.items():
         g = g or {}
-        for key in ("news_tickers", "finnhub_categories", "news_focus", "sentiment_sources"):
+        for key in ("news_queries", "news_tickers", "finnhub_categories", "market_indicators",
+                    "extras", "news_focus"):
             g[key] = list(g.get(key) or [])
         g.setdefault("news_rules", "")
         g.setdefault("sentiment_rules", "")

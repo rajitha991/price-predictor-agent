@@ -57,6 +57,7 @@ def run(cfg, now, force=False):
         return None
 
     acc_cfg = cfg["accuracy"]
+    research.reset_cache()
     llm = LLM(cfg)
     if not llm.gemini_key:
         log("GEMINI_API_KEY is not set yet - skipping this run (see README, 'Keys and secrets')")
@@ -121,13 +122,14 @@ def run(cfg, now, force=False):
             except Exception as e:  # noqa: BLE001
                 errors.append(f"{group}: strategy update failed ({str(e)[:150]})")
         strategies[group] = strat
+        evidence, counts = research.gather(strat, gcfg, now, finnhub_key, av_key)
+        if not any(counts[k] for k in counts if k.startswith("headlines")):
+            errors.append(f"{group}: no headlines could be fetched this run")
         try:
-            headlines = research.finnhub_headlines(strat, gcfg, now, finnhub_key)
-            av = research.alpha_vantage_score(gcfg, av_key)
             research_by_group[group] = research.research_group(
-                llm, group, strat, [t for t, _ in members], session, now, headlines, av)
+                llm, group, strat, [t for t, _ in members], session, now, evidence)
         except Exception as e:  # noqa: BLE001
-            errors.append(f"{group}: research failed ({str(e)[:150]}) - statistical band only")
+            errors.append(f"{group}: AI research failed ({str(e)[:300]}) - statistical band only")
             research_by_group[group] = None
 
     # ---- Step 4: predict all ETFs in one call
@@ -163,7 +165,9 @@ def run(cfg, now, force=False):
     store.save_rows(rows)
     for strat in strategies.values():
         store.save_strategy(strat)
-    log(f"AI calls this run: {llm.calls}")
+    log(f"AI calls this run: {llm.calls}, answered by: {llm.used or 'none'}")
+    if not llm.used:
+        errors.append("No AI model answered this run - check GEMINI_API_KEY and llm.models in config.yaml")
 
     # ---- Last step: email
     run_info = {"slot_id": slot_id, "session_label": session_label, "items": items,

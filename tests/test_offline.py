@@ -8,9 +8,9 @@ from zoneinfo import ZoneInfo
 import pytest
 
 from agent import main as agent_main
-from agent import market, report, store
+from agent import evaluate, market, report, research, store
 from agent.config import load_config
-from agent.llm import LLM, parse_json
+from agent.llm import LLM, LLMError, parse_json
 
 ET = ZoneInfo("America/New_York")
 
@@ -25,7 +25,8 @@ def fake_ask(self, prompt, search=False):
         return json.dumps({s: {"shift": 0.5, "width_factor": 3, "direction": "up", "confidence": 0.6,
                                "reasoning": f"{s} reasoning"} for s in syms})
     if "You tune the research strategy" in prompt:
-        return json.dumps({"news_focus": ["new focus"], "calibration": {"SOXL": {"width_multiplier": 9,
+        return json.dumps({"news_focus": ["new focus"], "news_queries": [f"q{i}" for i in range(9)],
+                           "market_indicators": ["NQ=F", "^SOX"], "calibration": {"SOXL": {"width_multiplier": 9,
                            "llm_shift_cap": 0.01}}, "change_note": "added focus"})
     raise AssertionError("unexpected prompt")
 
@@ -43,6 +44,8 @@ def env(tmp_path, monkeypatch):
                         lambda sym, tz, key="": (state["prices"][sym], state["now"], "test"))
     monkeypatch.setattr(market, "baseline_band", lambda sym, session, tz: (-0.04, 0.05, 120))
     monkeypatch.setattr(market, "proxy_move", lambda proxy, now: {"symbol": proxy, "change_12h_pct": 1.0})
+    evidence = {"headlines_google_news": ["Thu 05:10 | Chip stocks rise"], "market_indicators": {"NQ=F": {"chg_12h_pct": 0.4}}}
+    monkeypatch.setattr(research, "gather", lambda strat, gcfg, now, fk, ak: (evidence, {"headlines_google_news": 1}))
     sent = []
     monkeypatch.setattr(report, "send_email", lambda cfg, s, t, h: sent.append((s, t, h)) or True)
     state["sent"] = sent
@@ -111,6 +114,7 @@ def test_full_cycle_predict_validate_improve_email(env):
     info = agent_main.run(cfg, state["now"])
     strat = json.loads((store.data_dir() / "strategy" / "semiconductors.json").read_text())
     assert strat["news_focus"] == ["new focus"]
+    assert len(strat["news_queries"]) == 6 and strat["market_indicators"] == ["NQ=F", "^SOX"]
     assert strat["calibration"]["SOXL"] == {"width_multiplier": 2.0, "llm_shift_cap": 0.2}
     assert info["notes"] and "semiconductors" in info["notes"][0]
 
@@ -143,3 +147,98 @@ def test_no_gemini_key_skips_cleanly(env, monkeypatch):
     state["now"] = datetime(2026, 10, 8, 6, 0, tzinfo=ET)
     assert agent_main.run(cfg, state["now"]) is None
     assert store.load_rows() == []
+
+
+# ---------------------------------------------------------------- research feeds (parsers only)
+class FakeResp:
+    def __init__(self, content=b"", data=None, status=200):
+        self.content, self._data, self.status_code = content, data, status
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise RuntimeError(self.status_code)
+
+    def json(self):
+        return self._data
+
+
+def test_google_news_keeps_recent_unique_headlines(monkeypatch):
+    now = datetime(2026, 10, 8, 6, 0, tzinfo=ET)
+    rss = b"""<rss><channel>
+<item><title>Chips rally on AI deal - Reuters</title><pubDate>Thu, 08 Oct 2026 09:00:00 GMT</pubDate></item>
+<item><title>Chips rally on AI deal - Reuters</title><pubDate>Thu, 08 Oct 2026 09:05:00 GMT</pubDate></item>
+<item><title>Old story</title><pubDate>Mon, 05 Oct 2026 09:00:00 GMT</pubDate></item>
+</channel></rss>"""
+    monkeypatch.setattr(research.requests, "get", lambda *a, **k: FakeResp(rss))
+    out = research.google_news(["semiconductor stocks"], now)
+    assert out == ["Thu 05:00 | Chips rally on AI deal - Reuters"]
+
+
+def test_economic_calendar_window_and_impact(monkeypatch):
+    research.reset_cache()
+    now = datetime(2026, 10, 8, 6, 0, tzinfo=ET)
+    data = [
+        {"title": "Natural Gas Storage", "country": "USD", "date": "2026-10-08T10:30:00-04:00", "impact": "High", "forecast": "80B"},
+        {"title": "CPI m/m", "country": "USD", "date": "2026-10-09T08:30:00-04:00", "impact": "High"},
+        {"title": "Minor", "country": "USD", "date": "2026-10-08T09:00:00-04:00", "impact": "Low"},
+    ]
+    monkeypatch.setattr(research.requests, "get", lambda *a, **k: FakeResp(data=data))
+    out = research.economic_calendar(now)
+    assert len(out) == 1 and out[0].startswith("NEXT Thu 10:30 USD Natural Gas Storage")
+
+
+def test_earnings_calendar_filters_group_tickers(monkeypatch):
+    research.reset_cache()
+    now = datetime(2026, 10, 8, 6, 0, tzinfo=ET)
+    data = {"earningsCalendar": [{"symbol": "TSM", "date": "2026-10-08", "hour": "bmo", "epsEstimate": 2.1},
+                                 {"symbol": "XYZ", "date": "2026-10-08", "hour": "amc"}]}
+    monkeypatch.setattr(research.requests, "get", lambda *a, **k: FakeResp(data=data))
+    assert research.earnings_calendar(["TSM", "NVDA"], now, "key") == ["2026-10-08 TSM before open EPS est 2.1"]
+
+
+# ---------------------------------------------------------------- model fallback
+def test_retired_model_is_skipped_and_next_model_used(monkeypatch):
+    cfg = load_config()
+    cfg["llm"]["seconds_between_calls"] = 0
+    cfg["llm"]["models"] = ["gemini-old", "gemini-new"]
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    llm = LLM(cfg)
+    llm._checked = True
+    tried = []
+
+    def fake(prompt, model, search):
+        tried.append(model)
+        if model == "gemini-old":
+            raise RuntimeError("404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-old is no longer available to new users.'}}")
+        return '{"ok": true}'
+    monkeypatch.setattr(llm, "_gemini", fake)
+    assert llm.ask_json("hi") == {"ok": True}
+    assert llm.ask_json("again") == {"ok": True}
+    assert tried == ["gemini-old", "gemini-new", "gemini-new"]  # retired model not retried
+
+
+def test_all_models_failing_gives_readable_error(monkeypatch):
+    cfg = load_config()
+    cfg["llm"]["seconds_between_calls"] = 0
+    cfg["llm"]["models"] = ["m1"]
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    llm = LLM(cfg)
+    llm._checked = True
+    monkeypatch.setattr(llm, "_gemini", lambda p, m, s: (_ for _ in ()).throw(
+        RuntimeError("404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/m1 is no longer available to new users.'}}")))
+    with pytest.raises(LLMError):
+        llm.ask("x")
+    try:
+        llm.ask("x")
+    except LLMError as e:
+        assert "no model available" in str(e) or "no longer available" in str(e)
+
+
+def test_skip_email_env(monkeypatch):
+    cfg = load_config()
+    monkeypatch.setenv("SMTP_USERNAME", "a@b.c")
+    monkeypatch.setenv("SMTP_PASSWORD", "pw")
+    monkeypatch.setenv("SKIP_EMAIL", "1")
+    assert report.send_email(cfg, "s", "t", "<p>h</p>") is False

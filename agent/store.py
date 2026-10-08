@@ -14,7 +14,7 @@ FIELDS = ["slot_id", "ticker", "created_at", "session", "target_time", "price", 
           "status", "actual", "hit", "direction_ok", "error_pct", "validated_at"]
 
 # Strategy keys seeded from config.yaml and rewritten by self-improvement.
-SEED_KEYS = ["news_tickers", "news_focus", "sentiment_sources", "news_rules", "sentiment_rules"]
+SEED_KEYS = ["news_queries", "news_tickers", "market_indicators", "news_focus", "news_rules", "sentiment_rules"]
 
 
 def data_dir():

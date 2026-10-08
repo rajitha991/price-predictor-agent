@@ -51,84 +51,96 @@ tickers:
     overnight_proxy: SI=F
 
 # -----------------------------------------------------------------------------
-# Research themes (steps 2 and 3). One web-search call per group per run, shared
-# by every ETF in the group. These are the STARTING strategy: the agent copies
-# them to data/strategy/<group>.json and rewrites that copy when accuracy is
-# below target. If you edit a group here, the agent re-seeds from your version
-# on the next run (its tuned calibration and changelog are kept).
-#   news_tickers:       stocks whose company news is pulled from Finnhub
+# Research themes (steps 2 and 3). The agent gathers evidence for each group from
+# free sources, then one AI call per group analyses it (shared by every ETF in
+# the group). These are the STARTING strategy: the agent copies them to
+# data/strategy/<group>.json and rewrites that copy when accuracy is below
+# target. If you edit a group here, the agent re-seeds from your version on the
+# next run (its tuned calibration and changelog are kept).
+#   news_queries:       Google News searches (past 12 h headlines)        [step 2]
+#   news_tickers:       companies for Finnhub news + earnings calendar     [step 2]
 #   finnhub_categories: Finnhub market-news feeds: general, forex, crypto, merger
 #   alpha_vantage:      Alpha Vantage NEWS_SENTIMENT filter (tickers or topics)
+#   market_indicators:  Yahoo Finance symbols whose 12 h / 24 h moves gauge
+#                       sentiment (futures, indices, FX, yields, peers)    [step 3]
+#   extras:             optional extra feeds: crypto_fear_greed
+#   news_focus / *_rules: what the AI should pay attention to
+# The economic calendar (US data releases, Fed events) is added to every group.
 # -----------------------------------------------------------------------------
 groups:
   semiconductors:
+    news_queries:
+      - semiconductor stocks
+      - Nvidia OR AMD OR Broadcom OR TSMC OR Micron
+      - chip export controls China
+      - AI data center spending
     news_tickers: [NVDA, AMD, AVGO, TSM, MU, ASML, AMAT, LRCX, INTC, QCOM]
     finnhub_categories: []
     alpha_vantage: {tickers: "NVDA,AMD,AVGO,TSM,MU"}
+    market_indicators: ["NQ=F", "ES=F", "^SOX", "SMH", "^VIX", "2330.TW", "8035.T", "000660.KS", "^TNX"]
+    extras: []
     news_focus:
       - earnings, guidance or pre-announcements from large semiconductor companies
       - US export controls, tariffs, China/Taiwan policy affecting chips
       - AI data-centre capex news (hyperscalers, OpenAI, sovereign AI deals)
       - US macro releases (CPI, PCE, jobs, FOMC, Fed speakers) and Treasury yields
-    sentiment_sources:
-      - Nasdaq-100 and S&P 500 futures direction
-      - Philadelphia Semiconductor Index (SOX) and SMH in the previous session
-      - VIX level and change
-      - Asian semiconductor stocks overnight (TSMC, Tokyo Electron, SK Hynix, Samsung)
-      - retail and analyst tone on social media and financial news about chip stocks
     news_rules: Weight confirmed, scheduled events above rumours. Ignore news older than 12 hours unless it is still moving prices.
-    sentiment_rules: Futures and Asian chip stocks matter most for the 6 AM run; after-hours earnings reactions matter most for the 6 PM run.
+    sentiment_rules: Nasdaq futures and Asian chip stocks (TSMC 2330.TW, Tokyo Electron 8035.T, SK Hynix 000660.KS) matter most for the 6 AM run; after-hours earnings reactions matter most for the 6 PM run.
 
   natural_gas:
+    news_queries:
+      - natural gas prices
+      - EIA natural gas storage
+      - LNG exports Freeport OR "Sabine Pass" OR "Corpus Christi"
+      - natural gas weather forecast cold OR heat
     news_tickers: [EQT, EXE, LNG, AR]
     finnhub_categories: [general]
     alpha_vantage: {topics: "energy_transportation"}
+    market_indicators: ["NG=F", "TTF=F", "CL=F", "UNG", "EQT"]
+    extras: []
     news_focus:
       - EIA weekly natural gas storage report (Thursdays 10:30 AM ET) - actual versus consensus
       - US weather forecasts (heating/cooling degree days, cold snaps, heat waves, hurricanes in the Gulf)
-      - LNG export terminal outages or restarts (Freeport, Sabine Pass, Corpus Christi) and feed-gas flows
+      - LNG export terminal outages or restarts and feed-gas flows
       - US dry gas production and pipeline maintenance
-    sentiment_sources:
-      - Henry Hub front-month futures (NG=F) overnight move
-      - European (TTF) and Asian (JKM) gas prices
-      - Commitments of Traders positioning in natural gas
-      - weather-model changes (GFS and European models) reported by energy news
     news_rules: Natural gas reacts most to weather-model shifts and the weekly storage number. Note when the futures contract rolls.
-    sentiment_rules: The overnight futures move is the strongest signal for the 6 AM run.
+    sentiment_rules: The overnight NG=F futures move is the strongest signal for the 6 AM run; European TTF gas is secondary.
 
   bitcoin:
+    news_queries:
+      - bitcoin price
+      - bitcoin ETF inflows OR outflows
+      - crypto regulation SEC OR CFTC OR Congress
     news_tickers: [COIN, MSTR, HOOD]
     finnhub_categories: [crypto]
     alpha_vantage: {tickers: "CRYPTO:BTC"}
+    market_indicators: ["BTC-USD", "ETH-USD", "COIN", "MSTR", "NQ=F", "DX-Y.NYB"]
+    extras: [crypto_fear_greed]
     news_focus:
-      - spot bitcoin ETF flows (inflows/outflows of IBIT, FBTC, GBTC, BTC)
-      - crypto regulation and enforcement (SEC, CFTC, Congress), exchange incidents or hacks
+      - spot bitcoin ETF flows (IBIT, FBTC, GBTC, BTC)
+      - crypto regulation and enforcement, exchange incidents or hacks
       - US macro and Fed liquidity, US dollar strength
       - large liquidations, whale or treasury-company purchases or sales
-    sentiment_sources:
-      - bitcoin spot price (BTC-USD) over the past 12 hours - it trades 24/7
-      - perpetual futures funding rates and open interest
-      - Crypto Fear and Greed Index
-      - Nasdaq futures (risk-on / risk-off)
     news_rules: Because bitcoin trades around the clock, most news is already in the BTC-USD price; focus on what is scheduled next.
     sentiment_rules: The ETF gaps toward the BTC-USD move made while US markets were closed.
 
   silver:
+    news_queries:
+      - silver price
+      - gold price Fed rate
+      - US dollar Treasury yields
     news_tickers: [PAAS, WPM, HL]
     finnhub_categories: [general, forex]
     alpha_vantage: {topics: "economy_monetary"}
+    market_indicators: ["SI=F", "GC=F", "HG=F", "DX-Y.NYB", "^TNX", "NQ=F"]
+    extras: []
     news_focus:
       - US dollar index and real Treasury yields
       - Fed policy expectations, CPI/PCE, jobs data
       - gold price moves and central-bank buying
       - industrial demand (solar panels, electronics), China data, mine supply
-    sentiment_sources:
-      - silver futures (SI=F) and gold futures overnight move
-      - US dollar index (DXY) direction
-      - Commitments of Traders positioning in silver
-      - precious-metals tone in financial news and social media
     news_rules: Silver follows gold and the dollar most days; industrial news matters on slower days.
-    sentiment_rules: The overnight futures move is the strongest signal for the 6 AM run.
+    sentiment_rules: The overnight SI=F futures move is the strongest signal for the 6 AM run; a rising dollar (DX-Y.NYB) or yields (^TNX) is bearish.
 
 # -----------------------------------------------------------------------------
 # Email report sent as the last step of every run.
@@ -147,11 +159,14 @@ email:
   send_on_error: true         # email a short failure notice if a run crashes
 
 # -----------------------------------------------------------------------------
-# AI models. Free-tier availability changes; if a model stops being free, put
-# the one Google AI Studio lists as free first.
+# AI models (Google AI Studio free tier). Tried in order; the agent checks which
+# ones your key can use and skips retired ones. Google retires models for NEW
+# keys without notice (gemini-2.5-* stopped working for new keys in 2026), so if
+# all fail, put the model AI Studio recommends first. Current list:
+# https://ai.google.dev/gemini-api/docs/models
 # -----------------------------------------------------------------------------
 llm:
-  search_models: [gemini-2.5-flash, gemini-2.5-flash-lite]     # used with Google Search grounding
-  reasoning_models: [gemini-2.5-flash, gemini-2.5-flash-lite]  # prediction and self-improvement
-  groq_fallback_model: llama-3.3-70b-versatile                 # only if GROQ_API_KEY is set
-  seconds_between_calls: 6                                      # stays under free per-minute limits
+  models: [gemini-3.8-flash, gemini-3.7-flash, gemini-3.5-flash-lite, gemini-3.1-flash-lite, gemini-flash-latest]
+  groq_fallback_model: llama-3.3-70b-versatile   # used if every Gemini model fails and GROQ_API_KEY is set
+  seconds_between_calls: 6                        # stays under free per-minute limits
+  google_search_grounding: false                  # not free for current models; true only if your project has it
