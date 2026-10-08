@@ -52,6 +52,7 @@ class LLM:
         self._checked = False
         self.calls = 0
         self.used = {}
+        self.trace = []  # (model, seconds, outcome) for the run diagnostics
 
     # ------------------------------------------------------------------ gemini
     def _gemini_client(self):
@@ -115,15 +116,19 @@ class LLM:
                 if model in self._dead:
                     continue
                 for attempt in range(3):
+                    t0 = time.time()
                     try:
                         self._wait()
+                        t0 = time.time()
                         self.calls += 1
                         text = self._gemini(prompt, model, search)
                         self.used[model] = self.used.get(model, 0) + 1
+                        self.trace.append((model, round(time.time() - t0), "ok"))
                         return text
                     except Exception as e:  # noqa: BLE001 - any API failure -> retry / next model
                         msg = str(e)
                         reason = _short(e)
+                        self.trace.append((model, round(time.time() - t0), reason[:60]))
                         if any(s in msg for s in ("404", "NOT_FOUND", "no longer available", "not found for API")):
                             self._dead.add(model)
                             errors.append(f"{model}: {reason}")
@@ -151,6 +156,16 @@ class LLM:
             except Exception as e:  # noqa: BLE001
                 errors.append(f"groq: {_short(e)}")
         raise LLMError(" | ".join(errors[-3:]) or "no model available")
+
+    def diagnostics(self):
+        ok = [t for t in self.trace if t[2] == "ok"]
+        bad = [t for t in self.trace if t[2] != "ok"]
+        parts = [f"{len(ok)} AI answers ({', '.join(f'{m}: {n}' for m, n in self.used.items()) or 'none'})"]
+        if ok:
+            parts.append(f"answer time {min(t[1] for t in ok)}-{max(t[1] for t in ok)}s")
+        if bad:
+            parts.append(f"{len(bad)} failed attempts, e.g. {bad[0][0]}: {bad[0][2]}")
+        return "; ".join(parts)
 
     def ask_json(self, prompt, search=False):
         return parse_json(self.ask(prompt, search=search))

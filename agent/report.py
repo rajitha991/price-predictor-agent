@@ -76,6 +76,8 @@ def build_report(run):
         text += ["Problems this run:"] + [f" - {e}" for e in run["errors"]] + [""]
         extra_html += "<p><b>Problems this run</b></p><ul>" + "".join(
             f"<li>{html.escape(e)}</li>" for e in run["errors"]) + "</ul>"
+    if run.get("diagnostics"):
+        text += [f"Diagnostics: {run['diagnostics']}", ""]
     text.append(DISCLAIMER)
     body_html = f"""<html><body style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#222">
 <h2 style="margin:0 0 8px">{html.escape(run['session_label'])}</h2>
@@ -85,6 +87,7 @@ def build_report(run):
 <th style="{TH}">Current prediction (next 12 h)</th><th style="{TH}">Reasoning</th></tr>
 {''.join(rows_html)}
 </table>{extra_html}
+<p style="color:#777;font-size:11px">Diagnostics: {html.escape(run.get('diagnostics', ''))}</p>
 <p style="color:#777;font-size:11px">{DISCLAIMER} Prices are the latest trade incl. pre-market/after-hours.</p>
 </body></html>"""
     subject = f"{run['session_label']}: " + ("; ".join(subject_bits) if subject_bits else "no predictions")

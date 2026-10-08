@@ -242,6 +242,9 @@ One row per ETF:
 Below the table: strategy changes made this run and any problems (e.g. a research call that
 failed). If a run crashes you get a short **run FAILED** email with a link to the log.
 First emails from a new sender sometimes land in spam — mark them "not spam" once.
+At the bottom, a **Diagnostics** line shows run time, which AI model answered, how long the
+answers took and any failed attempts — the first place to look if a run is slow or the
+reasoning says "statistical band only".
 
 ### 6.2 The log
 

@@ -5,6 +5,7 @@
 """
 import os
 import sys
+import time
 import traceback
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -38,6 +39,7 @@ def _target_time(now, session):
 
 
 def run(cfg, now, force=False):
+    started = time.time()
     tz = ZoneInfo(cfg["timezone"])
     if now.weekday() >= 5 and not force:
         log("Weekend - nothing to do")
@@ -171,7 +173,8 @@ def run(cfg, now, force=False):
 
     # ---- Last step: email
     run_info = {"slot_id": slot_id, "session_label": session_label, "items": items,
-                "notes": notes, "errors": errors}
+                "notes": notes, "errors": errors,
+                "diagnostics": f"Run time {round(time.time() - started)}s; {llm.diagnostics()}"}
     subject, text, body_html = report.build_report(run_info)
     store.save_report(body_html)
     _github_summary(text)

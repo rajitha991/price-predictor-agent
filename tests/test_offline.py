@@ -90,6 +90,7 @@ def test_full_cycle_predict_validate_improve_email(env):
     assert float(soxl["low"]) < 40.0 * 1.05 and float(soxl["high"]) > 40.0  # caps applied (width<=1.4)
     subject, text, html = state["sent"][-1]
     assert "SOXL" in subject and "Previous prediction" in text and "SOXL reasoning" in html
+    assert "Diagnostics: Run time" in text
 
     # same slot again -> nothing new
     assert agent_main.run(cfg, state["now"]) is None
