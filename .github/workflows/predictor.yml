@@ -1,0 +1,59 @@
+name: Price predictor
+
+on:
+  schedule:
+    # GitHub cron is UTC. Two entries per run cover both EDT (summer) and EST (winter);
+    # the agent ignores whichever one lands outside the 6 AM / 6 PM ET window in config.yaml.
+    - cron: "50 9,10 * * 1-5"    # ~6 AM ET
+    - cron: "50 21,22 * * 1-5"   # ~6 PM ET
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Test run now (ignores the time window; result marked 'test', never scored)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: price-predictor
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Run agent
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          ALPHAVANTAGE_API_KEY: ${{ secrets.ALPHAVANTAGE_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          FORCE_RUN: ${{ inputs.force && '1' || '0' }}
+        run: python -m agent
+
+      - name: Save log, strategies and report to the repository
+        if: always()
+        run: |
+          git config user.name "price-predictor-agent"
+          git config user.email "price-predictor-agent@users.noreply.github.com"
+          git add data/ || true
+          if git diff --cached --quiet; then echo "nothing to save"; exit 0; fi
+          git commit -m "Agent run $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase
+          git push

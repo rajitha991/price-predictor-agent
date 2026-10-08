@@ -1,0 +1,147 @@
+"""Email report: the last step of every run."""
+import html
+import os
+import smtplib
+import ssl
+from email.message import EmailMessage
+
+from .config import secret
+from .log import log
+
+DISCLAIMER = "Automated research experiment - not financial advice."
+
+
+def _fmt_time(iso):
+    from datetime import datetime
+    try:
+        d = datetime.fromisoformat(iso)
+        return f"{d:%a %b} {d.day}, {d.hour % 12 or 12}:{d:%M %p}"
+    except Exception:  # noqa: BLE001
+        return iso or ""
+
+
+def _prev_text(prev):
+    if not prev:
+        return "None yet", "none"
+    rng = f"{float(prev['low']):.2f} - {float(prev['high']):.2f} (mid {float(prev['mid']):.2f}, {prev['direction']})"
+    made = f"Made {_fmt_time(prev['created_at'])} at {float(prev['price']):.2f}"
+    if prev.get("status") == "validated":
+        verdict = "HIT" if prev["hit"] == "1" else "MISS"
+        return f"{made}: {rng}. Result: {verdict}, actual {prev['actual']}", verdict.lower()
+    if prev.get("status") == "expired":
+        return f"{made}: {rng}. Not scored (a run was missed).", "none"
+    return f"{made}: {rng}. Not due yet.", "none"
+
+
+def _acc_text(stats):
+    if not stats or stats["hit_rate"] is None:
+        return "no scored predictions yet"
+    return (f"hit rate {stats['hit_rate']:.0%} over last {stats['n']}, "
+            f"direction {stats['direction_rate']:.0%}, avg range width {stats['avg_width_pct']:.1f}%")
+
+
+def build_report(run):
+    """run = {"slot_id", "session_label", "items": [...], "notes": [...], "errors": [...]}"""
+    subject_bits = []
+    text = [f"{run['session_label']} - ETF price predictions", ""]
+    rows_html = []
+    for it in run["items"]:
+        prev_txt, verdict = _prev_text(it.get("previous"))
+        cur = it.get("current")
+        price = f"{it['price']:.2f}" if it.get("price") is not None else "n/a"
+        if cur:
+            cur_txt = (f"{float(cur['low']):.2f} - {float(cur['high']):.2f} (mid {float(cur['mid']):.2f}), "
+                       f"{cur['direction']}, confidence {float(cur['confidence']):.2f}")
+            reasoning = cur.get("reasoning", "")
+            subject_bits.append(f"{it['symbol']} {float(cur['low']):.2f}-{float(cur['high']):.2f}")
+        else:
+            cur_txt, reasoning = "Not predicted", it.get("skip_reason", "")
+        acc = _acc_text(it.get("stats"))
+        text += [f"== {it['symbol']} ==", f"Previous prediction: {prev_txt}", f"Current price:       {price}",
+                 f"Current prediction:  {cur_txt}", f"Reasoning:           {reasoning}", f"Accuracy:            {acc}", ""]
+        colour = {"hit": "#1b7f3b", "miss": "#b42318"}.get(verdict, "#555")
+        rows_html.append(
+            "<tr>"
+            f"<td style='{TD}font-weight:bold;white-space:nowrap'>{html.escape(it['symbol'])}</td>"
+            f"<td style='{TD}color:{colour}'>{html.escape(prev_txt)}</td>"
+            f"<td style='{TD}'>{price}<br><span style='color:#777;font-size:11px'>{html.escape(it.get('price_source', ''))}</span></td>"
+            f"<td style='{TD}'>{html.escape(cur_txt)}<br><span style='color:#777;font-size:11px'>{html.escape(acc)}</span></td>"
+            f"<td style='{TD}'>{html.escape(reasoning)}</td></tr>")
+    extra_html = ""
+    if run.get("notes"):
+        text += ["Strategy changes this run:"] + [f" - {n}" for n in run["notes"]] + [""]
+        extra_html += "<p><b>Strategy changes this run</b></p><ul>" + "".join(
+            f"<li>{html.escape(n)}</li>" for n in run["notes"]) + "</ul>"
+    if run.get("errors"):
+        text += ["Problems this run:"] + [f" - {e}" for e in run["errors"]] + [""]
+        extra_html += "<p><b>Problems this run</b></p><ul>" + "".join(
+            f"<li>{html.escape(e)}</li>" for e in run["errors"]) + "</ul>"
+    text.append(DISCLAIMER)
+    body_html = f"""<html><body style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#222">
+<h2 style="margin:0 0 8px">{html.escape(run['session_label'])}</h2>
+<table style="border-collapse:collapse;width:100%">
+<tr style="background:#1f4e79;color:#fff">
+<th style="{TH}">ETF</th><th style="{TH}">Previous prediction</th><th style="{TH}">Current price</th>
+<th style="{TH}">Current prediction (next 12 h)</th><th style="{TH}">Reasoning</th></tr>
+{''.join(rows_html)}
+</table>{extra_html}
+<p style="color:#777;font-size:11px">{DISCLAIMER} Prices are the latest trade incl. pre-market/after-hours.</p>
+</body></html>"""
+    subject = f"{run['session_label']}: " + ("; ".join(subject_bits) if subject_bits else "no predictions")
+    return subject, "\n".join(text), body_html
+
+
+TD = "border:1px solid #ccc;padding:6px;vertical-align:top;"
+TH = "border:1px solid #ccc;padding:6px;text-align:left;color:#fff;background:#1f4e79;"
+
+
+def recipients(cfg):
+    override = secret("EMAIL_TO")
+    if override:
+        return [a.strip() for a in override.split(",") if a.strip()]
+    return list(cfg["email"].get("to") or [])
+
+
+def send_email(cfg, subject, text, body_html):
+    e = cfg["email"]
+    to = recipients(cfg)
+    user, password = secret("SMTP_USERNAME"), secret("SMTP_PASSWORD")
+    if not e.get("enabled", True):
+        log("email disabled in config.yaml")
+        return False
+    if not (user and password and to):
+        log("email skipped: SMTP_USERNAME / SMTP_PASSWORD secrets or recipients missing")
+        return False
+    msg = EmailMessage()
+    msg["Subject"] = f"{e.get('subject_prefix', '').strip()} {subject}".strip()
+    msg["From"] = user
+    msg["To"] = ", ".join(to)
+    msg.set_content(text)
+    msg.add_alternative(body_html, subtype="html")
+    host, port = e["smtp_host"], int(e["smtp_port"])
+    ctx = ssl.create_default_context()
+    if port == 465:
+        with smtplib.SMTP_SSL(host, port, context=ctx, timeout=60) as s:
+            s.login(user, password)
+            s.send_message(msg)
+    else:
+        with smtplib.SMTP(host, port, timeout=60) as s:
+            s.starttls(context=ctx)
+            s.login(user, password)
+            s.send_message(msg)
+    log(f"email sent to {', '.join(to)}")
+    return True
+
+
+def send_failure(cfg, error_text):
+    if not cfg["email"].get("send_on_error", True):
+        return
+    run_url = ""
+    if os.environ.get("GITHUB_RUN_ID"):
+        run_url = (f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/"
+                   f"{os.environ.get('GITHUB_REPOSITORY')}/actions/runs/{os.environ['GITHUB_RUN_ID']}")
+    body = f"The price predictor run failed.\n\n{error_text}\n\n{run_url}"
+    try:
+        send_email(cfg, "run FAILED", body, f"<pre>{html.escape(body)}</pre>")
+    except Exception as e:  # noqa: BLE001
+        log(f"could not send failure email ({e})")

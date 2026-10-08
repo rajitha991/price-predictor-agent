@@ -1,0 +1,162 @@
+# =============================================================================
+# Price Predictor Agent - configuration
+# Edit this file on GitHub (open it, click the pencil icon, commit). Changes take
+# effect on the next run. No code changes are needed to add or remove ETFs.
+# API keys and the email password are NOT kept here - they are GitHub Secrets
+# (see README, "Keys and secrets").
+# =============================================================================
+
+timezone: America/New_York        # US market time. All schedule times below use it.
+
+schedule:
+  # A run is accepted only inside these local-time windows (the GitHub schedule
+  # fires a little early and is often late, so the windows are generous).
+  am_window: ["05:40", "08:59"]   # the "6 AM" run  (pre-market / overnight price)
+  pm_window: ["17:40", "19:55"]   # the "6 PM" run  (after-hours price; closes 8 PM ET)
+
+accuracy:
+  target: 0.80          # rolling range-hit rate each ETF should reach
+  rolling_window: 20    # how many recent scored predictions count
+  min_validated: 5      # self-improvement starts only after this many scores
+  stale_minutes: 90     # if the last trade is older than this, treat as market closed
+
+# -----------------------------------------------------------------------------
+# ETFs to predict. Add, remove or reorder freely.
+#   symbol:          ticker as used on Yahoo Finance
+#   group:           research theme from the 'groups' section below
+#   description:     what the ETF tracks (the AI reads this - include leverage)
+#   overnight_proxy: optional Yahoo symbol that trades when the ETF does not
+#                    (futures or crypto); its 12-hour move is fed to the AI
+# -----------------------------------------------------------------------------
+tickers:
+  - symbol: SOXL
+    group: semiconductors
+    description: Direxion Daily Semiconductor Bull 3X - about +3x the daily move of the NYSE Semiconductor Index.
+    overnight_proxy: NQ=F
+  - symbol: SOXS
+    group: semiconductors
+    description: Direxion Daily Semiconductor Bear 3X - about -3x the daily move of the NYSE Semiconductor Index (the inverse of SOXL).
+    overnight_proxy: NQ=F
+  - symbol: BOIL
+    group: natural_gas
+    description: ProShares Ultra Bloomberg Natural Gas - about +2x the daily move of Henry Hub natural gas futures.
+    overnight_proxy: NG=F
+  - symbol: BTC
+    group: bitcoin
+    description: Grayscale Bitcoin Mini Trust ETF (NYSE Arca) - holds spot bitcoin, 1x. Bitcoin trades 24/7; the ETF only in US sessions.
+    overnight_proxy: BTC-USD
+  - symbol: AGQ
+    group: silver
+    description: ProShares Ultra Silver - about +2x the daily move of silver.
+    overnight_proxy: SI=F
+
+# -----------------------------------------------------------------------------
+# Research themes (steps 2 and 3). One web-search call per group per run, shared
+# by every ETF in the group. These are the STARTING strategy: the agent copies
+# them to data/strategy/<group>.json and rewrites that copy when accuracy is
+# below target. If you edit a group here, the agent re-seeds from your version
+# on the next run (its tuned calibration and changelog are kept).
+#   news_tickers:       stocks whose company news is pulled from Finnhub
+#   finnhub_categories: Finnhub market-news feeds: general, forex, crypto, merger
+#   alpha_vantage:      Alpha Vantage NEWS_SENTIMENT filter (tickers or topics)
+# -----------------------------------------------------------------------------
+groups:
+  semiconductors:
+    news_tickers: [NVDA, AMD, AVGO, TSM, MU, ASML, AMAT, LRCX, INTC, QCOM]
+    finnhub_categories: []
+    alpha_vantage: {tickers: "NVDA,AMD,AVGO,TSM,MU"}
+    news_focus:
+      - earnings, guidance or pre-announcements from large semiconductor companies
+      - US export controls, tariffs, China/Taiwan policy affecting chips
+      - AI data-centre capex news (hyperscalers, OpenAI, sovereign AI deals)
+      - US macro releases (CPI, PCE, jobs, FOMC, Fed speakers) and Treasury yields
+    sentiment_sources:
+      - Nasdaq-100 and S&P 500 futures direction
+      - Philadelphia Semiconductor Index (SOX) and SMH in the previous session
+      - VIX level and change
+      - Asian semiconductor stocks overnight (TSMC, Tokyo Electron, SK Hynix, Samsung)
+      - retail and analyst tone on social media and financial news about chip stocks
+    news_rules: Weight confirmed, scheduled events above rumours. Ignore news older than 12 hours unless it is still moving prices.
+    sentiment_rules: Futures and Asian chip stocks matter most for the 6 AM run; after-hours earnings reactions matter most for the 6 PM run.
+
+  natural_gas:
+    news_tickers: [EQT, EXE, LNG, AR]
+    finnhub_categories: [general]
+    alpha_vantage: {topics: "energy_transportation"}
+    news_focus:
+      - EIA weekly natural gas storage report (Thursdays 10:30 AM ET) - actual versus consensus
+      - US weather forecasts (heating/cooling degree days, cold snaps, heat waves, hurricanes in the Gulf)
+      - LNG export terminal outages or restarts (Freeport, Sabine Pass, Corpus Christi) and feed-gas flows
+      - US dry gas production and pipeline maintenance
+    sentiment_sources:
+      - Henry Hub front-month futures (NG=F) overnight move
+      - European (TTF) and Asian (JKM) gas prices
+      - Commitments of Traders positioning in natural gas
+      - weather-model changes (GFS and European models) reported by energy news
+    news_rules: Natural gas reacts most to weather-model shifts and the weekly storage number. Note when the futures contract rolls.
+    sentiment_rules: The overnight futures move is the strongest signal for the 6 AM run.
+
+  bitcoin:
+    news_tickers: [COIN, MSTR, HOOD]
+    finnhub_categories: [crypto]
+    alpha_vantage: {tickers: "CRYPTO:BTC"}
+    news_focus:
+      - spot bitcoin ETF flows (inflows/outflows of IBIT, FBTC, GBTC, BTC)
+      - crypto regulation and enforcement (SEC, CFTC, Congress), exchange incidents or hacks
+      - US macro and Fed liquidity, US dollar strength
+      - large liquidations, whale or treasury-company purchases or sales
+    sentiment_sources:
+      - bitcoin spot price (BTC-USD) over the past 12 hours - it trades 24/7
+      - perpetual futures funding rates and open interest
+      - Crypto Fear and Greed Index
+      - Nasdaq futures (risk-on / risk-off)
+    news_rules: Because bitcoin trades around the clock, most news is already in the BTC-USD price; focus on what is scheduled next.
+    sentiment_rules: The ETF gaps toward the BTC-USD move made while US markets were closed.
+
+  silver:
+    news_tickers: [PAAS, WPM, HL]
+    finnhub_categories: [general, forex]
+    alpha_vantage: {topics: "economy_monetary"}
+    news_focus:
+      - US dollar index and real Treasury yields
+      - Fed policy expectations, CPI/PCE, jobs data
+      - gold price moves and central-bank buying
+      - industrial demand (solar panels, electronics), China data, mine supply
+    sentiment_sources:
+      - silver futures (SI=F) and gold futures overnight move
+      - US dollar index (DXY) direction
+      - Commitments of Traders positioning in silver
+      - precious-metals tone in financial news and social media
+    news_rules: Silver follows gold and the dollar most days; industrial news matters on slower days.
+    sentiment_rules: The overnight futures move is the strongest signal for the 6 AM run.
+
+# -----------------------------------------------------------------------------
+# Email report sent as the last step of every run.
+# The sender account and its app password are GitHub Secrets (SMTP_USERNAME,
+# SMTP_PASSWORD).
+# RECIPIENTS: while this repository is PUBLIC, keep addresses out of this file
+# and put them in the GitHub Secret EMAIL_TO, comma-separated, e.g.
+#     you@gmail.com,someone@yahoo.com
+# EMAIL_TO always wins. If you make the repository private you may list them
+# here instead, one per line:
+#   to:
+#     - you@gmail.com
+#     - someone@yahoo.com
+# -----------------------------------------------------------------------------
+email:
+  enabled: true
+  to: []
+  subject_prefix: "[Price Predictor]"
+  smtp_host: smtp.gmail.com   # Gmail. For Yahoo Mail use smtp.mail.yahoo.com
+  smtp_port: 465              # 465 = SSL. Use 587 for STARTTLS servers.
+  send_on_error: true         # email a short failure notice if a run crashes
+
+# -----------------------------------------------------------------------------
+# AI models. Free-tier availability changes; if a model stops being free, put
+# the one Google AI Studio lists as free first.
+# -----------------------------------------------------------------------------
+llm:
+  search_models: [gemini-2.5-flash, gemini-2.5-flash-lite]     # used with Google Search grounding
+  reasoning_models: [gemini-2.5-flash, gemini-2.5-flash-lite]  # prediction and self-improvement
+  groq_fallback_model: llama-3.3-70b-versatile                 # only if GROQ_API_KEY is set
+  seconds_between_calls: 6                                      # stays under free per-minute limits

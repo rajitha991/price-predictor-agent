@@ -1,0 +1,93 @@
+"""Step 0: score previous predictions, compute rolling accuracy, and rewrite the research
+strategy (steps 2 and 3) of any group whose ETFs fall below the accuracy target."""
+import json
+from datetime import timedelta
+
+from .log import log
+from .store import parse_time
+
+
+def validate(rows, symbol, price, now):
+    """Score this ETF's open predictions that are due. Returns the row just scored (or None)."""
+    scored = None
+    for r in rows:
+        if r.get("ticker") != symbol or r.get("status") != "open":
+            continue
+        target = parse_time(r["target_time"])
+        if now < target - timedelta(minutes=45):
+            continue  # not due yet
+        if now > target + timedelta(hours=4):
+            r["status"] = "expired"  # a run was missed; never score against the wrong time
+            continue
+        low, high, mid, prev = (float(r[k]) for k in ("low", "high", "mid", "price"))
+        r["actual"] = f"{price:.2f}"
+        r["hit"] = "1" if low <= price <= high else "0"
+        r["direction_ok"] = "1" if (r["direction"] == "up") == (price >= prev) else "0"
+        r["error_pct"] = f"{(price - mid) / mid * 100:.2f}"
+        r["status"] = "validated"
+        r["validated_at"] = now.isoformat(timespec="minutes")
+        scored = r
+        log(f"{symbol}: scored {r['slot_id']} range {low:.2f}-{high:.2f} actual {price:.2f} "
+            f"{'HIT' if r['hit'] == '1' else 'MISS'}")
+    return scored
+
+
+def accuracy(rows, symbol, window):
+    """Rolling stats for one ETF: hit rate, count, avg width (% of price), direction accuracy."""
+    done = [r for r in rows if r.get("ticker") == symbol and r.get("status") == "validated"][-window:]
+    if not done:
+        return {"hit_rate": None, "n": 0, "avg_width_pct": None, "direction_rate": None}
+    n = len(done)
+    return {
+        "hit_rate": sum(int(r["hit"]) for r in done) / n,
+        "n": n,
+        "avg_width_pct": sum((float(r["high"]) - float(r["low"])) / float(r["price"]) for r in done) / n * 100,
+        "direction_rate": sum(int(r["direction_ok"]) for r in done) / n,
+    }
+
+
+def improve_strategy(llm, strategy, rows, members, stats, target, window, now):
+    """Ask Gemini to diagnose the misses and rewrite this group's research strategy."""
+    symbols = [m["symbol"] for m in members]
+    recent = [r for r in rows if r.get("ticker") in symbols and r.get("status") == "validated"]
+    misses = [{k: r[k] for k in ("ticker", "slot_id", "price", "low", "high", "actual", "news_score",
+                                  "sentiment_score", "news_summary", "sentiment_summary", "reasoning")}
+              for r in recent[-window * len(symbols):] if r["hit"] == "0"]
+    editable = {k: v for k, v in strategy.items() if k not in ("changelog", "seed_hash", "group", "version")}
+    prompt = f"""You tune the research strategy behind a 12-hour ETF price-range predictor.
+Theme: {strategy['group']}. ETFs: {json.dumps([{m['symbol']: m['description']} for m in members])}
+Rolling accuracy per ETF (target {target:.0%}): {json.dumps(stats)}
+
+Current strategy:
+{json.dumps(editable, indent=1)}
+
+Predictions that MISSED (actual price outside the predicted range):
+{json.dumps(misses, indent=1)[:14000]}
+
+Diagnose why the NEWS research (step 2) and the SENTIMENT research (step 3) missed these moves:
+wrong topics, missing companies, missed scheduled events, wrong weighting, timing assumptions.
+Then return the improved strategy.
+Rules:
+- Return the same keys: news_tickers, news_focus, sentiment_sources, news_rules, sentiment_rules, calibration.
+- calibration has one entry per ETF with width_multiplier (0.8-2.0) and llm_shift_cap (0.2-0.8).
+  Raise width_multiplier only if the misses look like genuine volatility, not bad research.
+  Never widen just to score more hits.
+- Add "change_note": one or two sentences on what you changed and why.
+Reply with JSON only."""
+    new = llm.ask_json(prompt)
+    note = str(new.pop("change_note", "strategy updated"))[:400]
+    for key in ("news_tickers", "news_focus", "sentiment_sources", "news_rules", "sentiment_rules"):
+        if new.get(key):
+            strategy[key] = new[key]
+    for sym, cal in (new.get("calibration") or {}).items():
+        if sym in strategy["calibration"] and isinstance(cal, dict):
+            c = strategy["calibration"][sym]
+            c["width_multiplier"] = min(2.0, max(0.8, float(cal.get("width_multiplier", c["width_multiplier"]))))
+            c["llm_shift_cap"] = min(0.8, max(0.2, float(cal.get("llm_shift_cap", c["llm_shift_cap"]))))
+    strategy["version"] += 1
+    strategy["changelog"] = (strategy.get("changelog", []) + [{
+        "version": strategy["version"], "date": now.isoformat(timespec="minutes"),
+        "accuracy_before": {s: (None if v["hit_rate"] is None else round(v["hit_rate"], 3)) for s, v in stats.items()},
+        "note": note}])[-30:]
+    log(f"{strategy['group']}: strategy -> v{strategy['version']}: {note}")
+    return note
