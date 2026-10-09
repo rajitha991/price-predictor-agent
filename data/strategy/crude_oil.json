@@ -1,0 +1,48 @@
+{
+  "group": "crude_oil",
+  "version": 1,
+  "seed_hash": "51a25b344f",
+  "news_queries": [
+    "oil prices",
+    "OPEC+ output OR production cut OR quota",
+    "EIA crude inventories OR API crude stocks",
+    "Middle East OR Russia oil supply sanctions"
+  ],
+  "news_tickers": [
+    "XOM",
+    "CVX",
+    "OXY",
+    "COP",
+    "SLB"
+  ],
+  "market_indicators": [
+    "CL=F",
+    "BZ=F",
+    "RB=F",
+    "HO=F",
+    "XLE",
+    "DX-Y.NYB",
+    "NQ=F"
+  ],
+  "news_focus": [
+    "OPEC+ meetings, quotas and Saudi/Russian supply decisions",
+    "US inventory data (API Tuesdays 4:30 PM ET, EIA Wednesdays 10:30 AM ET) versus expectations",
+    "geopolitical supply risk (Middle East, Russia sanctions, shipping lanes) and hurricanes in the Gulf",
+    "demand signals (China data, US gasoline demand, refinery runs) and the US dollar"
+  ],
+  "news_rules": "Crude reacts most to OPEC+ headlines, inventory surprises and supply disruptions; note when the front-month futures contract rolls (USO rolls monthly).",
+  "sentiment_rules": "The overnight CL=F / Brent (BZ=F) futures move is the strongest signal for the 6 AM run; a stronger dollar is mildly bearish.",
+  "calibration": {
+    "USO": {
+      "width_multiplier": 1.0,
+      "llm_shift_cap": 0.5
+    }
+  },
+  "changelog": [
+    {
+      "version": 1,
+      "date": "2026-10-09T07:27-04:00",
+      "note": "created from config.yaml"
+    }
+  ]
+}
