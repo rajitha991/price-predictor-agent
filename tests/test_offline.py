@@ -362,3 +362,26 @@ def test_schedule_covers_both_daylight_and_standard_time():
                             hits["PM"].append(hm)
         for s, opens in (("AM", "05:55"), ("PM", "17:55")):
             assert len(hits[s]) >= 2 and min(hits[s]) <= opens, (day, s, sorted(hits[s]))
+
+
+def test_busy_model_is_skipped_for_rest_of_run(monkeypatch):
+    cfg = load_config()
+    cfg["llm"]["seconds_between_calls"] = 0
+    cfg["llm"]["models"] = ["busy-model", "ok-model"]
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    import agent.llm as llm_mod
+    monkeypatch.setattr(llm_mod.time, "sleep", lambda s: None)
+    llm = LLM(cfg)
+    llm._checked = True
+    tried = []
+
+    def fake(prompt, model, search):
+        tried.append(model)
+        if model == "busy-model":
+            raise RuntimeError("503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand.'}}")
+        return '{"ok": 1}'
+    monkeypatch.setattr(llm, "_gemini", fake)
+    for _ in range(3):
+        llm.ask_json("x")
+    assert tried == ["busy-model", "busy-model", "ok-model", "ok-model", "ok-model"]

@@ -115,7 +115,7 @@ class LLM:
             for model in self.models:
                 if model in self._dead:
                     continue
-                for attempt in range(3):
+                for attempt in range(2):
                     t0 = time.time()
                     try:
                         self._wait()
@@ -135,15 +135,17 @@ class LLM:
                             log(f"Gemini {model} unavailable: {reason}")
                             break
                         busy = any(s in msg for s in ("429", "RESOURCE_EXHAUSTED", "503", "UNAVAILABLE", "500", "overloaded"))
-                        if busy and attempt < 2:
-                            wait = 20 * (attempt + 1)
+                        if busy and attempt < 1:
+                            wait = 15
                             log(f"Gemini {model} busy/limited ({reason}); retrying in {wait}s")
                             time.sleep(wait)
                             continue
                         errors.append(f"{model}: {reason}")
                         log(f"Gemini {model} failed: {reason}")
-                        if "429" in msg or "RESOURCE_EXHAUSTED" in msg:
-                            self._dead.add(model)  # daily quota gone for this model
+                        if busy:
+                            # quota used up or model overloaded: skip it for the rest of this run
+                            # instead of waiting on it for every call
+                            self._dead.add(model)
                         break
         else:
             errors.append("GEMINI_API_KEY is not set")
