@@ -385,3 +385,16 @@ def test_busy_model_is_skipped_for_rest_of_run(monkeypatch):
     for _ in range(3):
         llm.ask_json("x")
     assert tried == ["busy-model", "busy-model", "ok-model", "ok-model", "ok-model"]
+
+
+def test_expected_move_column_colour_and_sign():
+    up = report._expected_move(40.0, {"mid": "41.00"})
+    down = report._expected_move(40.0, {"mid": "38.00"})
+    flat = report._expected_move(40.0, {"mid": "40.00"})
+    assert up[0] == "+2.50%" and "#1b7f3b" in up[1] and "font-weight:bold" in up[1]
+    assert down[0] == "-5.00%" and "#b42318" in down[1] and "font-weight:bold" in down[1]
+    assert flat[0] == "0.00%" and report._expected_move(None, None)[0] == "n/a"
+    run = {"session_label": "x", "items": [{"symbol": "SOXL", "price": 40.0, "current": {
+        "low": "38", "high": "44", "mid": "41", "direction": "up", "confidence": "0.6", "reasoning": "r"}}]}
+    subject, text, html = report.build_report(run)
+    assert "Expected move:       +2.50%" in text and "Expected move" in html and "+2.50%" in html

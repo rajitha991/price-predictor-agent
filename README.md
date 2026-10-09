@@ -240,9 +240,11 @@ Subject: `[Price Predictor] Thu Oct 8 6 AM run: SOXL 39.74-45.39; SOXS …`
 
 One row per ETF:
 
-| ETF | Previous prediction | Current price | Current prediction (next 12 h) | Reasoning |
-|-----|--------------------|---------------|-------------------------------|-----------|
-| SOXL | Made Wed 6 PM at 41.37: 39.74–45.39 (mid 42.47, up). **Result: HIT**, actual 43.00 | 43.00 (source, time) | 41.30–47.18 (mid 44.14), up, confidence 0.60 · rolling accuracy | the news/sentiment that drove it |
+| ETF | Previous prediction | Current price | Current prediction (next 12 h) | Expected move | Reasoning |
+|-----|--------------------|---------------|-------------------------------|---------------|-----------|
+| SOXL | Made Wed 6 PM at 41.37: 39.74–45.39 (mid 42.47, up). **Result: HIT**, actual 43.00 | 43.00 (session, time) | 41.30–47.18 (mid 44.14), up, confidence 0.60 · rolling accuracy | **+2.65%** (bold green; bold red when negative) | the news/sentiment that drove it |
+
+**Expected move** = predicted mid ÷ current price − 1, shown with its sign.
 
 Below the table: strategy changes made this run and any problems (e.g. a research call that
 failed). If a run crashes you get a short **run FAILED** email with a link to the log.

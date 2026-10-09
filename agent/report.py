@@ -34,6 +34,22 @@ def _prev_text(prev):
     return f"{made}: {rng}. Due {_fmt_time(prev['target_time'])} - scored at the next run after that.", "none"
 
 
+def _expected_move(price, cur):
+    """Signed % change from the current price to the predicted mid: (text, html).
+    Bold green for up, bold red for down, grey when flat or not predicted."""
+    if price is None or not cur:
+        return "n/a", "<span style='color:#777'>n/a</span>"
+    pct = (float(cur["mid"]) / float(price) - 1) * 100
+    label = f"{pct:+.2f}%"
+    if round(pct, 2) > 0:
+        colour = "#1b7f3b"
+    elif round(pct, 2) < 0:
+        colour = "#b42318"
+    else:
+        return "0.00%", "<span style='color:#777;font-weight:bold'>0.00%</span>"
+    return label, f"<span style='color:{colour};font-weight:bold;font-size:14px'>{label}</span>"
+
+
 def _acc_text(stats):
     if not stats or stats["hit_rate"] is None:
         return "no scored predictions yet"
@@ -58,8 +74,10 @@ def build_report(run):
         else:
             cur_txt, reasoning = "Not predicted", it.get("skip_reason", "")
         acc = _acc_text(it.get("stats"))
+        move_txt, move_html = _expected_move(it.get("price"), cur)
         text += [f"== {it['symbol']} ==", f"Previous prediction: {prev_txt}", f"Current price:       {price}",
-                 f"Current prediction:  {cur_txt}", f"Reasoning:           {reasoning}", f"Accuracy:            {acc}", ""]
+                 f"Current prediction:  {cur_txt}", f"Expected move:       {move_txt}",
+                 f"Reasoning:           {reasoning}", f"Accuracy:            {acc}", ""]
         colour = {"hit": "#1b7f3b", "miss": "#b42318"}.get(verdict, "#555")
         rows_html.append(
             "<tr>"
@@ -67,6 +85,7 @@ def build_report(run):
             f"<td style='{TD}color:{colour}'>{html.escape(prev_txt)}</td>"
             f"<td style='{TD}'>{price}<br><span style='color:#777;font-size:11px'>{html.escape(it.get('price_source', ''))}</span></td>"
             f"<td style='{TD}'>{html.escape(cur_txt)}<br><span style='color:#777;font-size:11px'>{html.escape(acc)}</span></td>"
+            f"<td style='{TD}text-align:right;white-space:nowrap'>{move_html}</td>"
             f"<td style='{TD}'>{html.escape(reasoning)}</td></tr>")
     extra_html = ""
     if run.get("notes"):
@@ -86,7 +105,8 @@ def build_report(run):
 <table style="border-collapse:collapse;width:100%">
 <tr style="background:#1f4e79;color:#fff">
 <th style="{TH}">ETF</th><th style="{TH}">Previous prediction</th><th style="{TH}">Current price</th>
-<th style="{TH}">Current prediction (next 12 h)</th><th style="{TH}">Reasoning</th></tr>
+<th style="{TH}">Current prediction (next 12 h)</th><th style="{TH}">Expected move<br>(mid vs price)</th>
+<th style="{TH}">Reasoning</th></tr>
 {''.join(rows_html)}
 </table>{extra_html}
 <p style="color:#777;font-size:11px">Diagnostics: {html.escape(run.get('diagnostics', ''))}</p>
