@@ -5,13 +5,13 @@ twice every weekday, scores its own past forecasts, rewrites its research strate
 accuracy drops, and emails a report after every run.
 
 - **Runs:** about 6 AM and 6 PM US Eastern, Monday to Friday, on GitHub Actions (free).
-- **ETFs:** set in [`config.yaml`](config.yaml). Starts with SOXL, SOXS, BOIL, BTC, AGQ.
+- **ETFs:** set in [`config.yaml`](config.yaml). Currently SOXL, BOIL, USO, BTC, AGQ.
 - **Brain:** Google Gemini (free tier from Google AI Studio), fed with evidence the agent
   gathers from free news and market-data feeds.
 - **Cost:** $0. No server, and your computer can be off.
 
 > **Not financial advice.** This is a forecasting experiment. Leveraged and inverse ETFs
-> (SOXL, SOXS, BOIL, AGQ) move fast and lose value over time; treat the output as a research
+> (SOXL, BOIL, AGQ) move fast and lose value over time; treat the output as a research
 > log, not as trading signals.
 
 ---
@@ -78,13 +78,15 @@ flowchart TD
 
 ### Research groups
 
-ETFs that share an underlying share one research call, which keeps the agent inside the free
-quota and keeps paired ETFs consistent (SOXL and SOXS always get opposite directions).
+ETFs that share an underlying theme share one research call, which keeps the agent inside the
+free quota and keeps related ETFs consistent (e.g. a bull and a bear fund on the same index
+would always get opposite directions).
 
 | Group | ETFs | Overnight proxy fed to the AI | Key drivers researched |
 |-------|------|------------------------------|------------------------|
-| `semiconductors` | SOXL (+3x), SOXS (−3x) | Nasdaq-100 futures `NQ=F` | chip earnings, export controls, AI capex, macro, Asian chip stocks |
+| `semiconductors` | SOXL (+3x) | Nasdaq-100 futures `NQ=F` | chip earnings, export controls, AI capex, macro, Asian chip stocks |
 | `natural_gas` | BOIL (+2x) | Henry Hub futures `NG=F` | weather models, EIA storage report (Thu 10:30 ET), LNG terminals |
+| `crude_oil` | USO (1x WTI crude) | WTI futures `CL=F` | OPEC+, API/EIA inventories (Tue 4:30 PM / Wed 10:30 AM ET), geopolitics, Brent, gasoline, dollar |
 | `bitcoin` | BTC (Grayscale Bitcoin Mini Trust, 1x) | `BTC-USD` (trades 24/7) | ETF flows, regulation, liquidations, funding rates |
 | `silver` | AGQ (+2x) | silver futures `SI=F` | US dollar, real yields, Fed, gold, industrial demand |
 
@@ -236,13 +238,16 @@ Three places, all US Eastern unless noted:
 
 ### 6.1 The email
 
-Subject: `[Price Predictor] Thu Oct 8 6 AM run: SOXL 39.74-45.39; SOXS …`
+Subject: `[Price Predictor] Thu Oct 8 6 AM run: SOXL 39.74-45.39; BOIL …`
 
 One row per ETF:
 
-| ETF | Previous prediction | Current price | Current prediction (next 12 h) | Expected move | Reasoning |
-|-----|--------------------|---------------|-------------------------------|---------------|-----------|
-| SOXL | Made Wed 6 PM at 41.37: 39.74–45.39 (mid 42.47, up). **Result: HIT**, actual 43.00 | 43.00 (session, time) | 41.30–47.18 (mid 44.14), up, confidence 0.60 · rolling accuracy | **+2.65%** (bold green; bold red when negative) | the news/sentiment that drove it |
+| ETF | Previous prediction accuracy | Current price | Current prediction (next 12 h) | Expected move | Reasoning |
+|-----|-----------------------------|---------------|-------------------------------|---------------|-----------|
+| SOXL | **87% HIT** (bold green; bold red for a miss) — made Wed 6 PM at 41.37: 39.74–45.39 (mid 42.47); actual 43.00 at Thu 6 AM | 43.00 (session, time) | 41.30–47.18 (mid 44.14), up, confidence 0.60 · rolling accuracy | **+2.65%** (bold green; bold red when negative) | the news/sentiment that drove it |
+
+**Previous prediction accuracy** = the 0–100% score of the most recent scored prediction for
+that ETF (see section 7). If its target time hasn't arrived yet it shows *Pending (due …)*.
 
 **Expected move** = predicted mid ÷ current price − 1, shown with its sign.
 
@@ -267,6 +272,7 @@ and open in LibreOffice Calc / Excel.
 | `session` | `AM`, `PM` (scheduled) or `ADHOC` (manual) |
 | `status` | `open` (waiting for its target time), `validated`, `expired` (no price history at the target time), `test` (old test rows from setup day, never scored) |
 | `actual_time` | the time of the trade used to score it (at or just before the target time) |
+| `score` | 0–100% accuracy score (section 7) |
 | `actual`, `hit`, `direction_ok`, `error_pct`, `validated_at` | the score |
 
 Useful checks: filter `status = validated`, then average `hit` per `ticker` (accuracy), average
@@ -354,7 +360,15 @@ re-enable under *Actions → Price predictor → Enable workflow*.
 
 - **Hit:** the price at the prediction's target time (12 h after it was made) is inside the
   predicted `low`–`high`. Scheduled and ad-hoc predictions count the same.
-- **Rolling accuracy:** hit rate over the last 20 scored predictions, **per ETF**.
+- **Accuracy score (0–100%)** for each scored prediction — how close the actual price came to
+  the predicted mid, measured in units of the predicted range:
+  - **100%** = exactly the predicted mid
+  - **50%** = right on the edge of the predicted range (so every hit scores 50–100%)
+  - **0%** = a full half-range or more beyond the edge (every miss scores below 50%)
+  - Example: range 40–44, mid 42 → actual 43 scores 75%, 44 scores 50%, 45 scores 25%, 46+ scores 0%.
+  Saved in the `score` column of the log; the email shows it per ETF plus the rolling average.
+- **Rolling accuracy:** hit rate over the last 20 scored predictions, **per ETF** (this is what
+  the 80% self-improvement target uses).
 - **Also tracked:** direction accuracy and average range width, so you can see whether the
   agent gets *sharper* or merely *wider*. Realistically expect direction accuracy around
   50–60%; the value of the research is in sizing and centring the range around events.

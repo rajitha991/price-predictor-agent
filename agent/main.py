@@ -48,11 +48,16 @@ def _clock(dt):
 
 
 def _previous_row(rows, sym, scored, created_before):
+    """The prediction whose accuracy the email shows: one scored in this run if any, else the
+    most recently scored one, else the latest prediction still waiting for its target time."""
     if scored:
         return scored[-1]
-    earlier = [r for r in rows if r.get("ticker") == sym and r.get("status") in ("open", "validated", "expired")
-               and r.get("created_at", "") < created_before]
-    return earlier[-1] if earlier else None
+    earlier = [r for r in rows if r.get("ticker") == sym and r.get("created_at", "") < created_before]
+    validated = [r for r in earlier if r.get("status") == "validated"]
+    if validated:
+        return validated[-1]
+    pending = [r for r in earlier if r.get("status") in ("open", "expired")]
+    return pending[-1] if pending else None
 
 
 def run(cfg, now, mode="scheduled"):

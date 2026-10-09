@@ -33,14 +33,14 @@ tickers:
     group: semiconductors
     description: Direxion Daily Semiconductor Bull 3X - about +3x the daily move of the NYSE Semiconductor Index.
     overnight_proxy: NQ=F
-  - symbol: SOXS
-    group: semiconductors
-    description: Direxion Daily Semiconductor Bear 3X - about -3x the daily move of the NYSE Semiconductor Index (the inverse of SOXL).
-    overnight_proxy: NQ=F
   - symbol: BOIL
     group: natural_gas
     description: ProShares Ultra Bloomberg Natural Gas - about +2x the daily move of Henry Hub natural gas futures.
     overnight_proxy: NG=F
+  - symbol: USO
+    group: crude_oil
+    description: United States Oil Fund - tracks front-month WTI crude oil futures, 1x (not leveraged).
+    overnight_proxy: CL=F
   - symbol: BTC
     group: bitcoin
     description: Grayscale Bitcoin Mini Trust ETF (NYSE Arca) - holds spot bitcoin, 1x. Bitcoin trades 24/7; the ETF only in US sessions.
@@ -105,6 +105,25 @@ groups:
       - US dry gas production and pipeline maintenance
     news_rules: Natural gas reacts most to weather-model shifts and the weekly storage number. Note when the futures contract rolls.
     sentiment_rules: The overnight NG=F futures move is the strongest signal for the 6 AM run; European TTF gas is secondary.
+
+  crude_oil:
+    news_queries:
+      - oil prices
+      - OPEC+ output OR production cut OR quota
+      - EIA crude inventories OR API crude stocks
+      - Middle East OR Russia oil supply sanctions
+    news_tickers: [XOM, CVX, OXY, COP, SLB]
+    finnhub_categories: [general]
+    alpha_vantage: {topics: "energy_transportation"}
+    market_indicators: ["CL=F", "BZ=F", "RB=F", "HO=F", "XLE", "DX-Y.NYB", "NQ=F"]
+    extras: []
+    news_focus:
+      - OPEC+ meetings, quotas and Saudi/Russian supply decisions
+      - US inventory data (API Tuesdays 4:30 PM ET, EIA Wednesdays 10:30 AM ET) versus expectations
+      - geopolitical supply risk (Middle East, Russia sanctions, shipping lanes) and hurricanes in the Gulf
+      - demand signals (China data, US gasoline demand, refinery runs) and the US dollar
+    news_rules: Crude reacts most to OPEC+ headlines, inventory surprises and supply disruptions; note when the front-month futures contract rolls (USO rolls monthly).
+    sentiment_rules: The overnight CL=F / Brent (BZ=F) futures move is the strongest signal for the 6 AM run; a stronger dollar is mildly bearish.
 
   bitcoin:
     news_queries:

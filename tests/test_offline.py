@@ -38,7 +38,7 @@ def env(tmp_path, monkeypatch):
         monkeypatch.delenv(k, raising=False)
     monkeypatch.setenv("GEMINI_API_KEY", "test-key")
     monkeypatch.setattr(LLM, "ask", fake_ask)
-    prices = {"SOXL": 40.0, "SOXS": 10.0, "BOIL": 30.0, "BTC": 50.0, "AGQ": 60.0}
+    prices = {"SOXL": 40.0, "BOIL": 30.0, "USO": 70.0, "BTC": 50.0, "AGQ": 60.0}
     state = {"prices": prices, "now": None}
     monkeypatch.setattr(market, "latest_price",
                         lambda sym, tz, key="": (state["prices"][sym], state["now"], "test"))
@@ -58,7 +58,7 @@ def env(tmp_path, monkeypatch):
 
 def test_config_has_five_etfs():
     cfg = load_config()
-    assert [t["symbol"] for t in cfg["tickers"]] == ["SOXL", "SOXS", "BOIL", "BTC", "AGQ"]
+    assert [t["symbol"] for t in cfg["tickers"]] == ["SOXL", "BOIL", "USO", "BTC", "AGQ"]
     assert len(cfg["email"]["to"]) == 2
 
 
@@ -91,7 +91,8 @@ def test_full_cycle_predict_validate_improve_email(env):
     soxl = next(r for r in rows if r["ticker"] == "SOXL")
     assert float(soxl["low"]) < 40.0 * 1.05 and float(soxl["high"]) > 40.0  # caps applied (width<=1.4)
     subject, text, html = state["sent"][-1]
-    assert "SOXL" in subject and "Previous prediction" in text and "SOXL reasoning" in html
+    assert "SOXL" in subject and "Previous accuracy:   No previous prediction yet" in text and "SOXL reasoning" in html
+    assert "Previous prediction accuracy" in html
     assert "Diagnostics: Run time" in text
 
     # same slot again -> nothing new
@@ -105,7 +106,9 @@ def test_full_cycle_predict_validate_improve_email(env):
     am = [r for r in rows if r["slot_id"] == "2026-10-08-AM"]
     assert all(r["status"] == "validated" for r in am)
     assert next(r for r in am if r["ticker"] == "SOXL")["hit"] == "0"
-    assert "MISS" in state["sent"][-1][1]
+    text = state["sent"][-1][1]
+    assert "Previous accuracy:   0% (MISS" in text      # SOXL at 80 is far outside its range
+    assert "Previous accuracy:   " in text and "% (HIT" in text
 
     # fake 5 scored misses for SOXL -> next run rewrites the semiconductor strategy, with caps
     extra = []
@@ -157,7 +160,7 @@ def test_adhoc_run_any_time_is_real_and_scored_later(env, monkeypatch):
     monkeypatch.setattr(market, "latest_price", lambda sym, tz, key="": (state["prices"][sym], state["now"], "test"))
     state["now"] = datetime(2026, 10, 9, 6, 0, tzinfo=ET)
     info = agent_main.run(cfg, state["now"])
-    assert "Due Fri" in state["sent"][-1][1]
+    assert "Pending (due Fri" in state["sent"][-1][1]
     # the 6 PM run scores both ad-hoc runs using the price at their 8:20 / 8:25 AM targets
     state["now"] = datetime(2026, 10, 9, 18, 0, tzinfo=ET)
     agent_main.run(cfg, state["now"])
@@ -307,7 +310,7 @@ def test_skip_email_env(monkeypatch):
 def test_gate_runs_only_when_needed():
     from agent import gate
     text = (store.ROOT / "config.yaml").read_text()
-    syms = ["SOXL", "SOXS", "BOIL", "BTC", "AGQ"]
+    syms = ["SOXL", "BOIL", "USO", "BTC", "AGQ"]
     thu_am = datetime(2026, 10, 8, 5, 52, tzinfo=ET)
     assert gate.decide(thu_am, text, [])[0] is True
     some = [{"slot_id": "2026-10-08-AM", "ticker": s} for s in syms[:3]]
@@ -398,3 +401,25 @@ def test_expected_move_column_colour_and_sign():
         "low": "38", "high": "44", "mid": "41", "direction": "up", "confidence": "0.6", "reasoning": "r"}}]}
     subject, text, html = report.build_report(run)
     assert "Expected move:       +2.50%" in text and "Expected move" in html and "+2.50%" in html
+
+
+def test_accuracy_score_scale():
+    from agent.evaluate import accuracy_score
+    assert accuracy_score(40, 44, 42, 42) == 100.0      # exactly the mid
+    assert accuracy_score(40, 44, 42, 44) == 50.0       # on the top edge
+    assert accuracy_score(40, 44, 42, 40) == 50.0       # on the bottom edge
+    assert accuracy_score(40, 44, 42, 43) == 75.0       # halfway between mid and edge
+    assert accuracy_score(40, 44, 42, 46) == 0.0        # a half-range beyond the edge
+    assert accuracy_score(40, 44, 42, 45) == 25.0       # outside: miss scores below 50
+    assert accuracy_score(38, 44, 40, 39) == 75.0       # asymmetric range: each side separately
+
+
+def test_previous_accuracy_cell():
+    prev = {"created_at": "2026-10-08T06:02-04:00", "price": "40", "low": "38", "high": "44", "mid": "41",
+            "status": "validated", "hit": "1", "actual": "42.50", "actual_time": "2026-10-08T18:02-04:00", "score": "75.0"}
+    text, cell = report._prev_text(prev)
+    assert text.startswith("75% (HIT") and "#1b7f3b" in cell and "75%" in cell
+    prev.update(hit="0", actual="47", score="0.0")
+    text, cell = report._prev_text(prev)
+    assert text.startswith("0% (MISS") and "#b42318" in cell
+    assert report._prev_text(None)[0] == "No previous prediction yet"

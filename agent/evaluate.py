@@ -7,6 +7,16 @@ from .log import log
 from .store import parse_time
 
 
+def accuracy_score(low, high, mid, actual):
+    """0-100 closeness score. 100 = actual exactly at the predicted mid; 50 = on the edge of
+    the predicted range; 0 = a full half-range (or more) beyond the edge. Any hit scores
+    50-100, any miss below 50. Each side of the range is measured separately."""
+    half = (high - mid) if actual >= mid else (mid - low)
+    if half <= 0:
+        return 100.0 if actual == mid else 0.0
+    return round(max(0.0, 100.0 * (1 - abs(actual - mid) / (2 * half))), 1)
+
+
 def validate(rows, symbol, now, price_lookup):
     """Score every open prediction for this ETF whose target time has passed, against the
     price AT the target time (price_lookup(target) -> (price, time) or None).
@@ -30,11 +40,12 @@ def validate(rows, symbol, now, price_lookup):
         r["hit"] = "1" if low <= price <= high else "0"
         r["direction_ok"] = "1" if (r["direction"] == "up") == (price >= prev) else "0"
         r["error_pct"] = f"{(price - mid) / mid * 100:.2f}"
+        r["score"] = f"{accuracy_score(low, high, mid, price):.1f}"
         r["status"] = "validated"
         r["validated_at"] = now.isoformat(timespec="minutes")
         scored.append(r)
         log(f"{symbol}: scored {r['slot_id']} range {low:.2f}-{high:.2f} actual {price:.2f} "
-            f"at {when:%a %H:%M} {'HIT' if r['hit'] == '1' else 'MISS'}")
+            f"at {when:%a %H:%M} {'HIT' if r['hit'] == '1' else 'MISS'} score {r['score']}%")
     return scored
 
 
@@ -42,9 +53,12 @@ def accuracy(rows, symbol, window):
     """Rolling stats for one ETF: hit rate, count, avg width (% of price), direction accuracy."""
     done = [r for r in rows if r.get("ticker") == symbol and r.get("status") == "validated"][-window:]
     if not done:
-        return {"hit_rate": None, "n": 0, "avg_width_pct": None, "direction_rate": None}
+        return {"hit_rate": None, "n": 0, "avg_width_pct": None, "direction_rate": None, "avg_score": None}
     n = len(done)
+    scores = [float(r["score"]) if r.get("score") else
+              accuracy_score(float(r["low"]), float(r["high"]), float(r["mid"]), float(r["actual"])) for r in done]
     return {
+        "avg_score": sum(scores) / n,
         "hit_rate": sum(int(r["hit"]) for r in done) / n,
         "n": n,
         "avg_width_pct": sum((float(r["high"]) - float(r["low"])) / float(r["price"]) for r in done) / n * 100,

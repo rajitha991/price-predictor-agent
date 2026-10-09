@@ -6,6 +6,7 @@ import ssl
 from email.message import EmailMessage
 
 from .config import secret
+from .evaluate import accuracy_score
 from .log import log
 
 DISCLAIMER = "Automated research experiment - not financial advice."
@@ -21,17 +22,31 @@ def _fmt_time(iso):
 
 
 def _prev_text(prev):
+    """Previous prediction accuracy: (plain text, html cell)."""
     if not prev:
-        return "None yet", "none"
-    rng = f"{float(prev['low']):.2f} - {float(prev['high']):.2f} (mid {float(prev['mid']):.2f}, {prev['direction']})"
-    made = f"Made {_fmt_time(prev['created_at'])} at {float(prev['price']):.2f}"
+        msg = "No previous prediction yet"
+        return msg, f"<span style='color:#777'>{msg}</span>"
+    made = (f"made {_fmt_time(prev['created_at'])} at {float(prev['price']):.2f}: "
+            f"{float(prev['low']):.2f} - {float(prev['high']):.2f} (mid {float(prev['mid']):.2f})")
     if prev.get("status") == "validated":
+        score = float(prev.get("score") or accuracy_score(float(prev["low"]), float(prev["high"]),
+                                                          float(prev["mid"]), float(prev["actual"])))
         verdict = "HIT" if prev["hit"] == "1" else "MISS"
         at = f" at {_fmt_time(prev['actual_time'])}" if prev.get("actual_time") else ""
-        return f"{made}: {rng}. Result: {verdict}, actual {prev['actual']}{at}", verdict.lower()
+        detail = f"{verdict} - {made}; actual {prev['actual']}{at}"
+        colour = "#1b7f3b" if prev["hit"] == "1" else "#b42318"
+        return (f"{score:.0f}% ({detail})",
+                f"<span style='color:{colour};font-weight:bold;font-size:15px'>{score:.0f}%</span> "
+                f"<span style='color:{colour};font-weight:bold'>{verdict}</span><br>"
+                f"<span style='color:#777;font-size:11px'>{html.escape(made)}; actual {prev['actual']}{at}</span>")
     if prev.get("status") == "expired":
-        return f"{made}: {rng}. Not scored (no price history at its target time).", "none"
-    return f"{made}: {rng}. Due {_fmt_time(prev['target_time'])} - scored at the next run after that.", "none"
+        msg = "Not scored (no price history at its target time)"
+        return f"{msg} - {made}", (f"<span style='color:#777'>{msg}</span><br>"
+                                   f"<span style='color:#777;font-size:11px'>{html.escape(made)}</span>")
+    due = f"due {_fmt_time(prev['target_time'])}"
+    return (f"Pending ({due}) - {made}",
+            f"<span style='color:#777;font-weight:bold'>Pending</span> <span style='color:#777'>({due})</span><br>"
+            f"<span style='color:#777;font-size:11px'>{html.escape(made)}</span>")
 
 
 def _expected_move(price, cur):
@@ -53,7 +68,7 @@ def _expected_move(price, cur):
 def _acc_text(stats):
     if not stats or stats["hit_rate"] is None:
         return "no scored predictions yet"
-    return (f"hit rate {stats['hit_rate']:.0%} over last {stats['n']}, "
+    return (f"last {stats['n']}: avg accuracy {stats['avg_score']:.0f}%, hit rate {stats['hit_rate']:.0%}, "
             f"direction {stats['direction_rate']:.0%}, avg range width {stats['avg_width_pct']:.1f}%")
 
 
@@ -63,7 +78,7 @@ def build_report(run):
     text = [f"{run['session_label']} - ETF price predictions", f"Forecast window: {run.get('window', '')} ET", ""]
     rows_html = []
     for it in run["items"]:
-        prev_txt, verdict = _prev_text(it.get("previous"))
+        prev_txt, prev_html = _prev_text(it.get("previous"))
         cur = it.get("current")
         price = f"{it['price']:.2f}" if it.get("price") is not None else "n/a"
         if cur:
@@ -75,14 +90,13 @@ def build_report(run):
             cur_txt, reasoning = "Not predicted", it.get("skip_reason", "")
         acc = _acc_text(it.get("stats"))
         move_txt, move_html = _expected_move(it.get("price"), cur)
-        text += [f"== {it['symbol']} ==", f"Previous prediction: {prev_txt}", f"Current price:       {price}",
+        text += [f"== {it['symbol']} ==", f"Previous accuracy:   {prev_txt}", f"Current price:       {price}",
                  f"Current prediction:  {cur_txt}", f"Expected move:       {move_txt}",
                  f"Reasoning:           {reasoning}", f"Accuracy:            {acc}", ""]
-        colour = {"hit": "#1b7f3b", "miss": "#b42318"}.get(verdict, "#555")
         rows_html.append(
             "<tr>"
             f"<td style='{TD}font-weight:bold;white-space:nowrap'>{html.escape(it['symbol'])}</td>"
-            f"<td style='{TD}color:{colour}'>{html.escape(prev_txt)}</td>"
+            f"<td style='{TD}'>{prev_html}</td>"
             f"<td style='{TD}'>{price}<br><span style='color:#777;font-size:11px'>{html.escape(it.get('price_source', ''))}</span></td>"
             f"<td style='{TD}'>{html.escape(cur_txt)}<br><span style='color:#777;font-size:11px'>{html.escape(acc)}</span></td>"
             f"<td style='{TD}text-align:right;white-space:nowrap'>{move_html}</td>"
@@ -104,7 +118,7 @@ def build_report(run):
 <p style="margin:0 0 8px;color:#555">Forecast window: {html.escape(run.get('window', ''))} ET</p>
 <table style="border-collapse:collapse;width:100%">
 <tr style="background:#1f4e79;color:#fff">
-<th style="{TH}">ETF</th><th style="{TH}">Previous prediction</th><th style="{TH}">Current price</th>
+<th style="{TH}">ETF</th><th style="{TH}">Previous prediction accuracy</th><th style="{TH}">Current price</th>
 <th style="{TH}">Current prediction (next 12 h)</th><th style="{TH}">Expected move<br>(mid vs price)</th>
 <th style="{TH}">Reasoning</th></tr>
 {''.join(rows_html)}
