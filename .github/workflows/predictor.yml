@@ -2,10 +2,16 @@ name: Price predictor
 
 on:
   schedule:
-    # GitHub cron is UTC. Two entries per run cover both EDT (summer) and EST (winter);
-    # the agent ignores whichever one lands outside the 6 AM / 6 PM ET window in config.yaml.
-    - cron: "50 9,10 * * 1-5"    # ~6 AM ET
-    - cron: "50 21,22 * * 1-5"   # ~6 PM ET
+    # GitHub's scheduler is best-effort: runs can start late or be skipped, and the top of the
+    # hour is the busiest slot. So each 6 AM / 6 PM run gets several attempts at :22 and :52.
+    # The first attempt inside the window does the work; later ones see the slot is done and
+    # stop within seconds. Times are UTC and cover both EDT (summer) and EST (winter).
+    #   6 AM window (5:40-8:59 ET): EDT 5:52, 6:22, 6:52 ...  EST 5:52, 6:22 ...
+    - cron: "22,52 9-12 * * 1-5"
+    #   6 PM window (17:40-19:55 ET): EDT 17:52, 18:22 ...  EST 17:52, 18:22 ...
+    - cron: "22,52 21-23 * * 1-5"
+    - cron: "22,52 0 * * 2-6"     # EST evening attempts fall after midnight UTC
+  # For exact-time runs, an external scheduler (cron-job.org) calls this - see README 6.5.
   workflow_dispatch:
     inputs:
       force:
@@ -27,19 +33,26 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
 
+      - name: Check window and whether this slot is already done
+        id: gate
+        run: python3 agent/gate.py
+
       - uses: actions/setup-python@v6
+        if: steps.gate.outputs.run == 'true' || inputs.force
         with:
           python-version: "3.12"
           cache: pip
 
       - name: Install
+        if: steps.gate.outputs.run == 'true' || inputs.force
         run: pip install -r requirements.txt
 
       - name: Run agent
+        if: steps.gate.outputs.run == 'true' || inputs.force
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
@@ -53,12 +66,11 @@ jobs:
         run: python -m agent
 
       - name: Save log, strategies and report to the repository
-        if: always()
+        if: always() && (steps.gate.outputs.run == 'true' || inputs.force)
         run: |
           git config user.name "price-predictor-agent"
           git config user.email "price-predictor-agent@users.noreply.github.com"
           git add data/ || true
           if git diff --cached --quiet; then echo "nothing to save"; exit 0; fi
           git commit -m "Agent run $(date -u +%Y-%m-%dT%H:%MZ)"
-          git pull --rebase
-          git push
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

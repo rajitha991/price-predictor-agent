@@ -243,3 +243,64 @@ def test_skip_email_env(monkeypatch):
     monkeypatch.setenv("SMTP_PASSWORD", "pw")
     monkeypatch.setenv("SKIP_EMAIL", "1")
     assert report.send_email(cfg, "s", "t", "<p>h</p>") is False
+
+
+# ---------------------------------------------------------------- workflow gate
+def test_gate_runs_only_when_needed():
+    from agent import gate
+    text = (store.ROOT / "config.yaml").read_text()
+    syms = ["SOXL", "SOXS", "BOIL", "BTC", "AGQ"]
+    thu_am = datetime(2026, 10, 8, 5, 52, tzinfo=ET)
+    assert gate.decide(thu_am, text, [])[0] is True
+    some = [{"slot_id": "2026-10-08-AM", "ticker": s} for s in syms[:3]]
+    assert gate.decide(thu_am, text, some)[0] is True          # two ETFs still to do
+    full = [{"slot_id": "2026-10-08-AM", "ticker": s} for s in syms]
+    assert gate.decide(thu_am, text, full)[0] is False         # slot complete
+    assert gate.decide(datetime(2026, 10, 8, 18, 22, tzinfo=ET), text, full)[0] is True  # PM slot
+    assert gate.decide(datetime(2026, 10, 8, 12, 0, tzinfo=ET), text, [])[0] is False   # midday
+    assert gate.decide(datetime(2026, 10, 10, 6, 0, tzinfo=ET), text, [])[0] is False   # Saturday
+    test_rows = [{"slot_id": "2026-10-08-AM-test", "ticker": s} for s in syms]
+    assert gate.decide(thu_am, text, test_rows)[0] is True    # test runs don't count
+
+
+def test_schedule_covers_both_daylight_and_standard_time():
+    """Every cron attempt, converted to ET, must give at least 2 attempts in each window,
+    the first within 15 minutes of the window opening, in both EDT and EST."""
+    import yaml
+    from datetime import timedelta, timezone
+    wf = yaml.safe_load(open(store.ROOT / ".github/workflows/predictor.yml"))
+    crons = [c["cron"] for c in wf[True]["schedule"]]  # PyYAML reads the 'on' key as True
+
+    def expand(field, lo, hi):
+        out = set()
+        for part in field.split(","):
+            if part == "*":
+                out |= set(range(lo, hi + 1))
+            elif "-" in part:
+                a, b = map(int, part.split("-"))
+                out |= set(range(a, b + 1))
+            else:
+                out.add(int(part))
+        return out
+
+    for day in (datetime(2026, 10, 8), datetime(2026, 12, 10)):  # a Thursday in EDT and in EST
+        hits = {"AM": [], "PM": []}
+        for c in crons:
+            mins, hours, _, _, dows = c.split()
+            for h in expand(hours, 0, 23):
+                for m in expand(mins, 0, 59):
+                    for offset in (0, 1):
+                        utc = datetime(day.year, day.month, day.day, h, m, tzinfo=timezone.utc) + timedelta(days=offset)
+                        cron_dow = (utc.weekday() + 1) % 7
+                        if cron_dow not in expand(dows, 0, 6):
+                            continue
+                        et = utc.astimezone(ET)
+                        if et.date() != day.date():
+                            continue
+                        hm = et.strftime("%H:%M")
+                        if "05:40" <= hm <= "08:59":
+                            hits["AM"].append(hm)
+                        if "17:40" <= hm <= "19:55":
+                            hits["PM"].append(hm)
+        for s, opens in (("AM", "05:55"), ("PM", "17:55")):
+            assert len(hits[s]) >= 2 and min(hits[s]) <= opens, (day, s, sorted(hits[s]))

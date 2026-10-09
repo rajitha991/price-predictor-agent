@@ -56,8 +56,8 @@ accuracy drops, and emails a report after every run.
 ```mermaid
 flowchart TD
     subgraph Trigger
-      C1[GitHub Actions schedule<br/>~6 AM & ~6 PM ET, Mon-Fri]
-      C2[Optional: cron-job.org<br/>exact-time trigger]
+      C2[cron-job.org - recommended<br/>exactly 6:00 AM & 6:00 PM ET]
+      C1[GitHub schedule - backup<br/>~8 attempts per window]
       C3[Manual 'Run workflow'<br/>test mode]
     end
     C1 --> R
@@ -106,6 +106,7 @@ price-predictor-agent/
 ├── requirements-dev.txt         ← + pytest
 ├── agent/
 │   ├── main.py                  ← orchestrates one run (gate → 1 → 0 → improve → 2/3 → 4 → email)
+│   ├── gate.py                  ← 1-second pre-check used by the workflow (window + slot done?)
 │   ├── config.py                ← loads config.yaml, validates it, reads secrets
 │   ├── market.py                ← step 1 prices, statistical band, overnight proxy
 │   ├── research.py              ← steps 2 + 3: gathers evidence from free feeds, Gemini analyses it
@@ -144,8 +145,9 @@ it is safe to leave the schedule on while you gather the keys.
       Run workflow.* After 2–4 minutes open the run: the summary shows the predictions, the
       `data/` folder appears in the repository, and the email arrives. Test rows are marked
       `test` and are never scored.
-- [ ] **5. (Optional) On-time trigger.** GitHub's scheduler often starts 10–30 minutes late.
-      For exact 6:00 runs, see [section 6.5](#65-optional-exact-time-runs-with-cron-joborg).
+- [ ] **5. On-time trigger (recommended).** GitHub's built-in scheduler is best-effort and
+      often starts late or skips runs, especially on new repositories. A free cron-job.org job
+      starts the agent at exactly 6:00 AM and 6:00 PM. See [section 6.5](#65-exact-time-runs-with-cron-joborg-recommended).
 
 That's it — from the next weekday the schedule runs on its own.
 
@@ -207,10 +209,14 @@ Edit the list under `email.to` in `config.yaml` (one address per line). A secret
 
 ### Change the schedule
 
-Times are set in two places: the windows in `config.yaml` (`schedule.am_window`,
-`schedule.pm_window`, US Eastern) and the cron lines in
-[`.github/workflows/predictor.yml`](.github/workflows/predictor.yml) (UTC). Two cron lines per
-run cover both daylight-saving and standard time; the agent ignores the one outside the window.
+Three places, all US Eastern unless noted:
+1. **cron-job.org** (section 6.5) — the exact times the agent is started.
+2. `schedule.am_window` / `schedule.pm_window` in `config.yaml` — the agent only predicts
+   inside these windows (default 5:40–8:59 AM and 5:40–7:55 PM).
+3. The backup `cron:` lines in [`.github/workflows/predictor.yml`](.github/workflows/predictor.yml)
+   (UTC) — several attempts at :22 and :52 across each window, covering both daylight-saving and
+   standard time. The first attempt inside the window does the work; the rest stop within
+   seconds at the "Check window" step (`agent/gate.py`).
 
 ### Tuning knobs
 
@@ -280,22 +286,41 @@ re-seeds from it, keeping calibration and changelog) or delete the JSON file.
 - **Send the email report** — untick it to try things out without emailing everyone. The
   report is still saved to `data/reports/latest.html` and shown in the run summary.
 
-### 6.5 Optional: exact-time runs with cron-job.org
+### 6.5 Exact-time runs with cron-job.org (recommended)
 
-1. GitHub → your picture → *Settings → Developer settings → Personal access tokens →
-   Fine-grained tokens → Generate new token.* Repository access: only
-   `price-predictor-agent`. Permission: **Actions: Read and write**. Copy the token.
-2. At [cron-job.org](https://cron-job.org) (free) create a job:
-   ```
-   URL:      https://api.github.com/repos/rajitha991/price-predictor-agent/actions/workflows/predictor.yml/dispatches
-   Method:   POST
-   Headers:  Authorization: Bearer YOUR_TOKEN
-             Accept: application/vnd.github+json
-   Body:     {"ref":"main"}
-   Schedule: 06:00 and 18:00, Mon-Fri, time zone America/Toronto
-   ```
-3. Use **Test run** there and check that a run appears in the Actions tab. The GitHub schedule
-   stays as a backup; whichever starts second sees the slot is done and exits.
+GitHub's scheduler treats schedules as best-effort, so runs can be late or skipped. cron-job.org
+(free) can start the workflow at an exact time instead. Setup takes about 10 minutes.
+
+**A. Create a GitHub token that can only start this workflow**
+1. GitHub → your profile picture → *Settings → Developer settings → Personal access tokens →
+   Fine-grained tokens → Generate new token*.
+2. Name: `cron-job price predictor`. Expiration: the longest offered (set a reminder to renew).
+3. *Repository access → Only select repositories →* `price-predictor-agent`.
+4. *Permissions → Repository permissions → Actions →* **Read and write**. (Metadata: Read-only is
+   added automatically.) Nothing else.
+5. *Generate token* and copy it (starts with `github_pat_`). It is shown only once.
+
+**B. Create the two cron jobs**
+1. Sign up at [cron-job.org](https://cron-job.org) (free) and confirm your email.
+2. *Settings*: set your time zone to **America/Toronto** (same clock as New York).
+3. *Create cronjob*:
+   - **Title:** `Price predictor 6 AM`
+   - **URL:** `https://api.github.com/repos/rajitha991/price-predictor-agent/actions/workflows/predictor.yml/dispatches`
+   - **Execution schedule:** *Custom* → minutes `0`, hours `6`, days of week Mon–Fri
+     (or the crontab expression `0 6 * * 1-5`).
+   - **Advanced** tab:
+     - **Request method:** `POST`
+     - **Headers:** add `Authorization` = `Bearer github_pat_...` (your token),
+       `Accept` = `application/vnd.github+json`, and `User-Agent` = `cron-job.org`
+     - **Request body:** `{"ref":"main"}`
+   - Save.
+4. Use the job's **Test run**: a response of **204 No Content** means it worked, and a new run
+   appears under *Actions → Price predictor* (outside the windows it will just stop at the gate).
+5. Clone the job (*⋮ → Clone*), rename it `Price predictor 6 PM`, set hours to `18`, and save.
+
+The GitHub schedule stays as a backup: whichever trigger starts second sees the slot is done and
+stops within seconds. If the token expires, the cron-job.org history shows `401`; create a new
+token and paste it into both jobs.
 
 ### 6.6 Holidays, missed runs, weekends
 
@@ -340,7 +365,7 @@ that run's email.
 | Google News RSS, economic calendar, Fear & Greed | ~15 requests | ~30 | Free, no key |
 | Finnhub | ~20 | ~40 | ~60 calls per minute |
 | Alpha Vantage | 4 | 8 | 25 per day |
-| GitHub Actions | ~3–5 min | ~10 min (~200 min/month) | Private repos on GitHub Free include 2,000 minutes/month |
+| GitHub Actions | ~3–15 min, plus ~1 min for each backup attempt that stops at the gate | ~30 min (~600 min/month) | Private repos on GitHub Free include 2,000 minutes/month |
 
 On the free tier Google may use prompts to improve its products. The agent only sends public
 market information — never put personal details into `config.yaml` descriptions or prompts.
@@ -363,7 +388,8 @@ market information — never put personal details into `config.yaml` description
 | "no headlines could be fetched" | A news feed blocked or down | Usually temporary; the AI still uses market indicators |
 | Run fails at "Save log" with permission denied | Workflow can't write | Setup step 2 (Read and write permissions) |
 | "config.yaml has problems" | Typo in config | Fix the line named in the message |
-| No runs at all | Schedule paused or delayed | *Actions → Enable workflow*; add cron-job.org (6.5) |
+| No scheduled run happened | GitHub's scheduler skipped or delayed it (common, especially for new repositories) | Set up cron-job.org (6.5); check *Actions → Price predictor* is enabled |
+| Many short runs that end after "Check window" | Backup schedule attempts finding the slot already done or outside the window | Normal |
 
 ---
 
@@ -417,7 +443,8 @@ whenever code or `config.yaml` changes (*Actions → Tests*).
   agent reads specific free feeds instead. News that none of the feeds or Google News searches
   carry will be missed; self-improvement adjusts the searches over time. If your project ever
   has grounding, set `llm.google_search_grounding: true`.
-- **Timing:** GitHub schedules can run late; use cron-job.org (6.5) for exact times.
+- **Timing:** GitHub's own schedule is best-effort (late or skipped runs are normal); cron-job.org
+  (6.5) gives exact times, and the GitHub schedule stays as a backup.
 - **Free AI limits change.** If Google changes which models are free, update `llm.*_models`.
 - **BTC** here is the *Grayscale Bitcoin Mini Trust ETF* (NYSE Arca: BTC), which trades only in
   US sessions. To forecast bitcoin itself, use `BTC-USD` (note: it trades 24/7, so the stale-price
