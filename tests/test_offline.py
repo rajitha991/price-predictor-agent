@@ -42,6 +42,8 @@ def env(tmp_path, monkeypatch):
     state = {"prices": prices, "now": None}
     monkeypatch.setattr(market, "latest_price",
                         lambda sym, tz, key="": (state["prices"][sym], state["now"], "test"))
+    monkeypatch.setattr(market, "price_at",
+                        lambda sym, target, now, tz: (state["prices"][sym], target) if target <= now else None)
     monkeypatch.setattr(market, "baseline_band", lambda sym, session, tz: (-0.04, 0.05, 120))
     monkeypatch.setattr(market, "proxy_move", lambda proxy, now: {"symbol": proxy, "change_12h_pct": 1.0})
     evidence = {"headlines_google_news": ["Thu 05:10 | Chip stocks rise"], "market_indicators": {"NQ=F": {"chg_12h_pct": 0.4}}}
@@ -111,7 +113,7 @@ def test_full_cycle_predict_validate_improve_email(env):
         extra.append({**am[0], "slot_id": f"2026-09-2{i}-AM", "ticker": "SOXL", "status": "validated",
                       "hit": "0", "direction_ok": "0", "actual": "1"})
     store.save_rows(extra + rows)
-    state["now"] = datetime(2026, 10, 9, 6, 1, tzinfo=ET)
+    state["now"] = datetime(2026, 10, 9, 6, 5, tzinfo=ET)  # Oct 8 PM predictions now due -> rescored
     info = agent_main.run(cfg, state["now"])
     strat = json.loads((store.data_dir() / "strategy" / "semiconductors.json").read_text())
     assert strat["news_focus"] == ["new focus"]
@@ -134,12 +136,68 @@ def test_outside_window_and_weekend(env):
     assert agent_main.run(cfg, datetime(2026, 10, 10, 6, 0, tzinfo=ET)) is None
 
 
-def test_force_run_is_marked_test(env):
+def test_adhoc_run_any_time_is_real_and_scored_later(env, monkeypatch):
     cfg, state = env
-    state["now"] = datetime(2026, 10, 10, 13, 0, tzinfo=ET)  # Saturday afternoon
-    agent_main.run(cfg, state["now"], force=True)
+    # Thursday 8:20 PM: outside the windows, last trade 7:59 PM (after-hours) - still predicts
+    state["now"] = datetime(2026, 10, 8, 20, 20, tzinfo=ET)
+    monkeypatch.setattr(market, "latest_price",
+                        lambda sym, tz, key="": (state["prices"][sym], datetime(2026, 10, 8, 19, 59, tzinfo=ET), "yahoo after-hours"))
+    info = agent_main.run(cfg, state["now"], mode="adhoc")
     rows = store.load_rows()
-    assert rows and all(r["status"] == "test" and r["slot_id"].endswith("-test") for r in rows)
+    assert len(rows) == 5
+    assert all(r["status"] == "open" and r["slot_id"] == "2026-10-08-2020-ADHOC" for r in rows)
+    assert rows[0]["target_time"] == "2026-10-09T08:20-04:00"
+    assert "yahoo after-hours" in rows[0]["price_source"]
+    assert "ad-hoc run" in info["session_label"] and "Fri 8:20 AM" in info["window"]
+    # a second ad-hoc run a few minutes later is also allowed (new slot)
+    state["now"] = datetime(2026, 10, 8, 20, 25, tzinfo=ET)
+    agent_main.run(cfg, state["now"], mode="adhoc")
+    assert len(store.load_rows()) == 10
+    # the 6 AM scheduled run is before the 8:20 target -> not scored yet, shown as due
+    monkeypatch.setattr(market, "latest_price", lambda sym, tz, key="": (state["prices"][sym], state["now"], "test"))
+    state["now"] = datetime(2026, 10, 9, 6, 0, tzinfo=ET)
+    info = agent_main.run(cfg, state["now"])
+    assert "Due Fri" in state["sent"][-1][1]
+    # the 6 PM run scores both ad-hoc runs using the price at their 8:20 / 8:25 AM targets
+    state["now"] = datetime(2026, 10, 9, 18, 0, tzinfo=ET)
+    agent_main.run(cfg, state["now"])
+    adhoc = [r for r in store.load_rows() if r["session"] == "ADHOC"]
+    assert all(r["status"] == "validated" and r["actual_time"].startswith("2026-10-09T08:2") for r in adhoc)
+
+
+def test_weekend_targets_move_to_monday(env):
+    cfg, state = env
+    state["now"] = datetime(2026, 10, 9, 18, 0, tzinfo=ET)  # Friday 6 PM scheduled
+    agent_main.run(cfg, state["now"])
+    assert store.load_rows()[0]["target_time"] == "2026-10-12T06:00-04:00"
+    state["now"] = datetime(2026, 10, 10, 11, 0, tzinfo=ET)  # Saturday ad-hoc
+    agent_main.run(cfg, state["now"], mode="adhoc")
+    assert store.load_rows()[-1]["target_time"] == "2026-10-12T23:00-04:00"
+
+
+def test_validate_uses_price_at_target_and_expires_without_history():
+    now = datetime(2026, 10, 20, 6, 0, tzinfo=ET)
+    rows = [
+        {"ticker": "SOXL", "status": "open", "slot_id": "a", "target_time": "2026-10-19T18:00-04:00",
+         "low": "40", "high": "44", "mid": "42", "price": "41", "direction": "up"},
+        {"ticker": "SOXL", "status": "open", "slot_id": "b", "target_time": "2026-10-10T18:00-04:00",
+         "low": "40", "high": "44", "mid": "42", "price": "41", "direction": "up"},
+        {"ticker": "SOXL", "status": "open", "slot_id": "c", "target_time": "2026-10-20T18:00-04:00",
+         "low": "40", "high": "44", "mid": "42", "price": "41", "direction": "up"},
+    ]
+    lookup = lambda t: (43.0, t) if t.day == 19 else None  # noqa: E731
+    scored = evaluate.validate(rows, "SOXL", now, lookup)
+    assert [r["slot_id"] for r in scored] == ["a"] and rows[0]["hit"] == "1"
+    assert rows[1]["status"] == "expired" and rows[2]["status"] == "open"
+
+
+def test_latest_price_picks_newest_quote_field():
+    info = {"regularMarketPrice": 40.0, "regularMarketTime": 1791489600,   # 16:00 ET
+            "postMarketPrice": 41.2, "postMarketTime": 1791503940,         # 19:59 ET
+            "overnightMarketPrice": 41.6, "overnightMarketTime": 1791511200}  # 22:00 ET
+    c = market.quote_candidates(info, ET)
+    best = max(c, key=lambda x: x[1])
+    assert best[0] == 41.6 and best[2] == "yahoo overnight"
 
 
 def test_no_gemini_key_skips_cleanly(env, monkeypatch):
@@ -259,8 +317,8 @@ def test_gate_runs_only_when_needed():
     assert gate.decide(datetime(2026, 10, 8, 18, 22, tzinfo=ET), text, full)[0] is True  # PM slot
     assert gate.decide(datetime(2026, 10, 8, 12, 0, tzinfo=ET), text, [])[0] is False   # midday
     assert gate.decide(datetime(2026, 10, 10, 6, 0, tzinfo=ET), text, [])[0] is False   # Saturday
-    test_rows = [{"slot_id": "2026-10-08-AM-test", "ticker": s} for s in syms]
-    assert gate.decide(thu_am, text, test_rows)[0] is True    # test runs don't count
+    adhoc_rows = [{"slot_id": "2026-10-08-0545-ADHOC", "ticker": s} for s in syms]
+    assert gate.decide(thu_am, text, adhoc_rows)[0] is True   # ad-hoc runs don't replace the 6 AM run
 
 
 def test_schedule_covers_both_daylight_and_standard_time():

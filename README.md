@@ -37,9 +37,9 @@ accuracy drops, and emails a report after every run.
 
 | # | Step | What the agent does |
 |---|------|---------------------|
-| Gate | Time check | Skips weekends, anything outside the 6 AM / 6 PM windows, ETFs already done this slot, and ETFs whose last trade is stale (market holiday). |
-| 1 | **Price** | Latest trade for each ETF *including pre-market (6 AM run) and after-hours (6 PM run)*: Yahoo Finance 1-minute bars, then Finnhub. |
-| 0 | **Validate** | Scores the previous prediction for each ETF against that price: hit/miss, direction right/wrong, error %. Computes rolling accuracy (last 20). |
+| Gate | Time check | **Scheduled runs** skip weekends, anything outside the 6 AM / 6 PM windows, ETFs already done this slot, and ETFs whose last trade is stale (market holiday). **Ad-hoc (manual) runs** skip these checks and always predict. |
+| 1 | **Price** | The most recent trade for each ETF from any session: Yahoo 1-minute bars plus Yahoo's pre-market, after-hours, extended and (if Yahoo provides it) overnight quote fields — the newest wins. Finnhub is the fallback. The email shows which session and time the price came from. |
+| 0 | **Validate** | Scores every earlier prediction whose 12-hour target time has passed — scheduled or ad-hoc — against the **price at its target time** (from Yahoo's price history): hit/miss, direction right/wrong, error %. Computes rolling accuracy (last 20). |
 | ↻ | **Self-improve** | If an ETF's rolling hit rate is below **80%** (after at least 5 scores), Gemini reviews the misses next to the news and sentiment it used and rewrites that research group's strategy for steps 2 and 3. |
 | 2 | **News** | Per research group the agent collects headlines from the past 12 h (Google News searches, Finnhub company and market news, Alpha Vantage) and what is scheduled in the next 12 h (economic calendar, earnings calendar). |
 | 3 | **Sentiment** | Per research group it measures market indicators over the past 12 h and 24 h (futures, indices, VIX, Asian chip stocks, FX, yields, crypto), plus Alpha Vantage sentiment scores and the Crypto Fear & Greed index. One Gemini call per group then analyses all of this evidence (steps 2 and 3 together). |
@@ -58,7 +58,7 @@ flowchart TD
     subgraph Trigger
       C2[cron-job.org - recommended<br/>exactly 6:00 AM & 6:00 PM ET]
       C1[GitHub schedule - backup<br/>~8 attempts per window]
-      C3[Manual 'Run workflow'<br/>test mode]
+      C3[Manual 'Run workflow'<br/>ad-hoc run, any time]
     end
     C1 --> R
     C2 --> R
@@ -141,10 +141,9 @@ it is safe to leave the schedule on while you gather the keys.
       permissions →* **Read and write permissions** *→ Save.*
 - [ ] **3. Create the keys** (section 4) and add each one under
       *Settings → Secrets and variables → Actions → New repository secret.*
-- [ ] **4. Test run.** *Actions → Price predictor → Run workflow →* tick **Test run now** *→
-      Run workflow.* After 2–4 minutes open the run: the summary shows the predictions, the
-      `data/` folder appears in the repository, and the email arrives. Test rows are marked
-      `test` and are never scored.
+- [x] **4. First run.** *Actions → Price predictor → Run workflow → Run workflow.* After a few
+      minutes the run summary shows the predictions, `data/` is updated in the repository and
+      the email arrives. Manual runs are real ad-hoc runs (see 6.4). (Done.)
 - [ ] **5. On-time trigger (recommended).** GitHub's built-in scheduler is best-effort and
       often starts late or skips runs, especially on new repositories. A free cron-job.org job
       starts the agent at exactly 6:00 AM and 6:00 PM. See [section 6.5](#65-exact-time-runs-with-cron-joborg-recommended).
@@ -263,7 +262,9 @@ and open in LibreOffice Calc / Excel.
 | `price`, `low`, `high`, `mid`, `direction`, `confidence` | the forecast |
 | `news_score`, `sentiment_score`, `news_summary`, `sentiment_summary`, `reasoning` | why |
 | `strategy_version` | which research strategy produced it |
-| `status` | `open` (waiting), `validated`, `expired` (a run was missed), `test` |
+| `session` | `AM`, `PM` (scheduled) or `ADHOC` (manual) |
+| `status` | `open` (waiting for its target time), `validated`, `expired` (no price history at the target time), `test` (old test rows from setup day, never scored) |
+| `actual_time` | the time of the trade used to score it (at or just before the target time) |
 | `actual`, `hit`, `direction_ok`, `error_pct`, `validated_at` | the score |
 
 Useful checks: filter `status = validated`, then average `hit` per `ticker` (accuracy), average
@@ -278,13 +279,21 @@ re-seeds from it, keeping calibration and changelog) or delete the JSON file.
 
 ### 6.4 Manual runs
 
-*Actions → Price predictor → Run workflow.* Two boxes:
+*Actions → Price predictor → Run workflow → Run workflow.* This is a **real ad-hoc run** at any
+time of day (or weekend):
 
-- **Test run now** — runs immediately on any day; results are marked `test`, are not scored, and
-  do not affect accuracy. Unticked, it behaves like a scheduled run (outside the 6 AM / 6 PM
-  windows it just exits).
-- **Send the email report** — untick it to try things out without emailing everyone. The
-  report is still saved to `data/reports/latest.html` and shown in the run summary.
+- It uses the latest trade Yahoo has (after-hours in the evening, pre-market in the morning,
+  the last close on a weekend) and says which in the email.
+- It predicts the next 12 hours from now (if that lands on a weekend, the same clock time on
+  Monday), logs it with a slot like `2026-10-08-2020-ADHOC`, emails it, and it is **scored and
+  counted in accuracy** like the scheduled runs. You can run it as often as you like.
+- It does not replace the 6 AM / 6 PM runs; those still happen.
+
+Options on the Run workflow form:
+- **mode** — `adhoc` (default) as above; `scheduled` behaves exactly like the 6 AM / 6 PM run
+  (outside the windows it just stops). The cron-job.org trigger uses `scheduled`.
+- **Send the email report** — untick to run without emailing everyone. The report is still
+  saved to `data/reports/latest.html` and shown in the run summary.
 
 ### 6.5 Exact-time runs with cron-job.org (recommended)
 
@@ -312,7 +321,7 @@ GitHub's scheduler treats schedules as best-effort, so runs can be late or skipp
      - **Request method:** `POST`
      - **Headers:** add `Authorization` = `Bearer github_pat_...` (your token),
        `Accept` = `application/vnd.github+json`, and `User-Agent` = `cron-job.org`
-     - **Request body:** `{"ref":"main"}`
+     - **Request body:** `{"ref":"main","inputs":{"mode":"scheduled"}}`
    - Save.
 4. Use the job's **Test run**: a response of **204 No Content** means it worked, and a new run
    appears under *Actions → Price predictor* (outside the windows it will just stop at the gate).
@@ -324,10 +333,12 @@ token and paste it into both jobs.
 
 ### 6.6 Holidays, missed runs, weekends
 
-- US market holidays: no fresh trades → every ETF is skipped, no email.
-- A prediction whose check-time passes by more than 4 hours (missed run, holiday) becomes
-  `expired` and is never scored against the wrong time.
-- Friday 6 PM predictions are scored at Monday 6 AM.
+- US market holidays: scheduled runs find no fresh trades, skip every ETF, and send no email.
+- Predictions are scored against the price **at their target time** (the last trade at or up to
+  90 minutes before it; if the market was closed then, the first trade after it), so a missed
+  run never causes a wrong score — the next run of any kind scores everything that is due.
+- Targets that would land on a weekend move to the same clock time on Monday (e.g. Friday 6 PM
+  → Monday 6 AM). A prediction with no price history around its target for 4 days is `expired`.
 
 ### 6.7 Keep-alive
 
@@ -339,13 +350,14 @@ re-enable under *Actions → Price predictor → Enable workflow*.
 
 ## 7. How accuracy and self-improvement work
 
-- **Hit:** the price at the next run (≈12 h later) is inside the predicted `low`–`high`.
+- **Hit:** the price at the prediction's target time (12 h after it was made) is inside the
+  predicted `low`–`high`. Scheduled and ad-hoc predictions count the same.
 - **Rolling accuracy:** hit rate over the last 20 scored predictions, **per ETF**.
 - **Also tracked:** direction accuracy and average range width, so you can see whether the
   agent gets *sharper* or merely *wider*. Realistically expect direction accuracy around
   50–60%; the value of the research is in sizing and centring the range around events.
 
-**When an ETF is below 80% (after ≥5 scores)**, before researching, the agent sends Gemini the
+**When an ETF is below 80% (after ≥5 scores) and new predictions were just scored**, before researching, the agent sends Gemini the
 missed predictions together with the news and sentiment summaries and reasoning that produced
 them, and asks it to diagnose what steps 2 and 3 missed. Gemini returns an updated strategy for
 that research group: the news searches it runs, companies to watch, market indicators it measures,
@@ -380,7 +392,7 @@ market information — never put personal details into `config.yaml` description
 | `429` / `RESOURCE_EXHAUSTED` in the log | Gemini free limit hit | Agent retries and switches model; if it persists, check AI Studio limits, reorder `llm.models`, add `GROQ_API_KEY` |
 | "email skipped: SMTP_USERNAME / SMTP_PASSWORD secrets or recipients missing" | Email secrets missing, or `email.to` empty | Add the secrets (section 4) / recipients (section 5) |
 | `SMTPAuthenticationError` | Normal password used, or 2-Step Verification off | Create an **app password** and use that |
-| "Outside the 6 AM / 6 PM windows" | The duplicate cron line, or a manual run without test mode | Normal. Tick **Test run now** for tests |
+| Many runs that stop after "Check window" | Backup schedule attempts outside the window or after the slot is done | Normal |
 | "already done for all ETFs" | A second trigger for the same slot | Normal |
 | "stale - market closed" | US market holiday | Normal |
 | `price_source` = `finnhub` | Yahoo blocked or empty this run | Normal fallback |
@@ -389,7 +401,6 @@ market information — never put personal details into `config.yaml` description
 | Run fails at "Save log" with permission denied | Workflow can't write | Setup step 2 (Read and write permissions) |
 | "config.yaml has problems" | Typo in config | Fix the line named in the message |
 | No scheduled run happened | GitHub's scheduler skipped or delayed it (common, especially for new repositories) | Set up cron-job.org (6.5); check *Actions → Price predictor* is enabled |
-| Many short runs that end after "Check window" | Backup schedule attempts finding the slot already done or outside the window | Normal |
 
 ---
 
@@ -401,7 +412,7 @@ Needs Python 3.10+ (any low-end PC is fine — the AI runs in Google's cloud).
 git clone https://github.com/rajitha991/price-predictor-agent
 cd price-predictor-agent
 cp .env.example .env            # then edit .env and replace the PASTE_ values
-FORCE_RUN=1 ./scripts/run_local.sh     # test run now
+RUN_MODE=adhoc ./scripts/run_local.sh  # ad-hoc run now
 ```
 
 Windows: copy `.env.example` to `.env`, edit it in Notepad, then run `scripts\run_local.bat`
@@ -427,7 +438,8 @@ python -m pytest -q
 
 The tests simulate prices and AI replies (no network, no keys) and cover: config loading, the
 `EMAIL_TO` override, placeholder handling, a full 6 AM → 6 PM cycle (predict, score, email),
-self-improvement with its caps, holidays, time windows, and test runs. They also run on GitHub
+self-improvement with its caps, holidays, time windows, ad-hoc runs, weekend targets,
+scoring at the target time, the schedule's coverage of EDT/EST, and the workflow gate. They also run on GitHub
 whenever code or `config.yaml` changes (*Actions → Tests*).
 
 ---

@@ -11,13 +11,15 @@ on:
     #   6 PM window (17:40-19:55 ET): EDT 17:52, 18:22 ...  EST 17:52, 18:22 ...
     - cron: "22,52 21-23 * * 1-5"
     - cron: "22,52 0 * * 2-6"     # EST evening attempts fall after midnight UTC
-  # For exact-time runs, an external scheduler (cron-job.org) calls this - see README 6.5.
+  # Manual "Run workflow" = a real ad-hoc run at any time (logged, emailed, scored).
+  # The cron-job.org exact-time trigger calls this with mode=scheduled (README 6.5).
   workflow_dispatch:
     inputs:
-      force:
-        description: "Test run now (ignores the time window; result marked 'test', never scored)"
-        type: boolean
-        default: false
+      mode:
+        description: "adhoc = predict now from the latest price. scheduled = behave like the 6 AM / 6 PM run."
+        type: choice
+        options: [adhoc, scheduled]
+        default: adhoc
       send_email:
         description: "Send the email report"
         type: boolean
@@ -39,20 +41,21 @@ jobs:
 
       - name: Check window and whether this slot is already done
         id: gate
+        if: github.event_name == 'schedule' || inputs.mode == 'scheduled'
         run: python3 agent/gate.py
 
       - uses: actions/setup-python@v6
-        if: steps.gate.outputs.run == 'true' || inputs.force
+        if: steps.gate.outputs.run == 'true' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'scheduled')
         with:
           python-version: "3.12"
           cache: pip
 
       - name: Install
-        if: steps.gate.outputs.run == 'true' || inputs.force
+        if: steps.gate.outputs.run == 'true' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'scheduled')
         run: pip install -r requirements.txt
 
       - name: Run agent
-        if: steps.gate.outputs.run == 'true' || inputs.force
+        if: steps.gate.outputs.run == 'true' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'scheduled')
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
@@ -61,12 +64,12 @@ jobs:
           SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
-          FORCE_RUN: ${{ inputs.force && '1' || '0' }}
+          RUN_MODE: ${{ (github.event_name == 'workflow_dispatch' && inputs.mode != 'scheduled') && 'adhoc' || 'scheduled' }}
           SKIP_EMAIL: ${{ github.event_name == 'workflow_dispatch' && !inputs.send_email && '1' || '0' }}
         run: python -m agent
 
       - name: Save log, strategies and report to the repository
-        if: always() && (steps.gate.outputs.run == 'true' || inputs.force)
+        if: always() && (steps.gate.outputs.run == 'true' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'scheduled'))
         run: |
           git config user.name "price-predictor-agent"
           git config user.email "price-predictor-agent@users.noreply.github.com"

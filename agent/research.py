@@ -213,11 +213,11 @@ def gather(strategy, gcfg, now, finnhub_key, av_key):
     return evidence, counts
 
 
-def research_group(llm, group, strategy, members, session, now, evidence):
+def research_group(llm, group, strategy, members, window, now, evidence):
     """Return {"news": {...}, "sentiment": {...}} for one research group."""
     etfs = "; ".join(f"{m['symbol']} ({m['description']})" for m in members)
     prompt = f"""It is {now:%A %Y-%m-%d %H:%M} US Eastern. You are the research analyst for a
-{'6 AM -> 6 PM' if session == 'AM' else '6 PM -> next 6 AM'} price forecast of these ETFs: {etfs}.
+12-hour price forecast ({window} US Eastern) of these ETFs: {etfs}.
 Theme: "{group}". Use ONLY the evidence below (gathered in the last few minutes); do not invent
 facts or prices. If evidence is thin, say so and keep scores near 0.
 

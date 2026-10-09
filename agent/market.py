@@ -7,26 +7,114 @@ import requests
 from .log import log
 
 
+QUOTE_FIELDS = [  # (price field, time field, label) in Yahoo's quote data
+    ("postMarketPrice", "postMarketTime", "after-hours"),
+    ("preMarketPrice", "preMarketTime", "pre-market"),
+    ("extendedMarketPrice", "extendedMarketTime", "extended-hours"),
+    ("regularMarketPrice", "regularMarketTime", "regular session"),
+]
+
+
+def _epoch(value, tz):
+    if value is None:
+        return None
+    if isinstance(value, datetime):
+        return value.astimezone(tz)
+    try:
+        return datetime.fromtimestamp(int(value), tz)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def quote_candidates(info, tz):
+    """All (price, time, label) pairs found in a Yahoo quote dict, including any
+    overnight fields Yahoo may add (e.g. overnightMarketPrice / overnightMarketTime)."""
+    fields = list(QUOTE_FIELDS)
+    for key in info:
+        if key.lower().startswith("overnight") and key.endswith("Price"):
+            fields.append((key, key[:-5] + "Time", "overnight"))
+    out = []
+    for pk, tk, label in fields:
+        price, ts = info.get(pk), _epoch(info.get(tk), tz)
+        try:
+            price = float(price)
+        except (TypeError, ValueError):
+            continue
+        if price > 0 and ts:
+            out.append((price, ts, f"yahoo {label}"))
+    return out
+
+
 def latest_price(symbol, tz, finnhub_key=""):
-    """Latest trade including pre-market and after-hours.
+    """Most recent trade from any session (regular, pre-market, after-hours, overnight).
+    Compares Yahoo 1-minute bars with Yahoo's quote fields and keeps the newest.
     Returns (price, timestamp, source) or None."""
+    candidates = []
     try:
         import yfinance as yf
-        bars = yf.Ticker(symbol).history(period="2d", interval="1m", prepost=True)
-        if bars is not None and not bars.empty:
-            ts = bars.index[-1].tz_convert(tz).to_pydatetime()
-            return float(bars["Close"].iloc[-1]), ts, "yahoo-1m"
+        tk = yf.Ticker(symbol)
+        try:
+            bars = tk.history(period="2d", interval="1m", prepost=True)
+            if bars is not None and not bars.empty:
+                candidates.append((float(bars["Close"].iloc[-1]),
+                                   bars.index[-1].tz_convert(tz).to_pydatetime(), "yahoo 1-min bars"))
+        except Exception as e:  # noqa: BLE001
+            log(f"{symbol}: Yahoo bars failed ({e})")
+        try:
+            candidates += quote_candidates(tk.info or {}, tz)
+        except Exception as e:  # noqa: BLE001
+            log(f"{symbol}: Yahoo quote failed ({e})")
     except Exception as e:  # noqa: BLE001
-        log(f"{symbol}: Yahoo price failed ({e})")
-    if finnhub_key:
+        log(f"{symbol}: yfinance unavailable ({e})")
+    if not candidates and finnhub_key:
         try:
             q = requests.get("https://finnhub.io/api/v1/quote", timeout=20,
                              params={"symbol": symbol, "token": finnhub_key}).json()
             if q.get("c"):
-                return float(q["c"]), datetime.fromtimestamp(q["t"], tz), "finnhub"
+                candidates.append((float(q["c"]), datetime.fromtimestamp(q["t"], tz), "finnhub"))
         except Exception as e:  # noqa: BLE001
             log(f"{symbol}: Finnhub price failed ({e})")
+    if not candidates:
+        return None
+    return max(candidates, key=lambda c: c[1])
+
+
+_hist = {}
+
+
+def price_at(symbol, target, now, tz):
+    """Price of `symbol` at time `target` (for scoring a prediction).
+    Uses the last trade at or before `target` if it is within 90 minutes; otherwise (market
+    closed at that moment) the first trade after `target`. Returns (price, time) or None if
+    that price does not exist yet."""
+    if target > now:
+        return None
+    try:
+        import yfinance as yf
+        old = now - target > timedelta(days=6)
+        key = (symbol, old)
+        if key not in _hist:
+            h = yf.Ticker(symbol).history(period="60d" if old else "7d",
+                                          interval="5m" if old else "1m", prepost=True)
+            if h is not None and not h.empty:
+                h.index = h.index.tz_convert(tz)
+            _hist[key] = h
+        h = _hist[key]
+        if h is None or h.empty:
+            return None
+        before = h[h.index <= target]
+        if not before.empty and target - before.index[-1].to_pydatetime() <= timedelta(minutes=90):
+            return float(before["Close"].iloc[-1]), before.index[-1].to_pydatetime()
+        after = h[h.index > target]
+        if not after.empty:
+            return float(after["Close"].iloc[0]), after.index[0].to_pydatetime()
+    except Exception as e:  # noqa: BLE001
+        log(f"{symbol}: price history for scoring failed ({e})")
     return None
+
+
+def reset_cache():
+    _hist.clear()
 
 
 def search_prices(llm, symbols, now):

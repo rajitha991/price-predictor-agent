@@ -7,28 +7,34 @@ from .log import log
 from .store import parse_time
 
 
-def validate(rows, symbol, price, now):
-    """Score this ETF's open predictions that are due. Returns the row just scored (or None)."""
-    scored = None
+def validate(rows, symbol, now, price_lookup):
+    """Score every open prediction for this ETF whose target time has passed, against the
+    price AT the target time (price_lookup(target) -> (price, time) or None).
+    Returns the scored rows (oldest first)."""
+    scored = []
     for r in rows:
         if r.get("ticker") != symbol or r.get("status") != "open":
             continue
         target = parse_time(r["target_time"])
-        if now < target - timedelta(minutes=45):
+        if now < target:
             continue  # not due yet
-        if now > target + timedelta(hours=4):
-            r["status"] = "expired"  # a run was missed; never score against the wrong time
+        found = price_lookup(target)
+        if not found:
+            if now - target > timedelta(days=4):
+                r["status"] = "expired"  # no price history around the target time
             continue
+        price, when = found
         low, high, mid, prev = (float(r[k]) for k in ("low", "high", "mid", "price"))
         r["actual"] = f"{price:.2f}"
+        r["actual_time"] = when.isoformat(timespec="minutes")
         r["hit"] = "1" if low <= price <= high else "0"
         r["direction_ok"] = "1" if (r["direction"] == "up") == (price >= prev) else "0"
         r["error_pct"] = f"{(price - mid) / mid * 100:.2f}"
         r["status"] = "validated"
         r["validated_at"] = now.isoformat(timespec="minutes")
-        scored = r
+        scored.append(r)
         log(f"{symbol}: scored {r['slot_id']} range {low:.2f}-{high:.2f} actual {price:.2f} "
-            f"{'HIT' if r['hit'] == '1' else 'MISS'}")
+            f"at {when:%a %H:%M} {'HIT' if r['hit'] == '1' else 'MISS'}")
     return scored
 
 

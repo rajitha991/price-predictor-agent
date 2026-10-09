@@ -16,12 +16,13 @@ def build_item(t, price, band, cal, research, proxy, stats):
             "research": research, "proxy": proxy, "stats": stats}
 
 
-def predict_all(llm, items, session):
-    window = "6 AM -> 6 PM" if session == "AM" else "6 PM -> next trading day 6 AM"
+def predict_all(llm, items, window):
+    """window: human-readable forecast horizon, e.g. 'Thu 20:20 -> Fri 08:20'."""
     lines = []
     for it in items:
         lines.append({
             "etf": it["symbol"], "what_it_tracks": it["description"], "price_now": round(it["price"], 4),
+            "price_as_of": it.get("price_as_of", ""),
             "baseline_log_return_band": [round(it["band"][0], 4), round(it["band"][1], 4)],
             "allowed_shift": [round(-it["cap"], 4), round(it["cap"], 4)],
             "overnight_proxy": it["proxy"],

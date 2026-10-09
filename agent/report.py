@@ -27,10 +27,11 @@ def _prev_text(prev):
     made = f"Made {_fmt_time(prev['created_at'])} at {float(prev['price']):.2f}"
     if prev.get("status") == "validated":
         verdict = "HIT" if prev["hit"] == "1" else "MISS"
-        return f"{made}: {rng}. Result: {verdict}, actual {prev['actual']}", verdict.lower()
+        at = f" at {_fmt_time(prev['actual_time'])}" if prev.get("actual_time") else ""
+        return f"{made}: {rng}. Result: {verdict}, actual {prev['actual']}{at}", verdict.lower()
     if prev.get("status") == "expired":
-        return f"{made}: {rng}. Not scored (a run was missed).", "none"
-    return f"{made}: {rng}. Not due yet.", "none"
+        return f"{made}: {rng}. Not scored (no price history at its target time).", "none"
+    return f"{made}: {rng}. Due {_fmt_time(prev['target_time'])} - scored at the next run after that.", "none"
 
 
 def _acc_text(stats):
@@ -43,7 +44,7 @@ def _acc_text(stats):
 def build_report(run):
     """run = {"slot_id", "session_label", "items": [...], "notes": [...], "errors": [...]}"""
     subject_bits = []
-    text = [f"{run['session_label']} - ETF price predictions", ""]
+    text = [f"{run['session_label']} - ETF price predictions", f"Forecast window: {run.get('window', '')} ET", ""]
     rows_html = []
     for it in run["items"]:
         prev_txt, verdict = _prev_text(it.get("previous"))
@@ -80,7 +81,8 @@ def build_report(run):
         text += [f"Diagnostics: {run['diagnostics']}", ""]
     text.append(DISCLAIMER)
     body_html = f"""<html><body style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#222">
-<h2 style="margin:0 0 8px">{html.escape(run['session_label'])}</h2>
+<h2 style="margin:0 0 4px">{html.escape(run['session_label'])}</h2>
+<p style="margin:0 0 8px;color:#555">Forecast window: {html.escape(run.get('window', ''))} ET</p>
 <table style="border-collapse:collapse;width:100%">
 <tr style="background:#1f4e79;color:#fff">
 <th style="{TH}">ETF</th><th style="{TH}">Previous prediction</th><th style="{TH}">Current price</th>
