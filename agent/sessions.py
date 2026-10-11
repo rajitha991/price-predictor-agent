@@ -57,11 +57,14 @@ def last_close(now, holidays):
 
 
 def target_time(now, holidays, hours=12, session_open=time(6, 0)):
-    """`hours` ahead; if that lands on a weekend or market holiday, the next trading day at
-    `session_open` (6:00 AM ET, the scheduled morning run). Returns (target, moved)."""
+    """`hours` ahead. If that moment has no trading - a weekend, a market holiday, or the
+    overnight gap before 4:00 AM - the forecast is for the next session at `session_open`
+    (6:00 AM ET, the scheduled morning run). Returns (target, moved)."""
     t = now + timedelta(hours=hours)
     if is_trading_day(t.date(), holidays):
-        return t, False
+        if t.time() >= EXT_OPEN:
+            return t, False
+        return datetime.combine(t.date(), session_open, now.tzinfo), True
     return datetime.combine(next_trading_day(t.date(), holidays), session_open, now.tzinfo), True
 
 

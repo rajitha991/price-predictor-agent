@@ -245,7 +245,7 @@ Subject: `[Price Predictor] Thu Oct 8 6 AM run: SOXL 39.74-45.39; BOIL …`
 
 One row per ETF:
 
-| ETF | Previous prediction accuracy | Current price | Current prediction (next 12 h) | Expected move | Reasoning |
+| ETF | Previous prediction accuracy | Current price | Current prediction (to forecast time) | Expected move | Reasoning |
 |-----|-----------------------------|---------------|-------------------------------|---------------|-----------|
 | SOXL | **87% HIT** (bold green; bold red for a miss) — made Wed 6 PM at 41.37: 39.74–45.39 (mid 42.47); actual 43.00 at Thu 6 AM | 43.00 (session, time) | 41.30–47.18 (mid 44.14), up, confidence 0.60 · rolling accuracy | **+2.65%** (bold green; bold red when negative) | the news/sentiment that drove it |
 
@@ -295,7 +295,8 @@ time of day (or weekend):
 
 - It uses the latest trade Yahoo has (after-hours in the evening, pre-market in the morning,
   the last close on a weekend) and says which in the email.
-- It predicts 12 hours ahead (or, if the market is closed then, the next session — see 6.6),
+- It predicts 12 hours ahead (or, if nothing trades then — weekend, holiday or the 8 PM–4 AM gap —
+  the next session at 6:00 AM; see 6.6),
   logs it with a slot like `2026-10-08-2020-ADHOC`, emails it, and it is **scored and
   counted in accuracy** like the scheduled runs. You can run it as often as you like.
 - It does not replace the 6 AM / 6 PM runs; those still happen.
@@ -347,8 +348,8 @@ token and paste it into both jobs.
 The agent predicts **every day**, so world events while the market is closed are reflected
 before the next open:
 
-- **Forecast target.** If 12 hours ahead falls on a weekend or NYSE holiday (`market_holidays` in
-  `config.yaml`), the forecast is for the price at the **next session, 6:00 AM ET on the next
+- **Forecast target.** If 12 hours ahead falls on a weekend, an NYSE holiday (`market_holidays`
+  in `config.yaml`) or the overnight gap before 4:00 AM, the forecast is for the price at the **next session, 6:00 AM ET on the next
   trading day** (e.g. Friday 6 PM, Saturday and Sunday runs all forecast Monday 6 AM; the
   Thanksgiving-day runs forecast Friday 6 AM). Each weekend run refreshes that forecast with the
   latest news.

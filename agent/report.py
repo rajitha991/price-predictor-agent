@@ -130,7 +130,7 @@ def build_report(run):
 <table style="border-collapse:collapse;width:100%">
 <tr style="background:#1f4e79;color:#fff">
 <th style="{TH}">ETF</th><th style="{TH}">Previous prediction accuracy</th><th style="{TH}">Current price</th>
-<th style="{TH}">Current prediction (next 12 h)</th><th style="{TH}">Expected move<br>(mid vs price)</th>
+<th style="{TH}">Current prediction (to forecast time)</th><th style="{TH}">Expected move<br>(mid vs price)</th>
 <th style="{TH}">Reasoning</th></tr>
 {''.join(rows_html)}
 </table>{extra_html}

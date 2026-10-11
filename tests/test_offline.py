@@ -208,6 +208,14 @@ def test_sessions_calendar():
     t, moved = sessions.target_time(datetime(2026, 11, 25, 18, 0, tzinfo=ET), h)    # Wed before Thanksgiving
     assert moved and t == datetime(2026, 11, 27, 6, 0, tzinfo=ET)
     assert sessions.closed_reason(datetime(2026, 12, 25).date(), h) == "market holiday"
+    # Sunday 12:24 PM -> 12:24 AM Monday has no trading -> Monday 6 AM
+    t, moved = sessions.target_time(datetime(2026, 10, 11, 12, 24, tzinfo=ET), h)
+    assert moved and t == datetime(2026, 10, 12, 6, 0, tzinfo=ET)
+    # weekday 3 PM ad-hoc -> 3 AM is overnight -> 6 AM; weekday 7 PM -> 7 AM unchanged
+    t, moved = sessions.target_time(datetime(2026, 10, 13, 15, 0, tzinfo=ET), h)
+    assert moved and t == datetime(2026, 10, 14, 6, 0, tzinfo=ET)
+    t, moved = sessions.target_time(datetime(2026, 10, 13, 19, 0, tzinfo=ET), h)
+    assert not moved and t == datetime(2026, 10, 14, 7, 0, tzinfo=ET)
 
 
 def test_validate_uses_price_at_target_and_expires_without_history():

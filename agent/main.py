@@ -86,14 +86,14 @@ def run(cfg, now, mode="scheduled"):
     window = f"{_clock(now)} -> {_clock(target_dt)}"
     market_note = ""
     if closed_today:
-        market_note = (f"US markets are closed today ({closed_today}); the next session's prices start "
-                       f"{_clock(target_dt)} ET. ETF prices are the last trades before the close. "
-                       f"The forecast is for the price at {_clock(target_dt)}, so weigh everything that "
-                       f"happens while the market is closed (news gathered over the last {round(lookback)} hours).")
+        market_note = (f"US markets are closed today ({closed_today}). ETF prices are the last trades before "
+                       f"the close; the forecast is for the price at the next session, {_clock(target_dt)} ET, "
+                       f"so it weighs everything that happens while the market is closed (news gathered "
+                       f"over the last {round(lookback)} hours).")
     elif target_moved:
-        why = sessions.closed_reason((now + timedelta(hours=12)).date(), holidays)
+        why = sessions.closed_reason((now + timedelta(hours=12)).date(), holidays) or "night"
         market_note = (f"US markets close for the {why} before the forecast time, so the forecast is for "
-                       f"the price at the next session, {_clock(target_dt)} ET - weigh what could happen "
+                       f"the price at the next session, {_clock(target_dt)} ET - it weighs what could happen "
                        f"while the market is closed.")
     if market_note:
         window += " (next session)"
