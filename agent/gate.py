@@ -36,8 +36,8 @@ def decide(now=None, config_text=None, rows=None):
     text = config_text if config_text is not None else (ROOT / "config.yaml").read_text(encoding="utf-8")
     am, pm, tzname = _windows(text)
     now = now or datetime.now(ZoneInfo(tzname))
-    if now.weekday() >= 5:
-        return False, "weekend"
+    if re.search(r"^\s*run_on_closed_days:\s*false", text, re.M) and now.weekday() >= 5:
+        return False, "weekend (run_on_closed_days is false)"
     hm = now.strftime("%H:%M")
     session = "AM" if am[0] <= hm <= am[1] else "PM" if pm[0] <= hm <= pm[1] else None
     if not session:

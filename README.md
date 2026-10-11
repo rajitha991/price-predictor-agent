@@ -4,7 +4,8 @@ A free, self-improving AI agent that forecasts a **12-hour price range** for a l
 twice every weekday, scores its own past forecasts, rewrites its research strategy when
 accuracy drops, and emails a report after every run.
 
-- **Runs:** about 6 AM and 6 PM US Eastern, Monday to Friday, on GitHub Actions (free).
+- **Runs:** 6 AM and 6 PM US Eastern **every day, weekends and market holidays included**, on
+  GitHub Actions (free), plus manual ad-hoc runs any time.
 - **ETFs:** set in [`config.yaml`](config.yaml). Currently SOXL, BOIL, USO, BTC, AGQ.
 - **Brain:** Google Gemini (free tier from Google AI Studio), fed with evidence the agent
   gathers from free news and market-data feeds.
@@ -37,7 +38,7 @@ accuracy drops, and emails a report after every run.
 
 | # | Step | What the agent does |
 |---|------|---------------------|
-| Gate | Time check | **Scheduled runs** skip weekends, anything outside the 6 AM / 6 PM windows, ETFs already done this slot, and ETFs whose last trade is stale (market holiday). **Ad-hoc (manual) runs** skip these checks and always predict. |
+| Gate | Time check | **Scheduled runs** skip anything outside the 6 AM / 6 PM windows and ETFs already done this slot. **Ad-hoc (manual) runs** always predict. Both run on weekends and market holidays — see [6.6](#66-weekends-holidays-and-missed-runs). |
 | 1 | **Price** | The most recent trade for each ETF from any session: Yahoo 1-minute bars plus Yahoo's pre-market, after-hours, extended and (if Yahoo provides it) overnight quote fields — the newest wins. Finnhub is the fallback. The email shows which session and time the price came from. |
 | 0 | **Validate** | Scores every earlier prediction whose 12-hour target time has passed — scheduled or ad-hoc — against the **price at its target time** (from Yahoo's price history): hit/miss, direction right/wrong, error %. Computes rolling accuracy (last 20). |
 | ↻ | **Self-improve** | If an ETF's rolling hit rate is below **80%** (after at least 5 scores), Gemini reviews the misses next to the news and sentiment it used and rewrites that research group's strategy for steps 2 and 3. |
@@ -109,6 +110,7 @@ price-predictor-agent/
 ├── agent/
 │   ├── main.py                  ← orchestrates one run (gate → 1 → 0 → improve → 2/3 → 4 → email)
 │   ├── gate.py                  ← 1-second pre-check used by the workflow (window + slot done?)
+│   ├── sessions.py              ← market calendar: trading days, NYSE holidays, next session, last close
 │   ├── config.py                ← loads config.yaml, validates it, reads secrets
 │   ├── market.py                ← step 1 prices, statistical band, overnight proxy
 │   ├── research.py              ← steps 2 + 3: gathers evidence from free feeds, Gemini analyses it
@@ -226,7 +228,8 @@ Three places, all US Eastern unless noted:
 | `accuracy.target` | 0.80 | Hit rate below which the strategy is rewritten |
 | `accuracy.rolling_window` | 20 | Recent scored predictions counted |
 | `accuracy.min_validated` | 5 | Scores needed before self-improvement starts |
-| `accuracy.stale_minutes` | 90 | Older last trade = market closed, ETF skipped |
+| `schedule.run_on_closed_days` | true | Predict on weekends and market holidays too (forecasting the next session). `false` = skip closed days |
+| `market_holidays` | NYSE 2026–2027 | Full-day closures; add new years when NYSE publishes them |
 | `llm.models` | gemini-3.8-flash, 3.7-flash, 3.5-flash-lite, 3.1-flash-lite, flash-latest | Tried in order; models your key can't use are skipped automatically |
 | `groups.<name>.news_queries` | per group | Google News searches the agent runs (self-improvement edits these) |
 | `groups.<name>.market_indicators` | per group | Yahoo symbols measured for sentiment (self-improvement edits these) |
@@ -292,8 +295,8 @@ time of day (or weekend):
 
 - It uses the latest trade Yahoo has (after-hours in the evening, pre-market in the morning,
   the last close on a weekend) and says which in the email.
-- It predicts the next 12 hours from now (if that lands on a weekend, the same clock time on
-  Monday), logs it with a slot like `2026-10-08-2020-ADHOC`, emails it, and it is **scored and
+- It predicts 12 hours ahead (or, if the market is closed then, the next session — see 6.6),
+  logs it with a slot like `2026-10-08-2020-ADHOC`, emails it, and it is **scored and
   counted in accuracy** like the scheduled runs. You can run it as often as you like.
 - It does not replace the 6 AM / 6 PM runs; those still happen.
 
@@ -323,8 +326,8 @@ GitHub's scheduler treats schedules as best-effort, so runs can be late or skipp
 3. *Create cronjob*:
    - **Title:** `Price predictor 6 AM`
    - **URL:** `https://api.github.com/repos/rajitha991/price-predictor-agent/actions/workflows/predictor.yml/dispatches`
-   - **Execution schedule:** *Custom* → minutes `0`, hours `6`, days of week Mon–Fri
-     (or the crontab expression `0 6 * * 1-5`).
+   - **Execution schedule:** *Custom* → minutes `0`, hours `6`, **every day**
+     (or the crontab expression `0 6 * * *`).
    - **Advanced** tab:
      - **Request method:** `POST`
      - **Headers:** add `Authorization` = `Bearer github_pat_...` (your token),
@@ -339,14 +342,30 @@ The GitHub schedule stays as a backup: whichever trigger starts second sees the 
 stops within seconds. If the token expires, the cron-job.org history shows `401`; create a new
 token and paste it into both jobs.
 
-### 6.6 Holidays, missed runs, weekends
+### 6.6 Weekends, holidays and missed runs
 
-- US market holidays: scheduled runs find no fresh trades, skip every ETF, and send no email.
+The agent predicts **every day**, so world events while the market is closed are reflected
+before the next open:
+
+- **Forecast target.** If 12 hours ahead falls on a weekend or NYSE holiday (`market_holidays` in
+  `config.yaml`), the forecast is for the price at the **next session, 6:00 AM ET on the next
+  trading day** (e.g. Friday 6 PM, Saturday and Sunday runs all forecast Monday 6 AM; the
+  Thanksgiving-day runs forecast Friday 6 AM). Each weekend run refreshes that forecast with the
+  latest news.
+- **Prices.** ETFs don't trade while closed, so the price is the last trade before the close
+  (shown with its time). The overnight proxies (futures, BTC-USD) and market indicators keep
+  moving and are fed to the AI.
+- **News look-back** extends from 12 hours to everything since the last close (up to 72 hours),
+  so Saturday/Sunday events are included. Upcoming events up to the forecast time are included.
+- **The email** shows an orange **Market closed** (or **Market closure ahead** on Friday
+  evening) note explaining this.
+- **Band.** The statistical range uses the history of moves from the last trade to the next
+  session (which includes past weekend gaps).
+- To go back to weekdays only, set `schedule.run_on_closed_days: false`.
 - Predictions are scored against the price **at their target time** (the last trade at or up to
   90 minutes before it; if the market was closed then, the first trade after it), so a missed
   run never causes a wrong score — the next run of any kind scores everything that is due.
-- Targets that would land on a weekend move to the same clock time on Monday (e.g. Friday 6 PM
-  → Monday 6 AM). A prediction with no price history around its target for 4 days is `expired`.
+- A prediction with no price history around its target for 4 days is `expired`.
 
 ### 6.7 Keep-alive
 
@@ -410,7 +429,6 @@ market information — never put personal details into `config.yaml` description
 | `SMTPAuthenticationError` | Normal password used, or 2-Step Verification off | Create an **app password** and use that |
 | Many runs that stop after "Check window" | Backup schedule attempts outside the window or after the slot is done | Normal |
 | "already done for all ETFs" | A second trigger for the same slot | Normal |
-| "stale - market closed" | US market holiday | Normal |
 | `price_source` = `finnhub` | Yahoo blocked or empty this run | Normal fallback |
 | "model ... is no longer available to new users" (404) | Google retired that model for new keys | The agent skips it automatically; if *all* fail, put the model [Google recommends](https://ai.google.dev/gemini-api/docs/models) first in `llm.models` |
 | "no headlines could be fetched" | A news feed blocked or down | Usually temporary; the AI still uses market indicators |
@@ -454,7 +472,8 @@ python -m pytest -q
 
 The tests simulate prices and AI replies (no network, no keys) and cover: config loading, the
 `EMAIL_TO` override, placeholder handling, a full 6 AM → 6 PM cycle (predict, score, email),
-self-improvement with its caps, holidays, time windows, ad-hoc runs, weekend targets,
+self-improvement with its caps, weekend and holiday runs, the market calendar, time windows,
+ad-hoc runs,
 scoring at the target time, the schedule's coverage of EDT/EST, and the workflow gate. They also run on GitHub
 whenever code or `config.yaml` changes (*Actions → Tests*).
 
@@ -475,5 +494,4 @@ whenever code or `config.yaml` changes (*Actions → Tests*).
   (6.5) gives exact times, and the GitHub schedule stays as a backup.
 - **Free AI limits change.** If Google changes which models are free, update `llm.*_models`.
 - **BTC** here is the *Grayscale Bitcoin Mini Trust ETF* (NYSE Arca: BTC), which trades only in
-  US sessions. To forecast bitcoin itself, use `BTC-USD` (note: it trades 24/7, so the stale-price
-  check will never skip it).
+  US sessions. To forecast bitcoin itself, use `BTC-USD` (it trades 24/7).

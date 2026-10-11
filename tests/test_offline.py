@@ -47,7 +47,7 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setattr(market, "baseline_band", lambda sym, session, tz: (-0.04, 0.05, 120))
     monkeypatch.setattr(market, "proxy_move", lambda proxy, now: {"symbol": proxy, "change_12h_pct": 1.0})
     evidence = {"headlines_google_news": ["Thu 05:10 | Chip stocks rise"], "market_indicators": {"NQ=F": {"chg_12h_pct": 0.4}}}
-    monkeypatch.setattr(research, "gather", lambda strat, gcfg, now, fk, ak: (evidence, {"headlines_google_news": 1}))
+    monkeypatch.setattr(research, "gather", lambda strat, gcfg, now, fk, ak, **kw: (evidence, {"headlines_google_news": 1}))
     sent = []
     monkeypatch.setattr(report, "send_email", lambda cfg, s, t, h: sent.append((s, t, h)) or True)
     state["sent"] = sent
@@ -125,18 +125,32 @@ def test_full_cycle_predict_validate_improve_email(env):
     assert info["notes"] and "semiconductors" in info["notes"][0]
 
 
-def test_stale_prices_skip_holiday(env, monkeypatch):
+def test_market_holiday_still_predicts_next_session(env, monkeypatch):
     cfg, state = env
-    state["now"] = datetime(2026, 10, 8, 6, 0, tzinfo=ET)
-    monkeypatch.setattr(market, "latest_price", lambda sym, tz, key="": (10.0, datetime(2026, 10, 7, 19, 59, tzinfo=ET), "test"))
+    # Thanksgiving 2026 (Thu Nov 26), 6 AM: last trade was Wed 7:59 PM
+    state["now"] = datetime(2026, 11, 26, 6, 0, tzinfo=ET)
+    monkeypatch.setattr(market, "latest_price",
+                        lambda sym, tz, key="": (10.0, datetime(2026, 11, 25, 19, 59, tzinfo=ET), "yahoo after-hours"))
+    info = agent_main.run(cfg, state["now"])
+    rows = store.load_rows()
+    assert len(rows) == 5 and rows[0]["target_time"] == "2026-11-27T06:00-05:00"   # Friday's session
+    assert "market holiday" in info["market_note"] and info["market_closed"]
+    assert "Market closed." in state["sent"][-1][2]
+    # switching the feature off restores the old behaviour
+    cfg["schedule"]["run_on_closed_days"] = False
+    state["now"] = datetime(2026, 11, 26, 18, 0, tzinfo=ET)
     assert agent_main.run(cfg, state["now"]) is None
-    assert store.load_rows() == []
 
 
 def test_outside_window_and_weekend(env):
     cfg, state = env
-    assert agent_main.run(cfg, datetime(2026, 10, 8, 12, 0, tzinfo=ET)) is None
-    assert agent_main.run(cfg, datetime(2026, 10, 10, 6, 0, tzinfo=ET)) is None
+    assert agent_main.run(cfg, datetime(2026, 10, 8, 12, 0, tzinfo=ET)) is None   # midday: no scheduled slot
+    state["now"] = datetime(2026, 10, 10, 6, 0, tzinfo=ET)                          # Saturday 6 AM
+    info = agent_main.run(cfg, state["now"])
+    rows = store.load_rows()
+    assert len(rows) == 5 and rows[0]["slot_id"] == "2026-10-10-AM"
+    assert rows[0]["target_time"] == "2026-10-12T06:00-04:00"                     # Monday 6 AM
+    assert "weekend" in info["market_note"] and "(next session)" in info["window"]
 
 
 def test_adhoc_run_any_time_is_real_and_scored_later(env, monkeypatch):
@@ -171,11 +185,29 @@ def test_adhoc_run_any_time_is_real_and_scored_later(env, monkeypatch):
 def test_weekend_targets_move_to_monday(env):
     cfg, state = env
     state["now"] = datetime(2026, 10, 9, 18, 0, tzinfo=ET)  # Friday 6 PM scheduled
-    agent_main.run(cfg, state["now"])
+    info = agent_main.run(cfg, state["now"])
     assert store.load_rows()[0]["target_time"] == "2026-10-12T06:00-04:00"
+    assert not info["market_closed"] and "close for the weekend" in info["market_note"]
+    assert "Market closure ahead." in state["sent"][-1][2]
     state["now"] = datetime(2026, 10, 10, 11, 0, tzinfo=ET)  # Saturday ad-hoc
     agent_main.run(cfg, state["now"], mode="adhoc")
-    assert store.load_rows()[-1]["target_time"] == "2026-10-12T23:00-04:00"
+    assert store.load_rows()[-1]["target_time"] == "2026-10-12T06:00-04:00"
+    state["now"] = datetime(2026, 10, 8, 6, 0, tzinfo=ET)    # an ordinary weekday: no note
+    info = agent_main.run(cfg, state["now"])
+    assert info["market_note"] == "" and store.load_rows()[-1]["target_time"] == "2026-10-08T18:00-04:00"
+
+
+def test_sessions_calendar():
+    from agent import sessions
+    h = sessions.holidays_from(load_config())
+    mon6 = datetime(2026, 10, 12, 6, 0, tzinfo=ET)
+    assert sessions.lookback_hours(mon6, h) == 58                                  # since Fri 8 PM
+    assert sessions.lookback_hours(datetime(2026, 10, 11, 18, 0, tzinfo=ET), h) == 46  # Sunday 6 PM
+    assert sessions.lookback_hours(datetime(2026, 10, 8, 6, 0, tzinfo=ET), h) == 12    # weekday minimum
+    assert sessions.lookback_hours(datetime(2026, 11, 27, 6, 0, tzinfo=ET), h) == 34   # day after Thanksgiving
+    t, moved = sessions.target_time(datetime(2026, 11, 25, 18, 0, tzinfo=ET), h)    # Wed before Thanksgiving
+    assert moved and t == datetime(2026, 11, 27, 6, 0, tzinfo=ET)
+    assert sessions.closed_reason(datetime(2026, 12, 25).date(), h) == "market holiday"
 
 
 def test_validate_uses_price_at_target_and_expires_without_history():
@@ -319,7 +351,9 @@ def test_gate_runs_only_when_needed():
     assert gate.decide(thu_am, text, full)[0] is False         # slot complete
     assert gate.decide(datetime(2026, 10, 8, 18, 22, tzinfo=ET), text, full)[0] is True  # PM slot
     assert gate.decide(datetime(2026, 10, 8, 12, 0, tzinfo=ET), text, [])[0] is False   # midday
-    assert gate.decide(datetime(2026, 10, 10, 6, 0, tzinfo=ET), text, [])[0] is False   # Saturday
+    assert gate.decide(datetime(2026, 10, 10, 6, 0, tzinfo=ET), text, [])[0] is True    # Saturday runs too
+    off = text.replace("run_on_closed_days: true", "run_on_closed_days: false")
+    assert gate.decide(datetime(2026, 10, 10, 6, 0, tzinfo=ET), off, [])[0] is False
     adhoc_rows = [{"slot_id": "2026-10-08-0545-ADHOC", "ticker": s} for s in syms]
     assert gate.decide(thu_am, text, adhoc_rows)[0] is True   # ad-hoc runs don't replace the 6 AM run
 

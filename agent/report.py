@@ -72,10 +72,20 @@ def _acc_text(stats):
             f"direction {stats['direction_rate']:.0%}, avg range width {stats['avg_width_pct']:.1f}%")
 
 
+def _closed_banner(run):
+    if not run.get("market_note"):
+        return ""
+    return ("<p style='margin:0 0 10px;padding:8px 10px;background:#fff4e5;border-left:4px solid #e3a008'>"
+            f"<b>{'Market closed.' if run.get('market_closed') else 'Market closure ahead.'}</b> "
+            f"{html.escape(run['market_note'])}</p>")
+
+
 def build_report(run):
     """run = {"slot_id", "session_label", "items": [...], "notes": [...], "errors": [...]}"""
     subject_bits = []
     text = [f"{run['session_label']} - ETF price predictions", f"Forecast window: {run.get('window', '')} ET", ""]
+    if run.get("market_note"):
+        text[2:2] = [f"NOTE: {run['market_note']}", ""]
     rows_html = []
     for it in run["items"]:
         prev_txt, prev_html = _prev_text(it.get("previous"))
@@ -116,6 +126,7 @@ def build_report(run):
     body_html = f"""<html><body style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#222">
 <h2 style="margin:0 0 4px">{html.escape(run['session_label'])}</h2>
 <p style="margin:0 0 8px;color:#555">Forecast window: {html.escape(run.get('window', ''))} ET</p>
+{_closed_banner(run)}
 <table style="border-collapse:collapse;width:100%">
 <tr style="background:#1f4e79;color:#fff">
 <th style="{TH}">ETF</th><th style="{TH}">Previous prediction accuracy</th><th style="{TH}">Current price</th>

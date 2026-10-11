@@ -16,7 +16,7 @@ def build_item(t, price, band, cal, research, proxy, stats):
             "research": research, "proxy": proxy, "stats": stats}
 
 
-def predict_all(llm, items, window):
+def predict_all(llm, items, window, market_note=""):
     """window: human-readable forecast horizon, e.g. 'Thu 20:20 -> Fri 08:20'."""
     lines = []
     for it in items:
@@ -30,8 +30,10 @@ def predict_all(llm, items, window):
             "sentiment": (it["research"] or {}).get("sentiment"),
             "recent_hit_rate": it["stats"]["hit_rate"],
         })
-    prompt = f"""You forecast ETF prices for the next 12 hours ({window}, US Eastern).
-For each ETF you get its current price, a statistical baseline band of 12-hour log returns
+    prompt = f"""You forecast ETF prices from now until the target time ({window}, US Eastern).
+{market_note}
+For each ETF you get its latest price (and when it traded), a statistical baseline band of log returns
+over comparable periods
 (about 80% of past moves fell inside it), the shift you are allowed to apply, the move of an
 instrument that trades overnight, and news/sentiment research about its underlying theme.
 News and sentiment scores describe the UNDERLYING, so an inverse ETF (e.g. a -3x bear fund)

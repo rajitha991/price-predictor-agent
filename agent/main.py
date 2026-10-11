@@ -10,7 +10,7 @@ import traceback
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from . import evaluate, market, predict, report, research, store
+from . import evaluate, market, predict, report, research, sessions, store
 from .config import load_config, load_env_file, secret
 from .llm import LLM
 from .log import log
@@ -27,14 +27,6 @@ def _session(now, cfg):
     if _in_window(now, cfg["schedule"]["pm_window"]):
         return "PM"
     return None
-
-
-def _target_time(now):
-    """12 hours ahead; if that lands on a weekend, the same clock time on Monday."""
-    target = now + timedelta(hours=12)
-    while target.weekday() >= 5:
-        target += timedelta(days=1)
-    return target
 
 
 def _band_type(now):
@@ -61,18 +53,22 @@ def _previous_row(rows, sym, scored, created_before):
 
 
 def run(cfg, now, mode="scheduled"):
-    """mode = "scheduled" (the 6 AM / 6 PM runs: window, duplicate and holiday checks apply)
-    or "adhoc" (a manual run at any time: always predicts, using the latest trade)."""
+    """mode = "scheduled" (the 6 AM / 6 PM runs: time-window and duplicate checks apply)
+    or "adhoc" (a manual run at any time). Both run every day, weekends and market holidays
+    included (schedule.run_on_closed_days): while the market is closed the forecast is for the
+    price at the next session, using news gathered since the last close."""
     started = time.time()
     tz = ZoneInfo(cfg["timezone"])
     adhoc = mode == "adhoc"
+    holidays = sessions.holidays_from(cfg)
+    closed_days_ok = cfg["schedule"].get("run_on_closed_days", True)
     if adhoc:
         session = "ADHOC"
         slot_id = f"{now:%Y-%m-%d-%H%M}-ADHOC"
         session_label = f"{now:%a %b} {now.day} {now.hour % 12 or 12}:{now:%M %p} ad-hoc run"
     else:
-        if now.weekday() >= 5:
-            log("Weekend - nothing to do")
+        if not closed_days_ok and not sessions.is_trading_day(now.date(), holidays):
+            log("Market closed today and run_on_closed_days is false - nothing to do")
             return None
         session = _session(now, cfg)
         if not session:
@@ -80,9 +76,27 @@ def run(cfg, now, mode="scheduled"):
             return None
         slot_id = f"{now:%Y-%m-%d}-{session}"
         session_label = f"{now:%a %b} {now.day} {'6 AM' if session == 'AM' else '6 PM'} run"
-    band_type = session if session in ("AM", "PM") else _band_type(now)
-    target_dt = _target_time(now)
+    target_dt, target_moved = sessions.target_time(now, holidays)
+    closed_today = sessions.closed_reason(now.date(), holidays)
+    lookback = sessions.lookback_hours(now, holidays)
+    if target_moved or closed_today:
+        band_type = "PM"  # the move from the last trade to the next session (like 6 PM -> 6 AM)
+    else:
+        band_type = session if session in ("AM", "PM") else _band_type(now)
     window = f"{_clock(now)} -> {_clock(target_dt)}"
+    market_note = ""
+    if closed_today:
+        market_note = (f"US markets are closed today ({closed_today}); the next session's prices start "
+                       f"{_clock(target_dt)} ET. ETF prices are the last trades before the close. "
+                       f"The forecast is for the price at {_clock(target_dt)}, so weigh everything that "
+                       f"happens while the market is closed (news gathered over the last {round(lookback)} hours).")
+    elif target_moved:
+        why = sessions.closed_reason((now + timedelta(hours=12)).date(), holidays)
+        market_note = (f"US markets close for the {why} before the forecast time, so the forecast is for "
+                       f"the price at the next session, {_clock(target_dt)} ET - weigh what could happen "
+                       f"while the market is closed.")
+    if market_note:
+        window += " (next session)"
 
     rows = store.load_rows()
     done = {r["ticker"] for r in rows if r["slot_id"] == slot_id}
@@ -124,7 +138,7 @@ def run(cfg, now, mode="scheduled"):
             continue
         price, ts, src = got
         entry.update(price=price, price_time=ts, price_source=f"{src}, {_clock(ts)} ET")
-        if not adhoc and now - ts > timedelta(minutes=acc_cfg["stale_minutes"]):
+        if not closed_days_ok and not adhoc and now - ts > timedelta(minutes=acc_cfg["stale_minutes"]):
             entry["skip_reason"] = f"Last trade {_clock(ts)} is stale - market closed (holiday?)."
             log(f"{sym}: {entry['skip_reason']}")
             continue
@@ -156,12 +170,14 @@ def run(cfg, now, mode="scheduled"):
             except Exception as e:  # noqa: BLE001
                 errors.append(f"{group}: strategy update failed ({str(e)[:150]})")
         strategies[group] = strat
-        evidence, counts = research.gather(strat, gcfg, now, finnhub_key, av_key)
+        evidence, counts = research.gather(strat, gcfg, now, finnhub_key, av_key,
+                                           lookback_hours=lookback, target=target_dt)
         if not any(counts[k] for k in counts if k.startswith("headlines")):
             errors.append(f"{group}: no headlines could be fetched this run")
         try:
             research_by_group[group] = research.research_group(
-                llm, group, strat, [t for t, _ in members], window, now, evidence)
+                llm, group, strat, [t for t, _ in members], window, now, evidence,
+                lookback_hours=lookback, market_note=market_note)
         except Exception as e:  # noqa: BLE001
             errors.append(f"{group}: AI research failed ({str(e)[:300]}) - statistical band only")
             research_by_group[group] = None
@@ -176,7 +192,7 @@ def run(cfg, now, mode="scheduled"):
                                   research_by_group.get(t["group"]), proxy, entry["stats"])
         item["price_as_of"] = entry["price_source"]
         pred_items.append(item)
-    preds = predict.predict_all(llm, pred_items, window)
+    preds = predict.predict_all(llm, pred_items, window, market_note)
 
     target = target_dt.isoformat(timespec="minutes")
     for t, entry in active:
@@ -207,6 +223,7 @@ def run(cfg, now, mode="scheduled"):
 
     # ---- Last step: email
     run_info = {"slot_id": slot_id, "session_label": session_label, "window": window, "items": items,
+                "market_note": market_note, "market_closed": bool(closed_today),
                 "notes": notes, "errors": errors,
                 "diagnostics": f"Run time {round(time.time() - started)}s; {llm.diagnostics()}"}
     subject, text, body_html = report.build_report(run_info)

@@ -2,15 +2,16 @@ name: Price predictor
 
 on:
   schedule:
+    # Every day, weekends and market holidays included (config.yaml: run_on_closed_days).
     # GitHub's scheduler is best-effort: runs can start late or be skipped, and the top of the
     # hour is the busiest slot. So each 6 AM / 6 PM run gets several attempts at :22 and :52.
     # The first attempt inside the window does the work; later ones see the slot is done and
     # stop within seconds. Times are UTC and cover both EDT (summer) and EST (winter).
     #   6 AM window (5:40-8:59 ET): EDT 5:52, 6:22, 6:52 ...  EST 5:52, 6:22 ...
-    - cron: "22,52 9-12 * * 1-5"
+    - cron: "22,52 9-12 * * *"
     #   6 PM window (17:40-19:55 ET): EDT 17:52, 18:22 ...  EST 17:52, 18:22 ...
-    - cron: "22,52 21-23 * * 1-5"
-    - cron: "22,52 0 * * 2-6"     # EST evening attempts fall after midnight UTC
+    - cron: "22,52 21-23 * * *"
+    - cron: "22,52 0 * * *"       # EST evening attempts fall after midnight UTC
   # Manual "Run workflow" = a real ad-hoc run at any time (logged, emailed, scored).
   # The cron-job.org exact-time trigger calls this with mode=scheduled (README 6.5).
   workflow_dispatch:
