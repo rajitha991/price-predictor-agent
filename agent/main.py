@@ -192,7 +192,9 @@ def run(cfg, now, mode="scheduled"):
                                   research_by_group.get(t["group"]), proxy, entry["stats"])
         item["price_as_of"] = entry["price_source"]
         pred_items.append(item)
-    preds = predict.predict_all(llm, pred_items, window, market_note)
+    preds, pred_error = predict.predict_all(llm, pred_items, window, market_note)
+    if pred_error:
+        errors.append(pred_error)
 
     target = target_dt.isoformat(timespec="minutes")
     for t, entry in active:

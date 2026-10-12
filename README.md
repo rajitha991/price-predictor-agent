@@ -432,6 +432,7 @@ market information — never put personal details into `config.yaml` description
 | "already done for all ETFs" | A second trigger for the same slot | Normal |
 | `price_source` = `finnhub` | Yahoo blocked or empty this run | Normal fallback |
 | "model ... is no longer available to new users" (404) | Google retired that model for new keys | The agent skips it automatically; if *all* fail, put the model [Google recommends](https://ai.google.dev/gemini-api/docs/models) first in `llm.models` |
+| Reasoning says "statistical band only" / "AI prediction step failed" in Problems | All Gemini models overloaded, or a model returned unreadable JSON three times | The agent now uses JSON mode, repairs small JSON slips, re-asks up to 3 times, and retries an overloaded model after 2 minutes. If it persists, add `GROQ_API_KEY` (backup: `openai/gpt-oss-120b`) |
 | "no headlines could be fetched" | A news feed blocked or down | Usually temporary; the AI still uses market indicators |
 | Run fails at "Save log" with permission denied | Workflow can't write | Setup step 2 (Read and write permissions) |
 | "config.yaml has problems" | Typo in config | Fix the line named in the message |

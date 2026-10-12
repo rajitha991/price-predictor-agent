@@ -50,11 +50,16 @@ ETFs:
 
 Reply with JSON only: {{"ETF_SYMBOL": {{"shift": n, "width_factor": n, "direction": "up|down",
 "confidence": n, "reasoning": "..."}}, ...}}"""
+    error = ""
     try:
         answer = llm.ask_json(prompt)
     except Exception as e:  # noqa: BLE001
-        log(f"prediction call failed ({e}); using statistical bands only")
+        error = f"AI prediction step failed ({str(e)[:200]}) - every ETF uses its statistical band only"
+        log(error)
         answer = {}
+    missing = [it["symbol"] for it in items if not answer.get(it["symbol"])]
+    if answer and missing:
+        error = f"AI gave no prediction for {', '.join(missing)} - statistical band used for those"
     out = {}
     for it in items:
         a = answer.get(it["symbol"]) or {}
@@ -70,4 +75,4 @@ Reply with JSON only: {{"ETF_SYMBOL": {{"shift": n, "width_factor": n, "directio
             "confidence": max(0.0, min(1.0, float(a.get("confidence", 0.5) or 0.5))),
             "reasoning": a.get("reasoning") or "AI step unavailable - statistical band only.",
         }
-    return out
+    return out, error

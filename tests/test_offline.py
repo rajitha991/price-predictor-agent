@@ -15,7 +15,7 @@ from agent.llm import LLM, LLMError, parse_json
 ET = ZoneInfo("America/New_York")
 
 
-def fake_ask(self, prompt, search=False):
+def fake_ask(self, prompt, search=False, json_mode=False):
     self.calls += 1
     if "research analyst" in prompt:
         return ('```json\n{"news": {"past_12h": ["x"], "next_12h_scheduled": ["y"], "score": 0.3, '
@@ -309,7 +309,7 @@ def test_retired_model_is_skipped_and_next_model_used(monkeypatch):
     llm._checked = True
     tried = []
 
-    def fake(prompt, model, search):
+    def fake(prompt, model, search, json_mode=False):
         tried.append(model)
         if model == "gemini-old":
             raise RuntimeError("404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-old is no longer available to new users.'}}")
@@ -328,7 +328,7 @@ def test_all_models_failing_gives_readable_error(monkeypatch):
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
     llm = LLM(cfg)
     llm._checked = True
-    monkeypatch.setattr(llm, "_gemini", lambda p, m, s: (_ for _ in ()).throw(
+    monkeypatch.setattr(llm, "_gemini", lambda p, m, s, j=False: (_ for _ in ()).throw(
         RuntimeError("404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/m1 is no longer available to new users.'}}")))
     with pytest.raises(LLMError):
         llm.ask("x")
@@ -421,7 +421,7 @@ def test_busy_model_is_skipped_for_rest_of_run(monkeypatch):
     llm._checked = True
     tried = []
 
-    def fake(prompt, model, search):
+    def fake(prompt, model, search, json_mode=False):
         tried.append(model)
         if model == "busy-model":
             raise RuntimeError("503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand.'}}")
@@ -465,3 +465,61 @@ def test_previous_accuracy_cell():
     text, cell = report._prev_text(prev)
     assert text.startswith("0% (MISS") and "#b42318" in cell
     assert report._prev_text(None)[0] == "No previous prediction yet"
+
+
+def test_malformed_json_is_repaired_or_reasked(monkeypatch):
+    cfg = load_config()
+    cfg["llm"]["seconds_between_calls"] = 0
+    cfg["llm"]["models"] = ["m"]
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    llm = LLM(cfg)
+    llm._checked = True
+    replies = iter(['{"a": 1,}',                       # trailing comma: repaired, no re-ask
+                    'not json at all', '{"b": 2}'])     # unreadable: re-asked once
+    monkeypatch.setattr(llm, "_gemini", lambda p, m, s, j=False: next(replies))
+    assert llm.ask_json("x") == {"a": 1}
+    assert llm.ask_json("y") == {"b": 2}
+    assert "1 unreadable answers re-asked" in llm.diagnostics()
+
+
+def test_overloaded_model_gets_another_chance_after_cooldown(monkeypatch):
+    cfg = load_config()
+    cfg["llm"]["seconds_between_calls"] = 0
+    cfg["llm"]["models"] = ["big", "small"]
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    import agent.llm as llm_mod
+    clock = {"t": 1000.0}
+    monkeypatch.setattr(llm_mod.time, "time", lambda: clock["t"])
+    monkeypatch.setattr(llm_mod.time, "sleep", lambda s: clock.__setitem__("t", clock["t"] + s))
+    llm = LLM(cfg)
+    llm._checked = True
+    state = {"busy": True}
+    tried = []
+
+    def fake(prompt, model, search, json_mode=False):
+        tried.append(model)
+        if model == "big" and state["busy"]:
+            raise RuntimeError("503 UNAVAILABLE high demand")
+        return '{"ok": 1}'
+    monkeypatch.setattr(llm, "_gemini", fake)
+    llm.ask("1")                       # big fails twice -> small answers
+    llm.ask("2")                       # big cooling down -> small
+    clock["t"] += 200                  # cool-down over, overload passed
+    state["busy"] = False
+    llm.ask("3")                       # big is tried again and answers
+    assert tried == ["big", "big", "small", "small", "big"]
+
+
+def test_prediction_failure_is_reported_in_problems(env, monkeypatch):
+    cfg, state = env
+    def failing(self, prompt, search=False, json_mode=False):
+        if "You forecast ETF prices" in prompt:
+            return "sorry, no JSON"
+        return fake_ask(self, prompt, search)
+    monkeypatch.setattr(LLM, "ask", failing)
+    state["now"] = datetime(2026, 10, 13, 6, 0, tzinfo=ET)
+    info = agent_main.run(cfg, state["now"])
+    assert any("AI prediction step failed" in e for e in info["errors"])
+    assert "AI prediction step failed" in state["sent"][-1][1]

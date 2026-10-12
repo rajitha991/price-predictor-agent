@@ -214,6 +214,6 @@ email:
 # -----------------------------------------------------------------------------
 llm:
   models: [gemini-3.8-flash, gemini-3.7-flash, gemini-3.5-flash-lite, gemini-3.1-flash-lite, gemini-flash-latest]
-  groq_fallback_model: llama-3.3-70b-versatile   # used if every Gemini model fails and GROQ_API_KEY is set
+  groq_fallback_model: openai/gpt-oss-120b      # used if every Gemini model fails and GROQ_API_KEY is set (Groq free list, Oct 2026)
   seconds_between_calls: 6                        # stays under free per-minute limits
   google_search_grounding: false                  # not free for current models; true only if your project has it

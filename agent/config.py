@@ -13,7 +13,7 @@ DEFAULTS = {
     "email": {"enabled": True, "to": [], "subject_prefix": "[Price Predictor]",
               "smtp_host": "smtp.gmail.com", "smtp_port": 465, "send_on_error": True},
     "llm": {"models": ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-flash-latest"],
-            "groq_fallback_model": "llama-3.3-70b-versatile", "seconds_between_calls": 6,
+            "groq_fallback_model": "openai/gpt-oss-120b", "seconds_between_calls": 6,
             "google_search_grounding": False},
 }
 
