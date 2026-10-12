@@ -1,40 +1,42 @@
 {
   "group": "natural_gas",
-  "version": 3,
+  "version": 4,
   "seed_hash": "cea4cadc36",
   "news_queries": [
-    "natural gas prices storage EIA",
-    "Henry Hub natural gas weather forecast",
-    "LNG feedgas exports pipeline maintenance",
-    "US natural gas production shut-ins hurricane"
+    "Henry Hub natural gas weather model GFS ECMWF",
+    "EIA natural gas storage report injection",
+    "LNG feedgas flows Freeport Sabine Pass",
+    "US dry natural gas production Bcf d",
+    "natural gas shoulder season demand forecast"
   ],
   "news_tickers": [
     "EQT",
     "LNG",
     "AR",
-    "CHK",
-    "SWN"
+    "EXE",
+    "CTRA"
   ],
   "market_indicators": [
     "NG=F",
+    "UNG",
+    "KOLD",
     "TTF=F",
     "CL=F",
-    "UNG",
     "EQT",
     "DX-Y.NYB"
   ],
   "news_focus": [
-    "EIA weekly natural gas storage report (Thursdays 10:30 AM ET) - actual versus consensus",
-    "US weather forecasts (heating/cooling degree days, cold snaps, heat waves, tropical storms/hurricanes in the Gulf)",
-    "LNG export terminal feed-gas flows and outages (Freeport, Sabine Pass, Corpus Christi, etc.)",
-    "US dry gas production and major pipeline maintenance or freeze-offs"
+    "15-day GFS and ECMWF weather model runs (HDDs/CDDs shifts, especially over weekends)",
+    "EIA weekly storage injections vs 5-year averages during spring/fall shoulder seasons",
+    "Daily US dry gas production levels (approaching or exceeding 102-105 Bcf/d)",
+    "LNG export feedgas intake: terminal outages (e.g., Freeport) trap gas domestically and are strictly BEARISH for Henry Hub"
   ],
-  "news_rules": "BOIL is a +2x leveraged ETF on Henry Hub daily moves and suffers severely from compounding and decay; ranges must account for extreme intraday volatility. Natural gas reacts violently to sudden weather forecast revisions and unexpected storage surprises.",
-  "sentiment_rules": "Do not over-index on positive European TTF or geopolitical momentum when domestic weather and storage fundamentals point downward or sideways. BOIL often traps bullish momentum chasers when physical supply/storage builds negate macro headlines.",
+  "news_rules": "BOIL is a +2x leveraged ETF on Henry Hub; range estimation must prioritize domestic weather models and physical balance over international headlines. Crucially, LNG terminal outages reduce feedgas demand, stranding supply domestically\u2014this is BEARISH for US Henry Hub regardless of European TTF prices.",
+  "sentiment_rules": "Strictly decouple US Henry Hub from European TTF and Middle East geopolitical risk. US LNG export capacity is physically capped near 100%; international supply panics cannot pull significant extra volumes out of the US. In October shoulder season, default to downside caution unless severe freeze-offs or extreme cold anomalies are verified in GFS/ECMWF runs.",
   "calibration": {
     "BOIL": {
-      "width_multiplier": 1.4,
-      "llm_shift_cap": 0.4
+      "width_multiplier": 1.55,
+      "llm_shift_cap": 0.25
     }
   },
   "changelog": [
@@ -55,6 +57,14 @@
         "BOIL": 0.333
       },
       "note": "Expanded BOIL's width_multiplier from 1.0 to 1.4 to accommodate the extreme 2x daily volatility and frequent whipsaws seen in leveraged natural gas tracking. Tightened llm_shift_cap and added bearish sentiment safeguards to prevent chasing false momentum on European/geopolitical headlines when domestic storage or weather fundamentals diverge."
+    },
+    {
+      "version": 4,
+      "date": "2026-10-12T18:00-04:00",
+      "accuracy_before": {
+        "BOIL": 0.429
+      },
+      "note": "Corrected persistent false bullishness driven by European TTF and geopolitics by enforcing physical market isolation rules (LNG outages trap domestic gas and are bearish), lowered llm_shift_cap to 0.25 to prevent overreacting to international noise, and widened BOIL multiplier to 1.55 to cover levered gap moves."
     }
   ]
 }

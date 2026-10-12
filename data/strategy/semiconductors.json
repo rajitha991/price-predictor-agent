@@ -1,13 +1,13 @@
 {
   "group": "semiconductors",
-  "version": 3,
+  "version": 4,
   "seed_hash": "3d29b6c4bf",
   "news_queries": [
-    "semiconductor stocks OR chip stocks",
+    "semiconductor stocks OR chip stocks rebound selloff",
     "Nvidia OR AMD OR Broadcom OR TSMC OR Micron",
-    "AI data center hyperscaler capex",
-    "chip export controls China tariffs",
-    "semiconductor earnings guidance upgrade downgrade"
+    "AI hyperscaler capex semiconductor demand",
+    "chip export controls China tariffs regulation",
+    "semiconductor earnings preannouncement broker upgrade downgrade"
   ],
   "news_tickers": [
     "NVDA",
@@ -34,21 +34,21 @@
     "DX-Y.NYB"
   ],
   "news_focus": [
-    "earnings, guidance, broker revisions, or pre-announcements from large semiconductor companies",
-    "hyperscaler and AI infrastructure capex announcements, commitments, and hardware demand",
-    "US export restrictions, tariff announcements, and geopolitical chip supply chain news",
-    "macro rate expectations, Treasury yields (^TNX), and USD strength impacting high-beta tech"
+    "verified forward earnings, guidance updates, broker revisions, or pre-announcements from major chipmakers",
+    "tangible hyperscaler capex announcements, purchase commitments, and hardware supplier demand",
+    "formal US and allied export restrictions, tariffs, or supply chain policy shifts",
+    "macro yield moves (^TNX) and USD swings directly shifting risk appetite in high-beta tech"
   ],
-  "news_rules": "Weight confirmed fresh catalysts over backward-looking recaps summarizing moves already absorbed during the prior regular session. Ignore news older than 12 hours unless new revisions or details emerge.",
-  "sentiment_rules": "Distinguish between already-priced regular session drops (e.g., a past 3%+ drop in ^SOX) and active real-time overnight momentum in NQ=F and Asian chip bellwethers. Avoid extrapolating prior-day sell-offs into continued drops for 3X leveraged ETFs, which routinely experience violent short-covering and dip-buying bounces.",
+  "news_rules": "Do not treat past-session sell-off recaps or vague speculative narratives as fresh bearish catalysts. Verify whether negative news is already reflected in the base ETF price; if no new catalyst emerged overnight, do not apply strongly negative news scores.",
+  "sentiment_rules": "Strictly prevent directional anchoring on past regular-session drops in ^SOX. In a 3X leveraged vehicle like SOXL, deep index drops often trigger sharp mean-reversion, dip-buying, and short-covering bounces over 12-hour windows. Cap bearish directional skew when prices are coming off steep intraday drops unless active overnight futures (NQ=F) confirm heavy ongoing liquidation.",
   "calibration": {
     "SOXL": {
-      "width_multiplier": 1.15,
-      "llm_shift_cap": 0.35
+      "width_multiplier": 1.22,
+      "llm_shift_cap": 0.28
     },
     "SOXS": {
-      "width_multiplier": 1.15,
-      "llm_shift_cap": 0.35
+      "width_multiplier": 1.22,
+      "llm_shift_cap": 0.28
     }
   },
   "changelog": [
@@ -69,6 +69,14 @@
         "SOXL": 0.667
       },
       "note": "Added explicit guidance against momentum chasing after large prior-session drops to anticipate mean-reversion bounces in 3X leveraged ETFs, replaced INTC with high-beta ARM in tickers, added the US Dollar Index, and reduced llm_shift_cap while slightly raising width_multiplier to prevent the band ceiling from being dragged too low on backward-looking sentiment."
+    },
+    {
+      "version": 4,
+      "date": "2026-10-12T18:00-04:00",
+      "accuracy_before": {
+        "SOXL": 0.714
+      },
+      "note": "Tuned sentiment and news rules to stop penalizing SOXL after completed regular-session drops, preventing false bearish skews that missed sharp mean-reversion bounces; reduced llm_shift_cap and raised width_multiplier to account for 3X leveraged ETF intraday rebound volatility."
     }
   ]
 }

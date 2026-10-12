@@ -1,15 +1,17 @@
 {
   "group": "bitcoin",
-  "version": 3,
+  "version": 4,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
-    "bitcoin price liquidation ETF inflows",
-    "bitcoin ETF flows Grayscale BlackRock Fidelity",
-    "crypto market liquidation fear and greed"
+    "bitcoin price liquidation short squeeze rebound",
+    "bitcoin spot ETF net inflows outflows daily",
+    "crypto market liquidations open interest funding rate",
+    "bitcoin oversold capitulation bottom bounce"
   ],
   "news_tickers": [
     "COIN",
     "MSTR",
+    "MARA",
     "HOOD",
     "IBIT",
     "FBTC"
@@ -17,24 +19,27 @@
   "market_indicators": [
     "BTC-USD",
     "ETH-USD",
+    "SOL-USD",
     "COIN",
     "MSTR",
     "NQ=F",
+    "ES=F",
     "DX-Y.NYB",
-    "^VIX"
+    "^VIX",
+    "^TNX"
   ],
   "news_focus": [
-    "spot bitcoin ETF flows (IBIT, FBTC, GBTC, BTC)",
-    "crypto regulation and enforcement, exchange incidents or hacks",
-    "US macro and Fed liquidity, US dollar strength",
-    "large liquidations, whale or treasury-company purchases or sales"
+    "spot bitcoin ETF flows and institutional desk reports",
+    "liquidation cascades, funding rates, and short squeeze dynamics",
+    "macro risk appetite, bond yields (^TNX), and US dollar momentum",
+    "whale accumulation, exchange reserves, and leverage washouts"
   ],
-  "news_rules": "Because bitcoin trades around the clock, most news is already in the BTC-USD price; focus on sudden liquidation cascades, ETF flow reversals, and immediate off-hours momentum.",
-  "sentiment_rules": "The ETF gaps toward the BTC-USD move made while US markets were closed. When heavy liquidations and rapid directional moves occur, widen the high/low bounds to account for sharp intraday mean-reversion or acceleration.",
+  "news_rules": "Beware that massive liquidation headlines and extreme panic often mark flush-out capitulation bottoms rather than continuing downtrends. Treat multi-hundred-million-dollar liquidation events as potential exhaustion points primed for violent short-squeeze rebounds.",
+  "sentiment_rules": "Do not aggressively skew directional ranges downward during extreme retail fear or after flush-outs; rapid short covering frequently forces price through recent resistance. Keep the upper boundary wide enough to accommodate V-shaped mean-reversion bounces.",
   "calibration": {
     "BTC": {
-      "width_multiplier": 1.25,
-      "llm_shift_cap": 0.6
+      "width_multiplier": 1.35,
+      "llm_shift_cap": 0.4
     }
   },
   "changelog": [
@@ -55,6 +60,14 @@
         "BTC": 0.667
       },
       "note": "Added ^VIX and crypto ETF tickers (IBIT, FBTC) to market indicators and news queries to better capture sudden volatility and institutional flow shifts during liquidation events. Slightly raised the width_multiplier to account for sharp off-hours Bitcoin volatility."
+    },
+    {
+      "version": 4,
+      "date": "2026-10-12T18:00-04:00",
+      "accuracy_before": {
+        "BTC": 0.714
+      },
+      "note": "Reduced directional shift cap and added guidance against chasing liquidation capitulations, which caused the model to underestimate sharp short squeezes; expanded indicators to include SOL-USD, ES=F, and ^TNX."
     }
   ]
 }
