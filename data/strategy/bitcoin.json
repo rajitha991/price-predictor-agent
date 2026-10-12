@@ -1,16 +1,18 @@
 {
   "group": "bitcoin",
-  "version": 2,
+  "version": 3,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
-    "bitcoin price",
-    "bitcoin ETF inflows OR outflows",
-    "crypto regulation SEC OR CFTC OR Congress"
+    "bitcoin price liquidation ETF inflows",
+    "bitcoin ETF flows Grayscale BlackRock Fidelity",
+    "crypto market liquidation fear and greed"
   ],
   "news_tickers": [
     "COIN",
     "MSTR",
-    "HOOD"
+    "HOOD",
+    "IBIT",
+    "FBTC"
   ],
   "market_indicators": [
     "BTC-USD",
@@ -18,7 +20,8 @@
     "COIN",
     "MSTR",
     "NQ=F",
-    "DX-Y.NYB"
+    "DX-Y.NYB",
+    "^VIX"
   ],
   "news_focus": [
     "spot bitcoin ETF flows (IBIT, FBTC, GBTC, BTC)",
@@ -26,12 +29,12 @@
     "US macro and Fed liquidity, US dollar strength",
     "large liquidations, whale or treasury-company purchases or sales"
   ],
-  "news_rules": "Because bitcoin trades around the clock, most news is already in the BTC-USD price; focus on what is scheduled next.",
-  "sentiment_rules": "The ETF gaps toward the BTC-USD move made while US markets were closed.",
+  "news_rules": "Because bitcoin trades around the clock, most news is already in the BTC-USD price; focus on sudden liquidation cascades, ETF flow reversals, and immediate off-hours momentum.",
+  "sentiment_rules": "The ETF gaps toward the BTC-USD move made while US markets were closed. When heavy liquidations and rapid directional moves occur, widen the high/low bounds to account for sharp intraday mean-reversion or acceleration.",
   "calibration": {
     "BTC": {
-      "width_multiplier": 1.0,
-      "llm_shift_cap": 0.5
+      "width_multiplier": 1.25,
+      "llm_shift_cap": 0.6
     }
   },
   "changelog": [
@@ -44,6 +47,14 @@
       "version": 2,
       "date": "2026-10-08T09:05-04:00",
       "note": "re-seeded because config.yaml changed"
+    },
+    {
+      "version": 3,
+      "date": "2026-10-12T09:35-04:00",
+      "accuracy_before": {
+        "BTC": 0.667
+      },
+      "note": "Added ^VIX and crypto ETF tickers (IBIT, FBTC) to market indicators and news queries to better capture sudden volatility and institutional flow shifts during liquidation events. Slightly raised the width_multiplier to account for sharp off-hours Bitcoin volatility."
     }
   ]
 }
