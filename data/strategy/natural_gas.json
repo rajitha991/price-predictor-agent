@@ -1,38 +1,40 @@
 {
   "group": "natural_gas",
-  "version": 2,
+  "version": 3,
   "seed_hash": "cea4cadc36",
   "news_queries": [
-    "natural gas prices",
-    "EIA natural gas storage",
-    "LNG exports Freeport OR \"Sabine Pass\" OR \"Corpus Christi\"",
-    "natural gas weather forecast cold OR heat"
+    "natural gas prices storage EIA",
+    "Henry Hub natural gas weather forecast",
+    "LNG feedgas exports pipeline maintenance",
+    "US natural gas production shut-ins hurricane"
   ],
   "news_tickers": [
     "EQT",
-    "EXE",
     "LNG",
-    "AR"
+    "AR",
+    "CHK",
+    "SWN"
   ],
   "market_indicators": [
     "NG=F",
     "TTF=F",
     "CL=F",
     "UNG",
-    "EQT"
+    "EQT",
+    "DX-Y.NYB"
   ],
   "news_focus": [
     "EIA weekly natural gas storage report (Thursdays 10:30 AM ET) - actual versus consensus",
-    "US weather forecasts (heating/cooling degree days, cold snaps, heat waves, hurricanes in the Gulf)",
-    "LNG export terminal outages or restarts and feed-gas flows",
-    "US dry gas production and pipeline maintenance"
+    "US weather forecasts (heating/cooling degree days, cold snaps, heat waves, tropical storms/hurricanes in the Gulf)",
+    "LNG export terminal feed-gas flows and outages (Freeport, Sabine Pass, Corpus Christi, etc.)",
+    "US dry gas production and major pipeline maintenance or freeze-offs"
   ],
-  "news_rules": "Natural gas reacts most to weather-model shifts and the weekly storage number. Note when the futures contract rolls.",
-  "sentiment_rules": "The overnight NG=F futures move is the strongest signal for the 6 AM run; European TTF gas is secondary.",
+  "news_rules": "BOIL is a +2x leveraged ETF on Henry Hub daily moves and suffers severely from compounding and decay; ranges must account for extreme intraday volatility. Natural gas reacts violently to sudden weather forecast revisions and unexpected storage surprises.",
+  "sentiment_rules": "Do not over-index on positive European TTF or geopolitical momentum when domestic weather and storage fundamentals point downward or sideways. BOIL often traps bullish momentum chasers when physical supply/storage builds negate macro headlines.",
   "calibration": {
     "BOIL": {
-      "width_multiplier": 1.0,
-      "llm_shift_cap": 0.5
+      "width_multiplier": 1.4,
+      "llm_shift_cap": 0.4
     }
   },
   "changelog": [
@@ -45,6 +47,14 @@
       "version": 2,
       "date": "2026-10-08T09:05-04:00",
       "note": "re-seeded because config.yaml changed"
+    },
+    {
+      "version": 3,
+      "date": "2026-10-12T06:00-04:00",
+      "accuracy_before": {
+        "BOIL": 0.333
+      },
+      "note": "Expanded BOIL's width_multiplier from 1.0 to 1.4 to accommodate the extreme 2x daily volatility and frequent whipsaws seen in leveraged natural gas tracking. Tightened llm_shift_cap and added bearish sentiment safeguards to prevent chasing false momentum on European/geopolitical headlines when domestic storage or weather fundamentals diverge."
     }
   ]
 }

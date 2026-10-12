@@ -1,12 +1,13 @@
 {
   "group": "semiconductors",
-  "version": 2,
+  "version": 3,
   "seed_hash": "3d29b6c4bf",
   "news_queries": [
-    "semiconductor stocks",
+    "semiconductor stocks OR chip stocks",
     "Nvidia OR AMD OR Broadcom OR TSMC OR Micron",
-    "chip export controls China",
-    "AI data center spending"
+    "AI data center hyperscaler capex",
+    "chip export controls China tariffs",
+    "semiconductor earnings guidance upgrade downgrade"
   ],
   "news_tickers": [
     "NVDA",
@@ -14,10 +15,10 @@
     "AVGO",
     "TSM",
     "MU",
+    "ARM",
     "ASML",
     "AMAT",
     "LRCX",
-    "INTC",
     "QCOM"
   ],
   "market_indicators": [
@@ -29,24 +30,25 @@
     "2330.TW",
     "8035.T",
     "000660.KS",
-    "^TNX"
+    "^TNX",
+    "DX-Y.NYB"
   ],
   "news_focus": [
-    "earnings, guidance or pre-announcements from large semiconductor companies",
-    "US export controls, tariffs, China/Taiwan policy affecting chips",
-    "AI data-centre capex news (hyperscalers, OpenAI, sovereign AI deals)",
-    "US macro releases (CPI, PCE, jobs, FOMC, Fed speakers) and Treasury yields"
+    "earnings, guidance, broker revisions, or pre-announcements from large semiconductor companies",
+    "hyperscaler and AI infrastructure capex announcements, commitments, and hardware demand",
+    "US export restrictions, tariff announcements, and geopolitical chip supply chain news",
+    "macro rate expectations, Treasury yields (^TNX), and USD strength impacting high-beta tech"
   ],
-  "news_rules": "Weight confirmed, scheduled events above rumours. Ignore news older than 12 hours unless it is still moving prices.",
-  "sentiment_rules": "Nasdaq futures and Asian chip stocks (TSMC 2330.TW, Tokyo Electron 8035.T, SK Hynix 000660.KS) matter most for the 6 AM run; after-hours earnings reactions matter most for the 6 PM run.",
+  "news_rules": "Weight confirmed fresh catalysts over backward-looking recaps summarizing moves already absorbed during the prior regular session. Ignore news older than 12 hours unless new revisions or details emerge.",
+  "sentiment_rules": "Distinguish between already-priced regular session drops (e.g., a past 3%+ drop in ^SOX) and active real-time overnight momentum in NQ=F and Asian chip bellwethers. Avoid extrapolating prior-day sell-offs into continued drops for 3X leveraged ETFs, which routinely experience violent short-covering and dip-buying bounces.",
   "calibration": {
     "SOXL": {
-      "width_multiplier": 1.0,
-      "llm_shift_cap": 0.5
+      "width_multiplier": 1.15,
+      "llm_shift_cap": 0.35
     },
     "SOXS": {
-      "width_multiplier": 1.0,
-      "llm_shift_cap": 0.5
+      "width_multiplier": 1.15,
+      "llm_shift_cap": 0.35
     }
   },
   "changelog": [
@@ -59,6 +61,14 @@
       "version": 2,
       "date": "2026-10-08T09:05-04:00",
       "note": "re-seeded because config.yaml changed"
+    },
+    {
+      "version": 3,
+      "date": "2026-10-12T06:00-04:00",
+      "accuracy_before": {
+        "SOXL": 0.667
+      },
+      "note": "Added explicit guidance against momentum chasing after large prior-session drops to anticipate mean-reversion bounces in 3X leveraged ETFs, replaced INTC with high-beta ARM in tickers, added the US Dollar Index, and reduced llm_shift_cap while slightly raising width_multiplier to prevent the band ceiling from being dragged too low on backward-looking sentiment."
     }
   ]
 }
