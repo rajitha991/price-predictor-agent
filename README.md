@@ -397,7 +397,7 @@ re-enable under *Actions → Price predictor → Enable workflow*.
   agent gets *sharper* or merely *wider*. Realistically expect direction accuracy around
   50–60%; the value of the research is in sizing and centring the range around events.
 
-**When an ETF is below 80% (after ≥5 scores) and new predictions were just scored**, before researching, the agent sends Gemini the
+**When an ETF is below 80% (after ≥5 scores) and new predictions were just scored** (at most once a day per research group), before researching, the agent sends Gemini the
 missed predictions together with the news and sentiment summaries and reasoning that produced
 them, and asks it to diagnose what steps 2 and 3 missed. Gemini returns an updated strategy for
 that research group: the news searches it runs, companies to watch, market indicators it measures,

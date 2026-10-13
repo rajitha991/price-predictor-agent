@@ -203,7 +203,10 @@ class LLM:
                         busy = quota or any(s in msg.lower() for s in (
                             "503", "unavailable", "500", "overloaded", "high demand", "timed out", "timeout",
                             "deadline"))
-                        if busy and attempt < 1:
+                        others = [m for m in self.models if m != model and m not in self._dead
+                                  and time.time() >= self._cool.get(m, 0)]
+                        if busy and attempt < 1 and not others and not self.groq_key:
+                            # last option left: one short retry (overload spikes often pass)
                             wait = 10
                             log(f"Gemini {model} busy/limited ({reason}); retrying in {wait}s")
                             time.sleep(wait)
@@ -215,14 +218,18 @@ class LLM:
                         elif busy:
                             # overloaded: skip it for 2 minutes, then give it another chance
                             # (overload usually passes; the next model is often weaker)
-                            self._cool[model] = time.time() + 120
+                            self._cool[model] = time.time() + 90
                         break
         else:
             errors.append("GEMINI_API_KEY is not set")
         if self.groq_key and self.groq_model and self.remaining() > 20:
             try:
                 self.calls += 1
+                t0 = time.time()
+                log(f"AI call -> groq:{self.groq_model}")
                 text = self._groq(prompt, json_mode)
+                self.trace.append((f"groq:{self.groq_model}", round(time.time() - t0), "ok"))
+                log(f"groq:{self.groq_model} answered in {round(time.time() - t0)}s")
                 self.used[f"groq:{self.groq_model}"] = self.used.get(f"groq:{self.groq_model}", 0) + 1
                 return text
             except Exception as e:  # noqa: BLE001

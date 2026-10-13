@@ -91,7 +91,7 @@ def finnhub_news(tickers, categories, now, key, hours=12):
 def alpha_vantage(gcfg, key):
     """(average sentiment score, top headlines) for the group's Alpha Vantage filter."""
     av = gcfg.get("alpha_vantage") or {}
-    if not key or not (av.get("tickers") or av.get("topics")):
+    if not key or not (av.get("tickers") or av.get("topics")) or _cache.get("av_premium"):
         return None, []
     params = {"function": "NEWS_SENTIMENT", "sort": "LATEST", "limit": 50, "apikey": key}
     params.update({k: v for k, v in av.items() if k in ("tickers", "topics") and v})
@@ -99,7 +99,10 @@ def alpha_vantage(gcfg, key):
         d = _get_json("https://www.alphavantage.co/query", params, timeout=30)
         feed = d.get("feed", [])
         if not feed and (d.get("Note") or d.get("Information")):
-            log(f"Alpha Vantage: {(d.get('Note') or d.get('Information'))[:120]}")
+            msg = d.get("Note") or d.get("Information")
+            log(f"Alpha Vantage: {msg[:120]}")
+            if "premium" in msg.lower():
+                _cache["av_premium"] = True  # free key can't use this feed: stop asking this run
         scores = [float(a["overall_sentiment_score"]) for a in feed if a.get("overall_sentiment_score") is not None]
         heads = [f"{a.get('title', '')} ({a.get('overall_sentiment_label', '')})" for a in feed[:8]]
         return (round(sum(scores) / len(scores), 3) if scores else None), heads

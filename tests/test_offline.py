@@ -429,7 +429,7 @@ def test_busy_model_is_skipped_for_rest_of_run(monkeypatch):
     monkeypatch.setattr(llm, "_gemini", fake)
     for _ in range(3):
         llm.ask_json("x")
-    assert tried == ["busy-model", "busy-model", "ok-model", "ok-model", "ok-model"]
+    assert tried == ["busy-model", "ok-model", "ok-model", "ok-model"]  # no waiting on a busy model
 
 
 def test_expected_move_column_colour_and_sign():
@@ -509,7 +509,7 @@ def test_overloaded_model_gets_another_chance_after_cooldown(monkeypatch):
     clock["t"] += 200                  # cool-down over, overload passed
     state["busy"] = False
     llm.ask("3")                       # big is tried again and answers
-    assert tried == ["big", "big", "small", "small", "big"]
+    assert tried == ["big", "small", "small", "big"]
 
 
 def test_prediction_failure_is_reported_in_problems(env, monkeypatch):

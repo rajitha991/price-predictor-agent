@@ -163,7 +163,11 @@ def run(cfg, now, mode="scheduled"):
                  and v["hit_rate"] < acc_cfg["target"]]
         newly_scored = any(scored_now.get(t["symbol"]) for t, _ in members)
         reserve = 240  # seconds kept back so the prediction step always gets its turn
-        if below and newly_scored and llm.remaining() > reserve + 300:  # only when new scores arrived
+        last_rewrite = next((c.get("date") for c in reversed(strat.get("changelog", []))
+                             if "accuracy_before" in c), None)
+        rewrote_recently = bool(last_rewrite) and now - datetime.fromisoformat(last_rewrite) < timedelta(hours=20)
+        # rewrite at most once a day, only when new scores arrived, and only with time to spare
+        if below and newly_scored and not rewrote_recently and llm.remaining() > reserve + 300:
             try:
                 note = evaluate.improve_strategy(llm, strat, rows, [t for t, _ in members], stats,
                                                  acc_cfg["target"], acc_cfg["rolling_window"], now)
