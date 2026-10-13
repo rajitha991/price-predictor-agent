@@ -523,3 +523,24 @@ def test_prediction_failure_is_reported_in_problems(env, monkeypatch):
     info = agent_main.run(cfg, state["now"])
     assert any("AI prediction step failed" in e for e in info["errors"])
     assert "AI prediction step failed" in state["sent"][-1][1]
+
+
+def test_time_budget_stops_ai_calls_but_run_still_finishes(env, monkeypatch):
+    cfg, state = env
+    cfg["llm"]["run_time_budget_minutes"] = 0.01      # ~0.6 s: research must be skipped
+    state["now"] = datetime(2026, 10, 13, 6, 0, tzinfo=ET)
+    info = agent_main.run(cfg, state["now"])
+    assert len(store.load_rows()) == 5                 # predictions still logged
+    assert any("AI research skipped - run time budget" in e for e in info["errors"])
+    assert state["sent"], "email still sent"
+
+
+def test_ask_refuses_when_budget_used_up(monkeypatch):
+    cfg = load_config()
+    cfg["llm"]["models"] = ["m"]
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    llm = LLM(cfg)
+    llm._checked = True
+    llm.deadline = 0
+    with pytest.raises(LLMError):
+        llm.ask("x")

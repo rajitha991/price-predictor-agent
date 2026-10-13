@@ -74,12 +74,29 @@ class LLM:
         self.calls = 0
         self.used = {}
         self.trace = []  # (model, seconds, outcome) for the run diagnostics
+        # Time limits: GitHub kills the whole job at 30 minutes, which loses the log and the
+        # email. Each AI call is capped, and the run as a whole gets a budget; when it runs out
+        # the agent stops asking the AI and finishes with statistical ranges instead.
+        self.request_timeout = int(c.get("request_timeout_seconds", 120))
+        self.deadline = time.time() + 60 * float(c.get("run_time_budget_minutes", 18))
+        self.thinking_level = (c.get("thinking_level") or "").strip().lower() or None
+        self._thinking_ok = True
+
+    def remaining(self):
+        """Seconds left in this run's AI time budget."""
+        return self.deadline - time.time()
 
     # ------------------------------------------------------------------ gemini
     def _gemini_client(self):
         if self._client is None:
             from google import genai
-            self._client = genai.Client(api_key=self.gemini_key)
+            from google.genai import types
+            try:
+                self._client = genai.Client(api_key=self.gemini_key,
+                                            http_options=types.HttpOptions(timeout=self.request_timeout * 1000))
+            except Exception as e:  # noqa: BLE001 - older SDK without HttpOptions
+                log(f"could not set an AI request timeout ({e}); using the SDK default")
+                self._client = genai.Client(api_key=self.gemini_key)
         return self._client
 
     def check_models(self):
@@ -111,9 +128,26 @@ class LLM:
         from google.genai import types
         tools = [types.Tool(google_search=types.GoogleSearch())] if search else None
         extra = {"response_mime_type": "application/json"} if json_mode and not search else {}
-        resp = self._gemini_client().models.generate_content(
-            model=model, contents=prompt,
-            config=types.GenerateContentConfig(tools=tools, temperature=0.2, **extra))
+        if self.thinking_level and self._thinking_ok:
+            try:
+                extra["thinking_config"] = types.ThinkingConfig(thinking_level=self.thinking_level)
+            except Exception as e:  # noqa: BLE001 - SDK without thinking_level
+                log(f"thinking_level not supported by this SDK ({e}); using the model default")
+                self._thinking_ok = False
+        try:
+            resp = self._gemini_client().models.generate_content(
+                model=model, contents=prompt,
+                config=types.GenerateContentConfig(tools=tools, temperature=0.2, **extra))
+        except Exception as e:  # noqa: BLE001
+            if "thinking_config" in extra and "thinking" in str(e).lower() and "400" in str(e):
+                log(f"{model} rejected thinking_level; retrying with the model default")
+                self._thinking_ok = False
+                extra.pop("thinking_config")
+                resp = self._gemini_client().models.generate_content(
+                    model=model, contents=prompt,
+                    config=types.GenerateContentConfig(tools=tools, temperature=0.2, **extra))
+            else:
+                raise
         if not resp.text:
             raise LLMError("empty reply")
         return resp.text
@@ -134,20 +168,27 @@ class LLM:
     def ask(self, prompt, search=False, json_mode=False):
         search = search and self.grounding
         errors = []
+        if self.remaining() < 20:
+            raise LLMError("AI time budget for this run used up")
         if self.gemini_key:
             self.check_models()
             for model in self.models:
                 if model in self._dead or time.time() < self._cool.get(model, 0):
                     continue
+                if self.remaining() < 20:
+                    errors.append("AI time budget for this run used up")
+                    break
                 for attempt in range(2):
                     t0 = time.time()
                     try:
                         self._wait()
                         t0 = time.time()
                         self.calls += 1
+                        log(f"AI call -> {model}")
                         text = self._gemini(prompt, model, search, json_mode)
                         self.used[model] = self.used.get(model, 0) + 1
                         self.trace.append((model, round(time.time() - t0), "ok"))
+                        log(f"{model} answered in {round(time.time() - t0)}s")
                         return text
                     except Exception as e:  # noqa: BLE001 - any API failure -> retry / next model
                         msg = str(e)
@@ -159,7 +200,9 @@ class LLM:
                             log(f"Gemini {model} unavailable: {reason}")
                             break
                         quota = "429" in msg or "RESOURCE_EXHAUSTED" in msg
-                        busy = quota or any(s in msg for s in ("503", "UNAVAILABLE", "500", "overloaded", "high demand"))
+                        busy = quota or any(s in msg.lower() for s in (
+                            "503", "unavailable", "500", "overloaded", "high demand", "timed out", "timeout",
+                            "deadline"))
                         if busy and attempt < 1:
                             wait = 10
                             log(f"Gemini {model} busy/limited ({reason}); retrying in {wait}s")
@@ -176,7 +219,7 @@ class LLM:
                         break
         else:
             errors.append("GEMINI_API_KEY is not set")
-        if self.groq_key and self.groq_model:
+        if self.groq_key and self.groq_model and self.remaining() > 20:
             try:
                 self.calls += 1
                 text = self._groq(prompt, json_mode)
@@ -204,6 +247,8 @@ class LLM:
         again - up to `attempts` times - so one malformed answer doesn't lose the step."""
         last = None
         for i in range(attempts):
+            if i and self.remaining() < 60:
+                break
             text = self.ask(prompt if i == 0 else prompt + "\n\nReturn ONLY valid JSON (no trailing commas, no comments).",
                             search=search, json_mode=True)
             try:
@@ -213,4 +258,4 @@ class LLM:
                 model = self.trace[-1][0] if self.trace else "model"
                 self.trace.append((model, 0, "invalid JSON"))
                 log(f"{model} returned invalid JSON ({e}); asking again")
-        raise last
+        raise last or LLMError("AI time budget for this run used up")

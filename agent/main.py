@@ -162,7 +162,8 @@ def run(cfg, now, mode="scheduled"):
         below = [s for s, v in stats.items() if v["n"] >= acc_cfg["min_validated"]
                  and v["hit_rate"] < acc_cfg["target"]]
         newly_scored = any(scored_now.get(t["symbol"]) for t, _ in members)
-        if below and newly_scored:  # rewrite only when new evidence about accuracy arrived
+        reserve = 240  # seconds kept back so the prediction step always gets its turn
+        if below and newly_scored and llm.remaining() > reserve + 300:  # only when new scores arrived
             try:
                 note = evaluate.improve_strategy(llm, strat, rows, [t for t, _ in members], stats,
                                                  acc_cfg["target"], acc_cfg["rolling_window"], now)
@@ -174,6 +175,11 @@ def run(cfg, now, mode="scheduled"):
                                            lookback_hours=lookback, target=target_dt)
         if not any(counts[k] for k in counts if k.startswith("headlines")):
             errors.append(f"{group}: no headlines could be fetched this run")
+        if llm.remaining() < reserve + 60:
+            errors.append(f"{group}: AI research skipped - run time budget nearly used up "
+                          f"(AI answering slowly) - statistical band only")
+            research_by_group[group] = None
+            continue
         try:
             research_by_group[group] = research.research_group(
                 llm, group, strat, [t for t, _ in members], window, now, evidence,
@@ -219,7 +225,7 @@ def run(cfg, now, mode="scheduled"):
     store.save_rows(rows)
     for strat in strategies.values():
         store.save_strategy(strat)
-    log(f"AI calls this run: {llm.calls}, answered by: {llm.used or 'none'}")
+    log(f"AI calls this run: {llm.calls}, answered by: {llm.used or 'none'}, budget left {round(llm.remaining())}s")
     if not llm.used:
         errors.append("No AI model answered this run - check GEMINI_API_KEY and llm.models in config.yaml")
 

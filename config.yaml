@@ -217,3 +217,6 @@ llm:
   groq_fallback_model: openai/gpt-oss-120b      # used if every Gemini model fails and GROQ_API_KEY is set (Groq free list, Oct 2026)
   seconds_between_calls: 6                        # stays under free per-minute limits
   google_search_grounding: false                  # not free for current models; true only if your project has it
+  thinking_level: low                             # low = much faster answers; medium/high = more reasoning, slower
+  request_timeout_seconds: 120                    # give up on a single AI call after this long
+  run_time_budget_minutes: 18                     # stop asking the AI after this; GitHub kills jobs at 30 min

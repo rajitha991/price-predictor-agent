@@ -14,7 +14,8 @@ DEFAULTS = {
               "smtp_host": "smtp.gmail.com", "smtp_port": 465, "send_on_error": True},
     "llm": {"models": ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-flash-latest"],
             "groq_fallback_model": "openai/gpt-oss-120b", "seconds_between_calls": 6,
-            "google_search_grounding": False},
+            "google_search_grounding": False, "thinking_level": "low",
+            "request_timeout_seconds": 120, "run_time_budget_minutes": 18},
 }
 
 

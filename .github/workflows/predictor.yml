@@ -67,7 +67,11 @@ jobs:
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           RUN_MODE: ${{ (github.event_name == 'workflow_dispatch' && inputs.mode != 'scheduled') && 'adhoc' || 'scheduled' }}
           SKIP_EMAIL: ${{ github.event_name == 'workflow_dispatch' && !inputs.send_email && '1' || '0' }}
-        run: python -m agent
+        run: |
+          # keep a copy of the run log in the repository (data/logs/latest.log) for troubleshooting
+          mkdir -p data/logs
+          set -o pipefail
+          python -m agent 2>&1 | tee data/logs/latest.log
 
       - name: Save log, strategies and report to the repository
         if: always() && (steps.gate.outputs.run == 'true' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'scheduled'))

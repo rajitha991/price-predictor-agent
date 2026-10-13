@@ -123,7 +123,8 @@ price-predictor-agent/
 ├── data/                        ← created by the agent and committed after each run
 │   ├── predictions.csv          ← every prediction and its score
 │   ├── strategy/<group>.json    ← tuned research strategy + changelog per group
-│   └── reports/latest.html      ← copy of the last email
+│   ├── reports/latest.html      ← copy of the last email
+│   └── logs/latest.log          ← full log of the last run (which AI calls ran, how long they took)
 ├── scripts/run_local.sh|.bat    ← optional local runs
 ├── tests/test_offline.py        ← offline tests (no network, no keys)
 └── .github/workflows/
@@ -234,6 +235,9 @@ Three places, all US Eastern unless noted:
 | `groups.<name>.news_queries` | per group | Google News searches the agent runs (self-improvement edits these) |
 | `groups.<name>.market_indicators` | per group | Yahoo symbols measured for sentiment (self-improvement edits these) |
 | `llm.seconds_between_calls` | 6 | Pacing to stay under free per-minute limits |
+| `llm.thinking_level` | low | How long Gemini "thinks" per answer: `low` is fastest; `medium`/`high` reason more but are much slower |
+| `llm.request_timeout_seconds` | 120 | Give up on a single AI call after this long and try the next model |
+| `llm.run_time_budget_minutes` | 18 | After this, stop asking the AI and finish with statistical ranges (GitHub kills jobs at 30 min, losing the log and email) |
 
 ---
 
@@ -432,6 +436,7 @@ market information — never put personal details into `config.yaml` description
 | "already done for all ETFs" | A second trigger for the same slot | Normal |
 | `price_source` = `finnhub` | Yahoo blocked or empty this run | Normal fallback |
 | "model ... is no longer available to new users" (404) | Google retired that model for new keys | The agent skips it automatically; if *all* fail, put the model [Google recommends](https://ai.google.dev/gemini-api/docs/models) first in `llm.models` |
+| Run shows **cancelled** / "exceeded the maximum execution time" | AI answering extremely slowly (Google overloaded) | Fixed by the per-call timeout and run budget above; check `data/logs/latest.log` for which calls were slow |
 | Reasoning says "statistical band only" / "AI prediction step failed" in Problems | All Gemini models overloaded, or a model returned unreadable JSON three times | The agent now uses JSON mode, repairs small JSON slips, re-asks up to 3 times, and retries an overloaded model after 2 minutes. If it persists, add `GROQ_API_KEY` (backup: `openai/gpt-oss-120b`) |
 | "no headlines could be fetched" | A news feed blocked or down | Usually temporary; the AI still uses market indicators |
 | Run fails at "Save log" with permission denied | Workflow can't write | Setup step 2 (Read and write permissions) |
