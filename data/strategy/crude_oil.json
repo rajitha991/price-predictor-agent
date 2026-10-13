@@ -1,19 +1,21 @@
 {
   "group": "crude_oil",
-  "version": 1,
+  "version": 2,
   "seed_hash": "51a25b344f",
   "news_queries": [
     "oil prices",
     "OPEC+ output OR production cut OR quota",
     "EIA crude inventories OR API crude stocks",
-    "Middle East OR Russia oil supply sanctions"
+    "Middle East OR Houthi OR Saudi oil supply disruptions",
+    "Riyadh airport oil infrastructure attack"
   ],
   "news_tickers": [
     "XOM",
     "CVX",
     "OXY",
     "COP",
-    "SLB"
+    "SLB",
+    "ARAMCO"
   ],
   "market_indicators": [
     "CL=F",
@@ -22,20 +24,21 @@
     "HO=F",
     "XLE",
     "DX-Y.NYB",
-    "NQ=F"
+    "NQ=F",
+    "^VIX"
   ],
   "news_focus": [
     "OPEC+ meetings, quotas and Saudi/Russian supply decisions",
     "US inventory data (API Tuesdays 4:30 PM ET, EIA Wednesdays 10:30 AM ET) versus expectations",
-    "geopolitical supply risk (Middle East, Russia sanctions, shipping lanes) and hurricanes in the Gulf",
+    "geopolitical supply risk (Middle East, Houthi strikes on oil infrastructure, Russia sanctions, shipping lanes) and hurricanes in the Gulf",
     "demand signals (China data, US gasoline demand, refinery runs) and the US dollar"
   ],
-  "news_rules": "Crude reacts most to OPEC+ headlines, inventory surprises and supply disruptions; note when the front-month futures contract rolls (USO rolls monthly).",
-  "sentiment_rules": "The overnight CL=F / Brent (BZ=F) futures move is the strongest signal for the 6 AM run; a stronger dollar is mildly bearish.",
+  "news_rules": "Crude reacts most to sudden geopolitical attacks on key energy infrastructure (e.g., Saudi facilities), OPEC+ headlines, and inventory surprises; note when the front-month futures contract rolls (USO rolls monthly).",
+  "sentiment_rules": "The overnight CL=F / Brent (BZ=F) futures move is the strongest signal for the 6 AM run, but beware of over-extrapolating extreme geopolitical risk spikes which can see sharp intraday reversals if escalation pauses.",
   "calibration": {
     "USO": {
-      "width_multiplier": 1.0,
-      "llm_shift_cap": 0.5
+      "width_multiplier": 1.15,
+      "llm_shift_cap": 0.4
     }
   },
   "changelog": [
@@ -43,6 +46,14 @@
       "version": 1,
       "date": "2026-10-09T07:27-04:00",
       "note": "created from config.yaml"
+    },
+    {
+      "version": 2,
+      "date": "2026-10-13T12:09-04:00",
+      "accuracy_before": {
+        "USO": 0.778
+      },
+      "note": "Added specific Middle East attack and infrastructure search queries and the VIX market indicator to better track geopolitical volatility spikes. Slightly widened USO's width_multiplier to account for sharp, unexpected geopolitical repricing events."
     }
   ]
 }

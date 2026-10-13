@@ -1,13 +1,13 @@
 {
   "group": "natural_gas",
-  "version": 4,
+  "version": 5,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "Henry Hub natural gas weather model GFS ECMWF",
     "EIA natural gas storage report injection",
     "LNG feedgas flows Freeport Sabine Pass",
     "US dry natural gas production Bcf d",
-    "natural gas shoulder season demand forecast"
+    "Gulf of Mexico hurricane oil gas production shut-ins"
   ],
   "news_tickers": [
     "EQT",
@@ -29,14 +29,14 @@
     "15-day GFS and ECMWF weather model runs (HDDs/CDDs shifts, especially over weekends)",
     "EIA weekly storage injections vs 5-year averages during spring/fall shoulder seasons",
     "Daily US dry gas production levels (approaching or exceeding 102-105 Bcf/d)",
-    "LNG export feedgas intake: terminal outages (e.g., Freeport) trap gas domestically and are strictly BEARISH for Henry Hub"
+    "Gulf of Mexico hurricane or storm-related supply disruptions and production shut-ins"
   ],
-  "news_rules": "BOIL is a +2x leveraged ETF on Henry Hub; range estimation must prioritize domestic weather models and physical balance over international headlines. Crucially, LNG terminal outages reduce feedgas demand, stranding supply domestically\u2014this is BEARISH for US Henry Hub regardless of European TTF prices.",
-  "sentiment_rules": "Strictly decouple US Henry Hub from European TTF and Middle East geopolitical risk. US LNG export capacity is physically capped near 100%; international supply panics cannot pull significant extra volumes out of the US. In October shoulder season, default to downside caution unless severe freeze-offs or extreme cold anomalies are verified in GFS/ECMWF runs.",
+  "news_rules": "BOIL is a +2x leveraged ETF on Henry Hub; range estimation must prioritize domestic weather models, physical balances, and hurricane-related production shut-ins. Account for sudden volatility driven by Gulf weather events and cross-commodity momentum.",
+  "sentiment_rules": "Acknowledge that while US LNG export capacity is physically capped, extreme spikes in European TTF and broader energy/crude momentum heavily spill over into domestic trading sentiment and short-term speculative positioning on BOIL. Do not completely ignore international macro/geopolitical gas shocks.",
   "calibration": {
     "BOIL": {
-      "width_multiplier": 1.55,
-      "llm_shift_cap": 0.25
+      "width_multiplier": 1.7,
+      "llm_shift_cap": 0.3
     }
   },
   "changelog": [
@@ -65,6 +65,14 @@
         "BOIL": 0.429
       },
       "note": "Corrected persistent false bullishness driven by European TTF and geopolitics by enforcing physical market isolation rules (LNG outages trap domestic gas and are bearish), lowered llm_shift_cap to 0.25 to prevent overreacting to international noise, and widened BOIL multiplier to 1.55 to cover levered gap moves."
+    },
+    {
+      "version": 5,
+      "date": "2026-10-13T12:09-04:00",
+      "accuracy_before": {
+        "BOIL": 0.636
+      },
+      "note": "Expanded weather and production queries to better capture Gulf hurricane disruptions and slightly widened the width_multiplier and shift cap to account for high leverage volatility during supply shocks."
     }
   ]
 }
