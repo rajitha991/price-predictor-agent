@@ -1,6 +1,6 @@
 {
   "group": "bitcoin",
-  "version": 4,
+  "version": 5,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
     "bitcoin price liquidation short squeeze rebound",
@@ -35,11 +35,11 @@
     "whale accumulation, exchange reserves, and leverage washouts"
   ],
   "news_rules": "Beware that massive liquidation headlines and extreme panic often mark flush-out capitulation bottoms rather than continuing downtrends. Treat multi-hundred-million-dollar liquidation events as potential exhaustion points primed for violent short-squeeze rebounds.",
-  "sentiment_rules": "Do not aggressively skew directional ranges downward during extreme retail fear or after flush-outs; rapid short covering frequently forces price through recent resistance. Keep the upper boundary wide enough to accommodate V-shaped mean-reversion bounces.",
+  "sentiment_rules": "Do not aggressively skew directional ranges downward during extreme retail fear or after flush-outs; rapid short covering frequently forces price through recent resistance. Keep the upper boundary wide enough to accommodate V-shaped mean-reversion bounces and lift the shift cap to avoid underestimating upward surges following heavy liquidations.",
   "calibration": {
     "BTC": {
-      "width_multiplier": 1.35,
-      "llm_shift_cap": 0.4
+      "width_multiplier": 1.45,
+      "llm_shift_cap": 0.5
     }
   },
   "changelog": [
@@ -68,6 +68,14 @@
         "BTC": 0.714
       },
       "note": "Reduced directional shift cap and added guidance against chasing liquidation capitulations, which caused the model to underestimate sharp short squeezes; expanded indicators to include SOL-USD, ES=F, and ^TNX."
+    },
+    {
+      "version": 5,
+      "date": "2026-10-14T06:00-04:00",
+      "accuracy_before": {
+        "BTC": 0.769
+      },
+      "note": "Increased width_multiplier and llm_shift_cap slightly for BTC to better account for rapid upside mean-reversion bounces and short-covering squeezes that previously breached the upper boundary during heavy liquidation phases."
     }
   ]
 }
