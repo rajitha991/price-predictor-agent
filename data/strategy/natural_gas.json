@@ -1,11 +1,11 @@
 {
   "group": "natural_gas",
-  "version": 5,
+  "version": 6,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "Henry Hub natural gas weather model GFS ECMWF",
-    "EIA natural gas storage report injection",
-    "LNG feedgas flows Freeport Sabine Pass",
+    "EIA natural gas storage report injection withdrawal",
+    "LNG feedgas flows Freeport Sabine Pass Cameron",
     "US dry natural gas production Bcf d",
     "Gulf of Mexico hurricane oil gas production shut-ins"
   ],
@@ -14,7 +14,9 @@
     "LNG",
     "AR",
     "EXE",
-    "CTRA"
+    "CTRA",
+    "SWN",
+    "CHK"
   ],
   "market_indicators": [
     "NG=F",
@@ -23,19 +25,20 @@
     "TTF=F",
     "CL=F",
     "EQT",
-    "DX-Y.NYB"
+    "DX-Y.NYB",
+    "^VIX"
   ],
   "news_focus": [
     "15-day GFS and ECMWF weather model runs (HDDs/CDDs shifts, especially over weekends)",
-    "EIA weekly storage injections vs 5-year averages during spring/fall shoulder seasons",
-    "Daily US dry gas production levels (approaching or exceeding 102-105 Bcf/d)",
+    "EIA weekly storage injections vs 5-year averages",
+    "Daily US dry gas production levels and LNG export feedgas disruptions",
     "Gulf of Mexico hurricane or storm-related supply disruptions and production shut-ins"
   ],
   "news_rules": "BOIL is a +2x leveraged ETF on Henry Hub; range estimation must prioritize domestic weather models, physical balances, and hurricane-related production shut-ins. Account for sudden volatility driven by Gulf weather events and cross-commodity momentum.",
   "sentiment_rules": "Acknowledge that while US LNG export capacity is physically capped, extreme spikes in European TTF and broader energy/crude momentum heavily spill over into domestic trading sentiment and short-term speculative positioning on BOIL. Do not completely ignore international macro/geopolitical gas shocks.",
   "calibration": {
     "BOIL": {
-      "width_multiplier": 1.7,
+      "width_multiplier": 1.8,
       "llm_shift_cap": 0.3
     }
   },
@@ -73,6 +76,14 @@
         "BOIL": 0.636
       },
       "note": "Expanded weather and production queries to better capture Gulf hurricane disruptions and slightly widened the width_multiplier and shift cap to account for high leverage volatility during supply shocks."
+    },
+    {
+      "version": 6,
+      "date": "2026-10-14T18:00-04:00",
+      "accuracy_before": {
+        "BOIL": 0.714
+      },
+      "note": "Expanded market indicators and tickers to capture broader energy sector volatility and widened the calibration multiplier slightly to account for high-beta whipsaws in BOIL during unexpected geopolitical and weather-driven reversals."
     }
   ]
 }

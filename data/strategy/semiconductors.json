@@ -1,13 +1,13 @@
 {
   "group": "semiconductors",
-  "version": 4,
+  "version": 5,
   "seed_hash": "3d29b6c4bf",
   "news_queries": [
     "semiconductor stocks OR chip stocks rebound selloff",
     "Nvidia OR AMD OR Broadcom OR TSMC OR Micron",
     "AI hyperscaler capex semiconductor demand",
     "chip export controls China tariffs regulation",
-    "semiconductor earnings preannouncement broker upgrade downgrade"
+    "OpenAI revenue capex infrastructure spending impact"
   ],
   "news_tickers": [
     "NVDA",
@@ -35,19 +35,19 @@
   ],
   "news_focus": [
     "verified forward earnings, guidance updates, broker revisions, or pre-announcements from major chipmakers",
-    "tangible hyperscaler capex announcements, purchase commitments, and hardware supplier demand",
+    "tangible hyperscaler capex announcements, purchase commitments, and hardware supplier demand including OpenAI ecosystem updates",
     "formal US and allied export restrictions, tariffs, or supply chain policy shifts",
     "macro yield moves (^TNX) and USD swings directly shifting risk appetite in high-beta tech"
   ],
-  "news_rules": "Do not treat past-session sell-off recaps or vague speculative narratives as fresh bearish catalysts. Verify whether negative news is already reflected in the base ETF price; if no new catalyst emerged overnight, do not apply strongly negative news scores.",
-  "sentiment_rules": "Strictly prevent directional anchoring on past regular-session drops in ^SOX. In a 3X leveraged vehicle like SOXL, deep index drops often trigger sharp mean-reversion, dip-buying, and short-covering bounces over 12-hour windows. Cap bearish directional skew when prices are coming off steep intraday drops unless active overnight futures (NQ=F) confirm heavy ongoing liquidation.",
+  "news_rules": "Do not treat past-session sell-off recaps or vague speculative narratives as fresh bearish catalysts. Verify whether negative news is already reflected in the base ETF price; if no new catalyst emerged overnight, do not apply strongly negative news scores. Specifically account for sentiment swings around AI infrastructure spending and software revenue reports.",
+  "sentiment_rules": "Strictly prevent directional anchoring on past regular-session drops in ^SOX or broad market selloffs. In a 3X leveraged vehicle like SOXL, deep index drops or macro-driven fear often trigger sharp mean-reversion, dip-buying, and short-covering bounces over 12-hour windows, which can easily breach range highs or lows if over-indexed to bearish fear. Cap bearish directional skew when prices are coming off steep intraday drops unless active overnight futures (NQ=F) confirm heavy ongoing liquidation.",
   "calibration": {
     "SOXL": {
-      "width_multiplier": 1.22,
+      "width_multiplier": 1.3,
       "llm_shift_cap": 0.28
     },
     "SOXS": {
-      "width_multiplier": 1.22,
+      "width_multiplier": 1.3,
       "llm_shift_cap": 0.28
     }
   },
@@ -77,6 +77,14 @@
         "SOXL": 0.714
       },
       "note": "Tuned sentiment and news rules to stop penalizing SOXL after completed regular-session drops, preventing false bearish skews that missed sharp mean-reversion bounces; reduced llm_shift_cap and raised width_multiplier to account for 3X leveraged ETF intraday rebound volatility."
+    },
+    {
+      "version": 5,
+      "date": "2026-10-14T18:00-04:00",
+      "accuracy_before": {
+        "SOXL": 0.786
+      },
+      "note": "Added specific search coverage for OpenAI/AI infrastructure sentiment drivers to capture sudden demand concerns, and slightly widened the width_multiplier to account for extreme high-beta volatility swings seen in the misses."
     }
   ]
 }
