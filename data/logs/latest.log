@@ -1,34 +1,40 @@
-[2026-10-15 10:00:34] AGQ: scored 2026-10-14-PM range 51.32-59.00 actual 58.59 at Thu 05:58 HIT score 55.1%
-[2026-10-15 10:00:34] BOIL: scored 2026-10-14-PM range 21.22-23.76 actual 22.66 at Thu 05:42 HIT score 92.3%
-[2026-10-15 10:00:35] BTC: scored 2026-10-14-PM range 34.39-36.84 actual 35.88 at Thu 04:32 HIT score 88.4%
-[2026-10-15 10:00:35] SOXL: scored 2026-10-14-PM range 97.26-117.45 actual 102.67 at Thu 05:59 HIT score 78.1%
-[2026-10-15 10:00:35] USO: scored 2026-10-14-PM range 150.30-161.26 actual 152.52 at Thu 05:58 HIT score 70.6%
-[2026-10-15 10:00:38] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
-[2026-10-15 10:00:48] semiconductors: evidence {'headlines_google_news': 20, 'headlines_finnhub': 20, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 7, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0}
-[2026-10-15 10:00:48] AI call -> gemini-3.8-flash
-[2026-10-15 10:00:49] Gemini gemini-3.8-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2026-10-15 10:00:54] AI call -> gemini-3.7-flash
-[2026-10-15 10:00:55] Gemini gemini-3.7-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2026-10-15 10:01:00] AI call -> gemini-3.5-flash-lite
-[2026-10-15 10:01:10] gemini-3.5-flash-lite answered in 9s
-[2026-10-15 10:01:13] natural_gas: evidence {'headlines_google_news': 6, 'headlines_finnhub': 6, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 7, 'earnings_until_target': 0, 'market_indicators': 8, 'alpha_vantage_avg_sentiment': 0}
-[2026-10-15 10:01:13] AI call -> gemini-3.5-flash-lite
-[2026-10-15 10:01:21] gemini-3.5-flash-lite answered in 8s
-[2026-10-15 10:01:25] crude_oil: evidence {'headlines_google_news': 35, 'headlines_finnhub': 8, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 7, 'earnings_until_target': 0, 'market_indicators': 8, 'alpha_vantage_avg_sentiment': 0}
-[2026-10-15 10:01:25] AI call -> gemini-3.5-flash-lite
-[2026-10-15 10:01:27] gemini-3.5-flash-lite answered in 2s
-[2026-10-15 10:01:34] bitcoin: evidence {'headlines_google_news': 16, 'headlines_finnhub': 10, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 7, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
-[2026-10-15 10:01:34] AI call -> gemini-3.5-flash-lite
-[2026-10-15 10:01:35] gemini-3.5-flash-lite answered in 2s
-[2026-10-15 10:01:38] silver: evidence {'headlines_google_news': 24, 'headlines_finnhub': 7, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 7, 'earnings_until_target': 0, 'market_indicators': 6, 'alpha_vantage_avg_sentiment': 0}
-[2026-10-15 10:01:40] AI call -> gemini-3.5-flash-lite
-[2026-10-15 10:01:41] gemini-3.5-flash-lite answered in 2s
-[2026-10-15 10:01:46] AI call -> gemini-3.5-flash-lite
-[2026-10-15 10:01:47] gemini-3.5-flash-lite answered in 2s
-[2026-10-15 10:01:47] SOXL: 102.82 -> 87.53 - 113.67 (down, conf 0.70)
-[2026-10-15 10:01:47] BOIL: 22.66 -> 20.36 - 24.31 (down, conf 0.65)
-[2026-10-15 10:01:47] USO: 152.52 -> 146.91 - 156.88 (down, conf 0.70)
-[2026-10-15 10:01:47] BTC: 35.88 -> 34.19 - 36.97 (down, conf 0.65)
-[2026-10-15 10:01:47] AGQ: 58.59 -> 56.33 - 62.93 (up, conf 0.75)
-[2026-10-15 10:01:47] AI calls this run: 8, answered by: {'gemini-3.5-flash-lite': 6}, budget left 1005s
-[2026-10-15 10:01:49] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com
+[2026-10-15 22:00:39] AGQ: scored 2026-10-15-AM range 56.33-62.93 actual 59.57 at Thu 17:17 HIT score 99.6%
+[2026-10-15 22:00:39] BOIL: scored 2026-10-15-AM range 20.36-24.31 actual 21.95 at Thu 17:52 HIT score 92.1%
+[2026-10-15 22:00:39] BTC: scored 2026-10-15-AM range 34.19-36.97 actual 36.12 at Thu 17:17 HIT score 79.8%
+[2026-10-15 22:00:40] SOXL: scored 2026-10-15-AM range 87.53-113.67 actual 106.87 at Thu 17:59 HIT score 74.4%
+[2026-10-15 22:00:41] USO: scored 2026-10-15-AM range 146.91-156.88 actual 157.20 at Thu 17:59 MISS score 46.8%
+[2026-10-15 22:00:42] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
+[2026-10-15 22:00:47] semiconductors: evidence {'headlines_google_news': 28, 'headlines_finnhub': 24, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 8, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0}
+[2026-10-15 22:00:47] AI call -> gemini-3.8-flash
+[2026-10-15 22:00:57] gemini-3.8-flash answered in 9s
+[2026-10-15 22:00:57] AI call -> gemini-3.8-flash
+[2026-10-15 22:01:02] gemini-3.8-flash answered in 5s
+[2026-10-15 22:01:02] natural_gas: strategy -> v7: Replaced hurricane search with contract rollover focus and cautioned against over-weighting European TTF/geopolitical rallies which repeatedly caused false bullish predictions; reduced llm_shift_cap to limit excessive directional bias during shoulder season.
+[2026-10-15 22:01:05] natural_gas: evidence {'headlines_google_news': 10, 'headlines_finnhub': 12, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 8, 'earnings_until_target': 0, 'market_indicators': 8, 'alpha_vantage_avg_sentiment': 0}
+[2026-10-15 22:01:05] AI call -> gemini-3.8-flash
+[2026-10-15 22:01:05] Gemini gemini-3.8-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-10-15 22:01:11] AI call -> gemini-3.7-flash
+[2026-10-15 22:01:28] gemini-3.7-flash answered in 18s
+[2026-10-15 22:01:28] AI call -> gemini-3.7-flash
+[2026-10-15 22:01:29] Gemini gemini-3.7-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-10-15 22:01:34] AI call -> gemini-3.5-flash-lite
+[2026-10-15 22:01:36] gemini-3.5-flash-lite answered in 2s
+[2026-10-15 22:01:36] crude_oil: strategy -> v3: Added a shadow fleet sanctions query to capture supply-easing news and slightly increased USO width_multiplier to account for extreme geopolitical mean-reversions and high volatility.
+[2026-10-15 22:01:39] crude_oil: evidence {'headlines_google_news': 40, 'headlines_finnhub': 24, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 8, 'earnings_until_target': 0, 'market_indicators': 8, 'alpha_vantage_avg_sentiment': 0}
+[2026-10-15 22:01:40] AI call -> gemini-3.5-flash-lite
+[2026-10-15 22:01:42] gemini-3.5-flash-lite answered in 2s
+[2026-10-15 22:01:45] bitcoin: evidence {'headlines_google_news': 24, 'headlines_finnhub': 19, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 8, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
+[2026-10-15 22:01:46] AI call -> gemini-3.5-flash-lite
+[2026-10-15 22:01:48] gemini-3.5-flash-lite answered in 1s
+[2026-10-15 22:01:50] silver: evidence {'headlines_google_news': 24, 'headlines_finnhub': 11, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 8, 'earnings_until_target': 0, 'market_indicators': 6, 'alpha_vantage_avg_sentiment': 0}
+[2026-10-15 22:01:52] AI call -> gemini-3.5-flash-lite
+[2026-10-15 22:01:54] gemini-3.5-flash-lite answered in 1s
+[2026-10-15 22:01:58] AI call -> gemini-3.5-flash-lite
+[2026-10-15 22:02:00] gemini-3.5-flash-lite answered in 2s
+[2026-10-15 22:02:00] SOXL: 107.10 -> 99.96 - 116.98 (up, conf 0.80)
+[2026-10-15 22:02:00] BOIL: 21.95 -> 20.26 - 23.01 (down, conf 0.75)
+[2026-10-15 22:02:00] USO: 157.25 -> 153.92 - 165.00 (up, conf 0.80)
+[2026-10-15 22:02:00] BTC: 36.40 -> 35.62 - 37.91 (up, conf 0.80)
+[2026-10-15 22:02:00] AGQ: 59.79 -> 57.97 - 64.54 (up, conf 0.85)
+[2026-10-15 22:02:00] AI calls this run: 10, answered by: {'gemini-3.8-flash': 2, 'gemini-3.7-flash': 1, 'gemini-3.5-flash-lite': 5}, budget left 998s
+[2026-10-15 22:02:01] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com

@@ -1,13 +1,13 @@
 {
   "group": "crude_oil",
-  "version": 2,
+  "version": 3,
   "seed_hash": "51a25b344f",
   "news_queries": [
     "oil prices",
     "OPEC+ output OR production cut OR quota",
     "EIA crude inventories OR API crude stocks",
     "Middle East OR Houthi OR Saudi oil supply disruptions",
-    "Riyadh airport oil infrastructure attack"
+    "US sanctions oil shadow fleet"
   ],
   "news_tickers": [
     "XOM",
@@ -31,13 +31,13 @@
     "OPEC+ meetings, quotas and Saudi/Russian supply decisions",
     "US inventory data (API Tuesdays 4:30 PM ET, EIA Wednesdays 10:30 AM ET) versus expectations",
     "geopolitical supply risk (Middle East, Houthi strikes on oil infrastructure, Russia sanctions, shipping lanes) and hurricanes in the Gulf",
-    "demand signals (China data, US gasoline demand, refinery runs) and the US dollar"
+    "demand signals (China data, US gasoline demand, refinery runs), US sanctions adjustments, and the US dollar"
   ],
-  "news_rules": "Crude reacts most to sudden geopolitical attacks on key energy infrastructure (e.g., Saudi facilities), OPEC+ headlines, and inventory surprises; note when the front-month futures contract rolls (USO rolls monthly).",
-  "sentiment_rules": "The overnight CL=F / Brent (BZ=F) futures move is the strongest signal for the 6 AM run, but beware of over-extrapolating extreme geopolitical risk spikes which can see sharp intraday reversals if escalation pauses.",
+  "news_rules": "Crude reacts most to sudden geopolitical attacks on key energy infrastructure and inventory surprises, but be alert to sharp intraday mean-reversion reversals when initial risk spikes fade or sanctions ease.",
+  "sentiment_rules": "The overnight CL=F / Brent (BZ=F) futures move is critical, but avoid chasing extreme geopolitical spikes or overextending bullish positions when sentiment shows early exhaustion or profit-taking.",
   "calibration": {
     "USO": {
-      "width_multiplier": 1.15,
+      "width_multiplier": 1.25,
       "llm_shift_cap": 0.4
     }
   },
@@ -54,6 +54,14 @@
         "USO": 0.778
       },
       "note": "Added specific Middle East attack and infrastructure search queries and the VIX market indicator to better track geopolitical volatility spikes. Slightly widened USO's width_multiplier to account for sharp, unexpected geopolitical repricing events."
+    },
+    {
+      "version": 3,
+      "date": "2026-10-15T18:00-04:00",
+      "accuracy_before": {
+        "USO": 0.786
+      },
+      "note": "Added a shadow fleet sanctions query to capture supply-easing news and slightly increased USO width_multiplier to account for extreme geopolitical mean-reversions and high volatility."
     }
   ]
 }
