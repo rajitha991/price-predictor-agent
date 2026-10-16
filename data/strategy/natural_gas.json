@@ -1,13 +1,13 @@
 {
   "group": "natural_gas",
-  "version": 7,
+  "version": 8,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "Henry Hub natural gas weather model GFS ECMWF",
     "EIA natural gas storage report injection withdrawal",
     "LNG feedgas flows Freeport Sabine Pass Cameron",
     "US dry natural gas production Bcf d",
-    "natural gas prompt month futures rollover expiration"
+    "Gulf of Mexico natural gas shut ins production restore"
   ],
   "news_tickers": [
     "EQT",
@@ -15,14 +15,15 @@
     "AR",
     "EXE",
     "CTRA",
-    "CHK"
+    "CHK",
+    "RRC"
   ],
   "market_indicators": [
     "NG=F",
     "UNG",
     "KOLD",
-    "TTF=F",
     "CL=F",
+    "BNO",
     "EQT",
     "DX-Y.NYB",
     "^VIX"
@@ -31,14 +32,14 @@
     "15-day GFS and ECMWF weather model runs (HDDs/CDDs shifts, especially over weekends)",
     "Weekend weather model trend changes between Friday close and Sunday night futures open",
     "EIA weekly storage injections vs 5-year averages",
-    "US domestic dry gas production vs domestic shoulder-season demand destruction"
+    "Gulf of Mexico shut-in restoration speed following tropical storm disruptions"
   ],
-  "news_rules": "BOIL is a +2x leveraged ETF on Henry Hub futures. Do not overestimate the domestic impact of European TTF rallies or geopolitical headlines when US physical fundamentals are in a shoulder-season surplus. Prompt month US gas often reverses hard when temporary hurricane shut-ins end or weather forecasts warm up over weekends.",
-  "sentiment_rules": "Heavily discount European TTF spikes and Middle East geopolitical risk premiums when analyzing US Henry Hub; export capacity limits mean international gas rallies rarely spill over into domestic physical demand. Beware of strong bullish consensus into weekend gaps, as weekend GFS/ECMWF runs frequently shed degree days and trigger gap-down mean reversions.",
+  "news_rules": "BOIL is a +2x leveraged ETF on Henry Hub futures. European TTF gas rallies, global geopolitical conflict, and Brent/TTF spikes do NOT transfer into US physical Henry Hub gains due to rigid US LNG export capacity limits. Hurricane shut-ins are fleeting; prompt month US gas promptly sells off as soon as storm passes and offshore infrastructure restores output.",
+  "sentiment_rules": "Strictly enforce a zero-weight rule for European TTF or Middle East geopolitics when scoring US gas sentiment. Weekend momentum carries almost zero predictive power for Sunday night openings; weekend shifts in ECMWF/GFS weather degree days dominate. Do not allow positive Friday closes to anchor bullish predictions into the weekend.",
   "calibration": {
     "BOIL": {
-      "width_multiplier": 1.85,
-      "llm_shift_cap": 0.25
+      "width_multiplier": 1.9,
+      "llm_shift_cap": 0.2
     }
   },
   "changelog": [
@@ -91,6 +92,14 @@
         "BOIL": 0.75
       },
       "note": "Replaced hurricane search with contract rollover focus and cautioned against over-weighting European TTF/geopolitical rallies which repeatedly caused false bullish predictions; reduced llm_shift_cap to limit excessive directional bias during shoulder season."
+    },
+    {
+      "version": 8,
+      "date": "2026-10-16T18:00-04:00",
+      "accuracy_before": {
+        "BOIL": 0.778
+      },
+      "note": "Replaced TTF=F with BNO and widened market indicator cues to stop relying on European gas rallies which repeatedly lured predictions into false bullish continuation; reduced llm_shift_cap to limit biased over-shifting during low-liquidity weekend gaps."
     }
   ]
 }
