@@ -560,3 +560,36 @@ def test_ask_refuses_when_budget_used_up(monkeypatch):
     llm.deadline = 0
     with pytest.raises(LLMError):
         llm.ask("x")
+
+
+def test_rewrite_is_pegged_to_direction_accuracy(env):
+    cfg, state = env
+    base = {"ticker": "SOXL", "session": "AM", "price": "40", "low": "36", "high": "46", "mid": "42",
+            "direction": "up", "status": "validated", "created_at": "2026-09-01T06:00-04:00",
+            "target_time": "2026-09-01T18:00-04:00", "validated_at": "2026-09-01T18:00-04:00"}
+    # 6 scored: all inside the range (hit) but price fell every time -> direction 0% -> rewrite
+    rows = [dict(base, slot_id=f"2026-09-0{i}-AM", actual="39", hit="1") for i in range(1, 7)]
+    # one open prediction that becomes due now, so new scores arrive this run
+    rows.append(dict(base, slot_id="2026-10-12-PM", status="open", created_at="2026-10-12T18:00-04:00",
+                     target_time="2026-10-13T06:00-04:00", validated_at=""))
+    store.save_rows(rows)
+    state["prices"]["SOXL"] = 39.0
+    state["now"] = datetime(2026, 10, 13, 6, 1, tzinfo=ET)
+    info = agent_main.run(cfg, state["now"])
+    assert info["notes"] and "direction right: SOXL 0%" in info["notes"][0]
+
+
+def test_no_rewrite_when_direction_good_even_if_range_misses(env):
+    cfg, state = env
+    base = {"ticker": "SOXL", "session": "AM", "price": "40", "low": "41", "high": "42", "mid": "41.5",
+            "direction": "up", "status": "validated", "created_at": "2026-09-01T06:00-04:00",
+            "target_time": "2026-09-01T18:00-04:00", "validated_at": "2026-09-01T18:00-04:00"}
+    # price rose every time (direction right) but overshot the range (miss)
+    rows = [dict(base, slot_id=f"2026-09-0{i}-AM", actual="45", hit="0") for i in range(1, 7)]
+    rows.append(dict(base, slot_id="2026-10-12-PM", status="open", created_at="2026-10-12T18:00-04:00",
+                     target_time="2026-10-13T06:00-04:00", validated_at=""))
+    store.save_rows(rows)
+    state["prices"]["SOXL"] = 45.0
+    state["now"] = datetime(2026, 10, 13, 6, 1, tzinfo=ET)
+    info = agent_main.run(cfg, state["now"])
+    assert not info["notes"]

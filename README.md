@@ -41,7 +41,7 @@ accuracy drops, and emails a report after every run.
 | Gate | Time check | **Scheduled runs** skip anything outside the 6 AM / 6 PM windows and ETFs already done this slot. **Ad-hoc (manual) runs** always predict. Both run on weekends and market holidays — see [6.6](#66-weekends-holidays-and-missed-runs). |
 | 1 | **Price** | The most recent trade for each ETF from any session: Yahoo 1-minute bars plus Yahoo's pre-market, after-hours, extended and (if Yahoo provides it) overnight quote fields — the newest wins. Finnhub is the fallback. The email shows which session and time the price came from. |
 | 0 | **Validate** | Scores every earlier prediction whose 12-hour target time has passed — scheduled or ad-hoc — against the **price at its target time** (from Yahoo's price history): hit/miss, direction right/wrong, error %. Computes rolling accuracy (last 20). |
-| ↻ | **Self-improve** | If an ETF's rolling hit rate is below **80%** (after at least 5 scores), Gemini reviews the misses next to the news and sentiment it used and rewrites that research group's strategy for steps 2 and 3. |
+| ↻ | **Self-improve** | If fewer than **60%** of an ETF's recent direction calls were right (after at least 5 scores), the AI reviews the wrong calls next to the news and sentiment it used and rewrites that research group's strategy for steps 2 and 3 (at most once a day per group). |
 | 2 | **News** | Per research group the agent collects headlines from the past 12 h (Google News searches, Finnhub company and market news, Alpha Vantage) and what is scheduled in the next 12 h (economic calendar, earnings calendar). |
 | 3 | **Sentiment** | Per research group it measures market indicators over the past 12 h and 24 h (futures, indices, VIX, Asian chip stocks, FX, yields, crypto), plus Alpha Vantage sentiment scores and the Crypto Fear & Greed index. One Gemini call per group then analyses all of this evidence (steps 2 and 3 together). |
 | 4 | **Predict** | Builds a statistical 80% band from each ETF's own history, then one Gemini call shifts and scales every band (within caps) using the research and the overnight move of a proxy (futures/crypto). Logs everything. |
@@ -67,7 +67,7 @@ flowchart TD
     R[python -m agent] --> CFG[config.yaml<br/>ETFs, groups, email, models]
     R --> P1[1. Prices<br/>Yahoo → Finnhub]
     P1 --> V[0. Validate previous prediction<br/>+ rolling accuracy per ETF]
-    V -->|hit rate below 80%| SI[Self-improve<br/>Gemini rewrites group strategy]
+    V -->|direction right below 60%| SI[Self-improve<br/>Gemini rewrites group strategy]
     V --> RS
     SI --> G[Gather evidence per group<br/>Google News, Finnhub, Alpha Vantage,<br/>economic + earnings calendars,<br/>market indicators, Fear & Greed]
     G --> RS[2+3. Gemini analyses news + sentiment]
@@ -226,7 +226,8 @@ Three places, all US Eastern unless noted:
 
 | Setting | Default | Effect |
 |---------|---------|--------|
-| `accuracy.target` | 0.80 | Hit rate below which the strategy is rewritten |
+| `accuracy.direction_target` | 0.60 | Share of correct direction calls below which the research strategy is rewritten |
+| `accuracy.target` | 0.80 | Range hit-rate reference, shown in the email only |
 | `accuracy.rolling_window` | 20 | Recent scored predictions counted |
 | `accuracy.min_validated` | 5 | Scores needed before self-improvement starts |
 | `schedule.run_on_closed_days` | true | Predict on weekends and market holidays too (forecasting the next session). `false` = skip closed days |
@@ -396,20 +397,20 @@ re-enable under *Actions → Price predictor → Enable workflow*.
     41 or 44 → 50%; 39 or 40 → 0% (direction wrong).
   Saved in the `score` column (with `direction_ok`, `predicted_move_pct`, `actual_move_pct`);
   every run re-applies the current rule to older rows so the history stays comparable.
-- **Rolling accuracy:** hit rate over the last 20 scored predictions, **per ETF** (this is what
-  the 80% self-improvement target uses).
-- **Also tracked:** direction accuracy and average range width, so you can see whether the
-  agent gets *sharper* or merely *wider*. Realistically expect direction accuracy around
-  50–60%; the value of the research is in sizing and centring the range around events.
+- **Direction accuracy:** share of the last 20 scored predictions per ETF whose direction was
+  right. **This drives self-improvement** (target 60%; `accuracy.direction_target`). A coin
+  flip scores about 50%, so sustained results above 60% would mean the research is adding value.
+- **Also tracked:** average accuracy score, range hit rate and average range width.
 
-**When an ETF is below 80% (after ≥5 scores) and new predictions were just scored** (at most once a day per research group), before researching, the agent sends Gemini the
-missed predictions together with the news and sentiment summaries and reasoning that produced
-them, and asks it to diagnose what steps 2 and 3 missed. Gemini returns an updated strategy for
-that research group: the news searches it runs, companies to watch, market indicators it measures,
-news focus areas, weighting rules,
-and per-ETF calibration. Guardrails stop it from "cheating" by widening ranges:
-`width_multiplier` is clamped to 0.8–2.0 and the prompt forbids widening just to score hits;
-`llm_shift_cap` is clamped to 0.2–0.8. Every change is versioned in the changelog and noted in
+**When an ETF's direction accuracy is below 60% (after ≥5 scores) and new predictions were just
+scored** (at most once a day per research group), before researching, the agent sends the AI the
+predictions whose **direction was wrong** — with the news and sentiment summaries and reasoning
+that produced them — plus a few recent correct calls for contrast, and asks it to diagnose why
+steps 2 and 3 pointed the wrong way. It returns an updated strategy for that research group: the
+news searches it runs, companies to watch, market indicators it measures, which signals should
+decide direction, and per-ETF calibration. `llm_shift_cap` (0.2–0.8) controls how far the analysis
+may move the forecast away from the statistical baseline — the main lever for direction;
+`width_multiplier` (0.8–2.0) only sets range width. Every change is versioned in the changelog and noted in
 that run's email.
 
 ---

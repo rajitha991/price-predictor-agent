@@ -160,8 +160,9 @@ def run(cfg, now, mode="scheduled"):
         all_syms = [x["symbol"] for x in cfg["tickers"] if x["group"] == group]
         strat = store.load_strategy(group, gcfg, all_syms, now)
         stats = {t["symbol"]: e["stats"] for t, e in members}
+        # self-improvement is pegged to DIRECTION accuracy (share of correct up/down calls)
         below = [s for s, v in stats.items() if v["n"] >= acc_cfg["min_validated"]
-                 and v["hit_rate"] < acc_cfg["target"]]
+                 and v["direction_rate"] < acc_cfg["direction_target"]]
         newly_scored = any(scored_now.get(t["symbol"]) for t, _ in members)
         reserve = 240  # seconds kept back so the prediction step always gets its turn
         last_rewrite = next((c.get("date") for c in reversed(strat.get("changelog", []))
@@ -171,8 +172,10 @@ def run(cfg, now, mode="scheduled"):
         if below and newly_scored and not rewrote_recently and llm.remaining() > reserve + 300:
             try:
                 note = evaluate.improve_strategy(llm, strat, rows, [t for t, _ in members], stats,
-                                                 acc_cfg["target"], acc_cfg["rolling_window"], now)
-                notes.append(f"{group} (v{strat['version']}, below target: {', '.join(below)}): {note}")
+                                                 acc_cfg["direction_target"], acc_cfg["rolling_window"], now)
+                rates = ", ".join(f"{s_} {stats[s_]['direction_rate']:.0%}" for s_ in below)
+                notes.append(f"{group} strategy v{strat['version']} (direction right: {rates}; "
+                             f"target {acc_cfg['direction_target']:.0%}): {note}")
             except Exception as e:  # noqa: BLE001
                 errors.append(f"{group}: strategy update failed ({str(e)[:150]})")
         strategies[group] = strat

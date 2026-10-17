@@ -43,7 +43,9 @@ market_holidays:
   - 2027-12-24   # Christmas Day (observed)
 
 accuracy:
-  target: 0.80          # rolling range-hit rate each ETF should reach
+  direction_target: 0.60  # rewrite a group's research strategy when an ETF's rolling share of
+                          # correct directions falls below this (at most once a day per group)
+  target: 0.80          # rolling range-hit rate - shown in the email for reference only
   rolling_window: 20    # how many recent scored predictions count
   min_validated: 5      # self-improvement starts only after this many scores
   stale_minutes: 90     # if the last trade is older than this, treat as market closed

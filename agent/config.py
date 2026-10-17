@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULTS = {
     "timezone": "America/New_York",
     "schedule": {"am_window": ["05:40", "08:59"], "pm_window": ["17:40", "19:55"]},
-    "accuracy": {"target": 0.80, "rolling_window": 20, "min_validated": 5, "stale_minutes": 90},
+    "accuracy": {"direction_target": 0.60, "target": 0.80, "rolling_window": 20, "min_validated": 5, "stale_minutes": 90},
     "email": {"enabled": True, "to": [], "subject_prefix": "[Price Predictor]",
               "smtp_host": "smtp.gmail.com", "smtp_port": 465, "send_on_error": True},
     "llm": {"models": ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-flash-latest"],

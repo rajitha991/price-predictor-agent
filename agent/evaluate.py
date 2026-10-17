@@ -91,38 +91,54 @@ def accuracy(rows, symbol, window):
 
 
 def improve_strategy(llm, strategy, rows, members, stats, target, window, now):
-    """Ask Gemini to diagnose the misses and rewrite this group's research strategy."""
+    """Ask the AI why recent DIRECTION calls were wrong and rewrite this group's research
+    strategy (what news is searched, which companies and market indicators are watched, and
+    how they are weighed). `target` is the direction-accuracy target."""
     symbols = [m["symbol"] for m in members]
-    recent = [r for r in rows if r.get("ticker") in symbols and r.get("status") == "validated"]
-    misses = [{k: r[k] for k in ("ticker", "slot_id", "price", "low", "high", "actual", "news_score",
-                                  "sentiment_score", "news_summary", "sentiment_summary", "reasoning")}
-              for r in recent[-window * len(symbols):] if r["hit"] == "0"]
+    recent = [score_row(dict(r)) for r in rows if r.get("ticker") in symbols and r.get("status") == "validated"]
+    recent = recent[-window * len(symbols):]
+    keys = ("ticker", "slot_id", "price", "mid", "actual", "predicted_move_pct", "actual_move_pct",
+            "news_score", "sentiment_score", "news_summary", "sentiment_summary", "reasoning")
+    wrong = [{k: r.get(k) for k in keys} for r in recent if r["direction_ok"] == "0"]
+    right = [{k: r.get(k) for k in keys} for r in recent if r["direction_ok"] == "1"][-6:]
+    summary = {s: {"direction_right": None if v["direction_rate"] is None else round(v["direction_rate"], 2),
+                   "avg_accuracy_score": None if v["avg_score"] is None else round(v["avg_score"]),
+                   "scored": v["n"]} for s, v in stats.items()}
     editable = {k: v for k, v in strategy.items() if k not in ("changelog", "seed_hash", "group", "version")}
-    prompt = f"""You tune the research strategy behind a 12-hour ETF price-range predictor.
+    prompt = f"""You tune the research strategy behind a 12-hour ETF price predictor.
 Theme: {strategy['group']}. ETFs: {json.dumps([{m['symbol']: m['description']} for m in members])}
-Rolling accuracy per ETF (target {target:.0%}): {json.dumps(stats)}
+The predictor's job is to call the DIRECTION of the next move correctly (then its size).
+Recent direction accuracy per ETF (target {target:.0%}): {json.dumps(summary)}
 
 Current strategy:
 {json.dumps(editable, indent=1)}
 
-Predictions that MISSED (actual price outside the predicted range):
-{json.dumps(misses, indent=1)[:14000]}
+Predictions where the DIRECTION WAS WRONG (the price moved the other way):
+{json.dumps(wrong, indent=1)[:12000]}
 
-Diagnose why the NEWS research (step 2) and the SENTIMENT research (step 3) missed these moves:
-wrong news searches, missing companies, missing market indicators, missed scheduled events,
-wrong weighting, timing assumptions. Then return the improved strategy.
+For contrast, recent predictions where the direction was right:
+{json.dumps(right, indent=1)[:4000]}
+
+Diagnose why the NEWS research (step 2) and the SENTIMENT research (step 3) pointed the wrong
+way: wrong or missing news searches, missing companies, missing or misleading market
+indicators (e.g. a lead indicator that actually predicts the open), missed scheduled events,
+over-weighting stale news already priced in, ignoring momentum or mean reversion, timing
+assumptions (overnight vs regular session). Then return the improved strategy.
 What each key controls:
 - news_queries: Google News searches run every time (max 6, short and specific)
 - news_tickers: companies whose news and earnings dates are pulled (max 10, US tickers)
-- market_indicators: Yahoo Finance symbols whose 12 h / 24 h moves are measured
+- market_indicators: Yahoo Finance symbols whose 12 h / 24 h / 72 h moves are measured
   (max 12; e.g. NQ=F, ES=F, ^VIX, ^SOX, NG=F, TTF=F, SI=F, GC=F, DX-Y.NYB, ^TNX, BTC-USD, 2330.TW)
-- news_focus, news_rules, sentiment_rules: guidance for the analyst
+- news_focus, news_rules, sentiment_rules: guidance for the analyst - state clearly which
+  signals should decide the direction and which should be ignored
+- calibration per ETF: llm_shift_cap (0.2-0.8) is how far the analysis may move the forecast
+  centre away from the statistical baseline - raise it if the analysis was right but too timid
+  to flip the direction, lower it if the analysis has been misleading; width_multiplier
+  (0.8-2.0) only sets the range width and does not help direction, so leave it unless the
+  ranges are clearly mis-sized.
 Rules:
 - Return the same keys: news_queries, news_tickers, market_indicators, news_focus, news_rules,
   sentiment_rules, calibration.
-- calibration has one entry per ETF with width_multiplier (0.8-2.0) and llm_shift_cap (0.2-0.8).
-  Raise width_multiplier only if the misses look like genuine volatility, not bad research.
-  Never widen just to score more hits.
 - Add "change_note": one or two sentences on what you changed and why.
 Reply with JSON only."""
     new = llm.ask_json(prompt)
@@ -145,7 +161,8 @@ Reply with JSON only."""
     strategy["version"] += 1
     strategy["changelog"] = (strategy.get("changelog", []) + [{
         "version": strategy["version"], "date": now.isoformat(timespec="minutes"),
-        "accuracy_before": {s: (None if v["hit_rate"] is None else round(v["hit_rate"], 3)) for s, v in stats.items()},
+        "accuracy_before": {s: (None if v["direction_rate"] is None else round(v["direction_rate"], 3)) for s, v in stats.items()},
+        "measure": "direction_rate",
         "note": note}])[-30:]
     log(f"{strategy['group']}: strategy -> v{strategy['version']}: {note}")
     return note
