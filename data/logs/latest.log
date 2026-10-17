@@ -1,34 +1,25 @@
-[2026-10-16 22:00:32] AGQ: scored 2026-10-16-AM range 58.20-64.65 actual 59.08 at Fri 17:56 HIT score 64.0%
-[2026-10-16 22:00:32] BOIL: scored 2026-10-16-AM range 19.29-23.18 actual 20.09 at Fri 17:59 HIT score 71.5%
-[2026-10-16 22:00:32] BTC: scored 2026-10-15-PM range 35.62-37.91 actual 36.40 at Fri 07:12 HIT score 84.5%
-[2026-10-16 22:00:32] BTC: scored 2026-10-16-AM range 35.64-38.01 actual 36.06 at Fri 17:02 HIT score 67.9%
-[2026-10-16 22:00:32] SOXL: scored 2026-10-16-AM range 93.64-118.77 actual 93.86 at Fri 17:59 HIT score 50.9%
-[2026-10-16 22:00:33] USO: scored 2026-10-16-AM range 152.64-163.97 actual 162.00 at Fri 17:56 HIT score 67.1%
-[2026-10-16 22:00:34] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
-[2026-10-16 22:00:39] semiconductors: evidence {'headlines_google_news': 31, 'headlines_finnhub': 24, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 1, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0}
-[2026-10-16 22:00:39] AI call -> gemini-3.8-flash
-[2026-10-16 22:02:36] gemini-3.8-flash answered in 117s
-[2026-10-16 22:02:36] AI call -> gemini-3.8-flash
-[2026-10-16 22:04:17] gemini-3.8-flash answered in 101s
-[2026-10-16 22:04:17] natural_gas: strategy -> v8: Replaced TTF=F with BNO and widened market indicator cues to stop relying on European gas rallies which repeatedly lured predictions into false bullish continuation; reduced llm_shift_cap to limit biased over-shifting during low-liquidity weekend gaps.
-[2026-10-16 22:04:20] natural_gas: evidence {'headlines_google_news': 13, 'headlines_finnhub': 11, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 1, 'earnings_until_target': 0, 'market_indicators': 8, 'alpha_vantage_avg_sentiment': 0}
-[2026-10-16 22:04:20] AI call -> gemini-3.8-flash
-[2026-10-16 22:05:47] gemini-3.8-flash answered in 87s
-[2026-10-16 22:05:50] crude_oil: evidence {'headlines_google_news': 39, 'headlines_finnhub': 26, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 1, 'earnings_until_target': 0, 'market_indicators': 8, 'alpha_vantage_avg_sentiment': 0}
-[2026-10-16 22:05:50] AI call -> gemini-3.8-flash
-[2026-10-16 22:06:04] gemini-3.8-flash answered in 14s
-[2026-10-16 22:06:07] bitcoin: evidence {'headlines_google_news': 22, 'headlines_finnhub': 22, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 1, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
-[2026-10-16 22:06:07] AI call -> gemini-3.8-flash
-[2026-10-16 22:06:14] gemini-3.8-flash answered in 7s
-[2026-10-16 22:06:15] silver: evidence {'headlines_google_news': 24, 'headlines_finnhub': 12, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 1, 'earnings_until_target': 0, 'market_indicators': 6, 'alpha_vantage_avg_sentiment': 0}
-[2026-10-16 22:06:15] AI call -> gemini-3.8-flash
-[2026-10-16 22:06:20] gemini-3.8-flash answered in 5s
-[2026-10-16 22:06:22] AI call -> gemini-3.8-flash
-[2026-10-16 22:06:27] gemini-3.8-flash answered in 5s
-[2026-10-16 22:06:27] SOXL: 93.83 -> 84.24 - 100.94 (down, conf 0.62)
-[2026-10-16 22:06:27] BOIL: 20.09 -> 18.34 - 21.28 (down, conf 0.72)
-[2026-10-16 22:06:27] USO: 162.00 -> 158.02 - 171.77 (up, conf 0.78)
-[2026-10-16 22:06:27] BTC: 36.06 -> 35.02 - 37.35 (up, conf 0.58)
-[2026-10-16 22:06:27] AGQ: 59.08 -> 54.87 - 61.72 (down, conf 0.68)
-[2026-10-16 22:06:27] AI calls this run: 7, answered by: {'gemini-3.8-flash': 7}, budget left 724s
-[2026-10-16 22:06:28] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com
+[2026-10-17 10:00:33] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
+[2026-10-17 10:00:37] semiconductors: evidence {'headlines_google_news': 17, 'headlines_finnhub': 16, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0}
+[2026-10-17 10:00:38] AI call -> gemini-3.8-flash
+[2026-10-17 10:00:44] gemini-3.8-flash answered in 6s
+[2026-10-17 10:00:47] natural_gas: evidence {'headlines_google_news': 3, 'headlines_finnhub': 3, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 8, 'alpha_vantage_avg_sentiment': 0}
+[2026-10-17 10:00:47] AI call -> gemini-3.8-flash
+[2026-10-17 10:00:51] gemini-3.8-flash answered in 4s
+[2026-10-17 10:00:53] crude_oil: evidence {'headlines_google_news': 31, 'headlines_finnhub': 4, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 8, 'alpha_vantage_avg_sentiment': 0}
+[2026-10-17 10:00:53] AI call -> gemini-3.8-flash
+[2026-10-17 10:00:58] gemini-3.8-flash answered in 5s
+[2026-10-17 10:01:01] bitcoin: evidence {'headlines_google_news': 14, 'headlines_finnhub': 8, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
+[2026-10-17 10:01:01] AI call -> gemini-3.8-flash
+[2026-10-17 10:01:05] gemini-3.8-flash answered in 5s
+[2026-10-17 10:01:07] silver: evidence {'headlines_google_news': 24, 'headlines_finnhub': 3, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 6, 'alpha_vantage_avg_sentiment': 0}
+[2026-10-17 10:01:07] AI call -> gemini-3.8-flash
+[2026-10-17 10:01:12] gemini-3.8-flash answered in 5s
+[2026-10-17 10:01:13] AI call -> gemini-3.8-flash
+[2026-10-17 10:01:19] gemini-3.8-flash answered in 5s
+[2026-10-17 10:01:19] SOXL: 94.31 -> 88.15 - 102.34 (up, conf 0.62)
+[2026-10-17 10:01:19] BOIL: 20.11 -> 18.48 - 21.19 (down, conf 0.68)
+[2026-10-17 10:01:19] USO: 161.70 -> 157.13 - 169.03 (up, conf 0.58)
+[2026-10-17 10:01:19] BTC: 36.02 -> 34.87 - 36.74 (down, conf 0.55)
+[2026-10-17 10:01:19] AGQ: 58.95 -> 55.42 - 61.02 (down, conf 0.72)
+[2026-10-17 10:01:19] AI calls this run: 6, answered by: {'gemini-3.8-flash': 6}, budget left 1032s
+[2026-10-17 10:01:19] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com
