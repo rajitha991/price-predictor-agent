@@ -11,7 +11,8 @@ from .config import ROOT
 FIELDS = ["slot_id", "ticker", "created_at", "session", "target_time", "price", "price_source",
           "low", "high", "mid", "direction", "confidence", "news_score", "sentiment_score",
           "news_summary", "sentiment_summary", "reasoning", "strategy_version",
-          "status", "actual", "hit", "direction_ok", "error_pct", "validated_at", "actual_time", "score"]
+          "status", "actual", "hit", "direction_ok", "error_pct", "validated_at", "actual_time", "score",
+          "predicted_move_pct", "actual_move_pct"]
 
 # Strategy keys seeded from config.yaml and rewritten by self-improvement.
 SEED_KEYS = ["news_queries", "news_tickers", "market_indicators", "news_focus", "news_rules", "sentiment_rules"]

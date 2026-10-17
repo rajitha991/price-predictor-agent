@@ -68,7 +68,9 @@ Reply with JSON only: {{"ETF_SYMBOL": {{"shift": n, "width_factor": n, "directio
         centre = (it["band"][0] + it["band"][1]) / 2 + shift
         p = it["price"]
         mid = p * math.exp(centre)
-        direction = a.get("direction") if a.get("direction") in ("up", "down") else ("up" if mid >= p else "down")
+        # the logged direction always matches the predicted move (mid vs price), which is what
+        # the Expected move column shows and what direction accuracy is scored on
+        direction = "up" if mid > p else "down" if mid < p else (a.get("direction") or "up")
         out[it["symbol"]] = {
             "low": p * math.exp(centre - it["half"] * wf), "high": p * math.exp(centre + it["half"] * wf),
             "mid": mid, "direction": direction,

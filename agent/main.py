@@ -116,6 +116,7 @@ def run(cfg, now, mode="scheduled"):
     errors, notes = [], []
 
     # ---- Step 0: score every prediction whose target time has passed (all ETFs in the log)
+    evaluate.rescore_all(rows)  # keep older scores on the current scoring rules
     for sym in sorted({r["ticker"] for r in rows if r.get("status") == "open"}):
         evaluate.validate(rows, sym, now, lambda target, s=sym: market.price_at(s, target, now, tz))
     scored_now = {}

@@ -6,7 +6,7 @@ import ssl
 from email.message import EmailMessage
 
 from .config import secret
-from .evaluate import accuracy_score
+from .evaluate import score_row
 from .log import log
 
 DISCLAIMER = "Automated research experiment - not financial advice."
@@ -29,16 +29,19 @@ def _prev_text(prev):
     made = (f"made {_fmt_time(prev['created_at'])} at {float(prev['price']):.2f}: "
             f"{float(prev['low']):.2f} - {float(prev['high']):.2f} (mid {float(prev['mid']):.2f})")
     if prev.get("status") == "validated":
-        score = float(prev.get("score") or accuracy_score(float(prev["low"]), float(prev["high"]),
-                                                          float(prev["mid"]), float(prev["actual"])))
-        verdict = "HIT" if prev["hit"] == "1" else "MISS"
+        r = score_row(dict(prev))
+        score, ok = float(r["score"]), r["direction_ok"] == "1"
+        verdict = "Direction right" if ok else "Direction wrong"
         at = f" at {_fmt_time(prev['actual_time'])}" if prev.get("actual_time") else ""
-        detail = f"{verdict} - {made}; actual {prev['actual']}{at}"
-        colour = "#1b7f3b" if prev["hit"] == "1" else "#b42318"
-        return (f"{score:.0f}% ({detail})",
+        moves = f"predicted {r['predicted_move_pct']}%, actual {r['actual_move_pct']}%"
+        rng = f"range {'hit' if prev.get('hit') == '1' else 'missed'}"
+        made_short = f"made {_fmt_time(prev['created_at'])} at {float(prev['price']):.2f}; actual {prev['actual']}{at}"
+        colour = "#1b7f3b" if ok else "#b42318"
+        return (f"{score:.0f}% ({verdict}; {moves}; {rng}; {made_short})",
                 f"<span style='color:{colour};font-weight:bold;font-size:15px'>{score:.0f}%</span> "
                 f"<span style='color:{colour};font-weight:bold'>{verdict}</span><br>"
-                f"<span style='color:#777;font-size:11px'>{html.escape(made)}; actual {prev['actual']}{at}</span>")
+                f"<span style='color:#555;font-size:11px'>{html.escape(moves)} &middot; {rng}</span><br>"
+                f"<span style='color:#777;font-size:11px'>{html.escape(made_short)}</span>")
     if prev.get("status") == "expired":
         msg = "Not scored (no price history at its target time)"
         return f"{msg} - {made}", (f"<span style='color:#777'>{msg}</span><br>"
@@ -68,8 +71,8 @@ def _expected_move(price, cur):
 def _acc_text(stats):
     if not stats or stats["hit_rate"] is None:
         return "no scored predictions yet"
-    return (f"last {stats['n']}: avg accuracy {stats['avg_score']:.0f}%, hit rate {stats['hit_rate']:.0%}, "
-            f"direction {stats['direction_rate']:.0%}, avg range width {stats['avg_width_pct']:.1f}%")
+    return (f"last {stats['n']}: direction right {stats['direction_rate']:.0%}, avg accuracy "
+            f"{stats['avg_score']:.0f}%, range hit rate {stats['hit_rate']:.0%}, avg range width {stats['avg_width_pct']:.1f}%")
 
 
 def _closed_banner(run):

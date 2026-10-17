@@ -251,10 +251,11 @@ One row per ETF:
 
 | ETF | Previous prediction accuracy | Current price | Current prediction (to forecast time) | Expected move | Reasoning |
 |-----|-----------------------------|---------------|-------------------------------|---------------|-----------|
-| SOXL | **87% HIT** (bold green; bold red for a miss) — made Wed 6 PM at 41.37: 39.74–45.39 (mid 42.47); actual 43.00 at Thu 6 AM | 43.00 (session, time) | 41.30–47.18 (mid 44.14), up, confidence 0.60 · rolling accuracy | **+2.65%** (bold green; bold red when negative) | the news/sentiment that drove it |
+| SOXL | **73% Direction right** (bold green; **0% Direction wrong** in bold red) — predicted +2.66%, actual +1.94% · range hit | 43.00 (session, time) | 41.30–47.18 (mid 44.14), up, confidence 0.60 · rolling accuracy | **+2.65%** (bold green; bold red when negative) | the news/sentiment that drove it |
 
 **Previous prediction accuracy** = the 0–100% score of the most recent scored prediction for
-that ETF (see section 7). If its target time hasn't arrived yet it shows *Pending (due …)*.
+that ETF: **Direction wrong** scores 0%; when the direction was right, the score shows how close
+the size of the move was (section 7). If its target time hasn't arrived yet it shows *Pending (due …)*.
 
 **Expected move** = predicted mid ÷ current price − 1, shown with its sign.
 
@@ -279,7 +280,8 @@ and open in LibreOffice Calc / Excel.
 | `session` | `AM`, `PM` (scheduled) or `ADHOC` (manual) |
 | `status` | `open` (waiting for its target time), `validated`, `expired` (no price history at the target time), `test` (old test rows from setup day, never scored) |
 | `actual_time` | the time of the trade used to score it (at or just before the target time) |
-| `score` | 0–100% accuracy score (section 7) |
+| `score`, `direction_ok` | 0–100% accuracy score and whether the direction was right (section 7) |
+| `predicted_move_pct`, `actual_move_pct` | predicted and actual % move from the price at prediction time |
 | `actual`, `hit`, `direction_ok`, `error_pct`, `validated_at` | the score |
 
 Useful checks: filter `status = validated`, then average `hit` per `ticker` (accuracy), average
@@ -384,13 +386,16 @@ re-enable under *Actions → Price predictor → Enable workflow*.
 
 - **Hit:** the price at the prediction's target time (12 h after it was made) is inside the
   predicted `low`–`high`. Scheduled and ad-hoc predictions count the same.
-- **Accuracy score (0–100%)** for each scored prediction — how close the actual price came to
-  the predicted mid, measured in units of the predicted range:
-  - **100%** = exactly the predicted mid
-  - **50%** = right on the edge of the predicted range (so every hit scores 50–100%)
-  - **0%** = a full half-range or more beyond the edge (every miss scores below 50%)
-  - Example: range 40–44, mid 42 → actual 43 scores 75%, 44 scores 50%, 45 scores 25%, 46+ scores 0%.
-  Saved in the `score` column of the log; the email shows it per ETF plus the rolling average.
+- **Accuracy score (0–100%)** for each scored prediction, in two steps:
+  1. **Direction.** The predicted move is the predicted mid minus the price when the prediction
+     was made (the *Expected move* in the email). If the price actually moved the other way, or
+     didn't move, the score is **0%** — no credit for being close.
+  2. **Size of the move** (only when the direction was right): smaller move ÷ larger move.
+     **100%** = exactly the predicted move; **50%** = half or double it.
+  - Example: price 40, predicted mid 42 (+5%). Actual 42 → 100%; 41.5 (+3.75%) → 75%;
+    41 or 44 → 50%; 39 or 40 → 0% (direction wrong).
+  Saved in the `score` column (with `direction_ok`, `predicted_move_pct`, `actual_move_pct`);
+  every run re-applies the current rule to older rows so the history stays comparable.
 - **Rolling accuracy:** hit rate over the last 20 scored predictions, **per ETF** (this is what
   the 80% self-improvement target uses).
 - **Also tracked:** direction accuracy and average range width, so you can see whether the

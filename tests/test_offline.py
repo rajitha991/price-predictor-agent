@@ -107,8 +107,11 @@ def test_full_cycle_predict_validate_improve_email(env):
     assert all(r["status"] == "validated" for r in am)
     assert next(r for r in am if r["ticker"] == "SOXL")["hit"] == "0"
     text = state["sent"][-1][1]
-    assert "Previous accuracy:   0% (MISS" in text      # SOXL at 80 is far outside its range
-    assert "Previous accuracy:   " in text and "% (HIT" in text
+    # SOXL predicted up and doubled: direction right, but far bigger than predicted -> low score
+    soxl_line = text.split("== SOXL ==")[1].splitlines()[1]
+    assert "Direction right" in soxl_line and "range missed" in soxl_line
+    # the others didn't move at all -> direction wrong -> 0%
+    assert "Previous accuracy:   0% (Direction wrong" in text
 
     # fake 5 scored misses for SOXL -> next run rewrites the semiconductor strategy, with caps
     extra = []
@@ -445,26 +448,39 @@ def test_expected_move_column_colour_and_sign():
     assert "Expected move:       +2.50%" in text and "Expected move" in html and "+2.50%" in html
 
 
-def test_accuracy_score_scale():
+def test_accuracy_score_direction_then_amount():
     from agent.evaluate import accuracy_score
-    assert accuracy_score(40, 44, 42, 42) == 100.0      # exactly the mid
-    assert accuracy_score(40, 44, 42, 44) == 50.0       # on the top edge
-    assert accuracy_score(40, 44, 42, 40) == 50.0       # on the bottom edge
-    assert accuracy_score(40, 44, 42, 43) == 75.0       # halfway between mid and edge
-    assert accuracy_score(40, 44, 42, 46) == 0.0        # a half-range beyond the edge
-    assert accuracy_score(40, 44, 42, 45) == 25.0       # outside: miss scores below 50
-    assert accuracy_score(38, 44, 40, 39) == 75.0       # asymmetric range: each side separately
+    assert accuracy_score(40, 42, 42) == (True, 100.0)     # predicted +2, moved +2: exact
+    assert accuracy_score(40, 42, 41) == (True, 50.0)      # moved +1: half the predicted move
+    assert accuracy_score(40, 42, 44) == (True, 50.0)      # moved +4: double the predicted move
+    assert accuracy_score(40, 42, 41.5) == (True, 75.0)    # moved +1.5 of +2
+    assert accuracy_score(40, 42, 39) == (False, 0.0)      # went down: direction wrong -> 0
+    assert accuracy_score(40, 42, 40) == (False, 0.0)      # didn't move: direction wrong -> 0
+    assert accuracy_score(40, 38, 39) == (True, 50.0)      # down predictions work the same way
+    assert accuracy_score(40, 38, 37) == (True, 66.7)      # moved -3 of a predicted -2
+    assert accuracy_score(40, 38, 41) == (False, 0.0)
 
 
 def test_previous_accuracy_cell():
-    prev = {"created_at": "2026-10-08T06:02-04:00", "price": "40", "low": "38", "high": "44", "mid": "41",
-            "status": "validated", "hit": "1", "actual": "42.50", "actual_time": "2026-10-08T18:02-04:00", "score": "75.0"}
+    prev = {"created_at": "2026-10-08T06:02-04:00", "price": "40", "low": "38", "high": "44", "mid": "42",
+            "status": "validated", "hit": "1", "actual": "41.50", "actual_time": "2026-10-08T18:02-04:00"}
     text, cell = report._prev_text(prev)
-    assert text.startswith("75% (HIT") and "#1b7f3b" in cell and "75%" in cell
-    prev.update(hit="0", actual="47", score="0.0")
+    assert text.startswith("75% (Direction right") and "#1b7f3b" in cell and "75%" in cell
+    assert "predicted +5.00%, actual +3.75%" in text and "range hit" in text
+    prev.update(hit="0", actual="39")
     text, cell = report._prev_text(prev)
-    assert text.startswith("0% (MISS") and "#b42318" in cell
+    assert text.startswith("0% (Direction wrong") and "#b42318" in cell
     assert report._prev_text(None)[0] == "No previous prediction yet"
+
+
+def test_rescore_all_applies_new_rules_to_old_rows():
+    from agent import evaluate
+    rows = [{"status": "validated", "price": "40", "mid": "42", "actual": "41", "score": "88.0", "direction_ok": "0"},
+            {"status": "open", "price": "40", "mid": "42"}]
+    evaluate.rescore_all(rows)
+    assert rows[0]["score"] == "50.0" and rows[0]["direction_ok"] == "1"
+    assert rows[0]["predicted_move_pct"] == "+5.00" and rows[0]["actual_move_pct"] == "+2.50"
+    assert "score" not in rows[1]
 
 
 def test_malformed_json_is_repaired_or_reasked(monkeypatch):

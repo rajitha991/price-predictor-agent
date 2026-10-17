@@ -7,14 +7,38 @@ from .log import log
 from .store import parse_time
 
 
-def accuracy_score(low, high, mid, actual):
-    """0-100 closeness score. 100 = actual exactly at the predicted mid; 50 = on the edge of
-    the predicted range; 0 = a full half-range (or more) beyond the edge. Any hit scores
-    50-100, any miss below 50. Each side of the range is measured separately."""
-    half = (high - mid) if actual >= mid else (mid - low)
-    if half <= 0:
-        return 100.0 if actual == mid else 0.0
-    return round(max(0.0, 100.0 * (1 - abs(actual - mid) / (2 * half))), 1)
+def accuracy_score(entry, mid, actual):
+    """0-100% accuracy of one prediction, in two steps:
+    1. Direction: the predicted move is mid - entry (the 'Expected move' in the email). If the
+       actual move went the other way (or didn't move), the score is 0.
+    2. Amount (only when the direction was right): smaller move / larger move, so 100 = the
+       move was exactly as big as predicted, 50 = half or double the predicted move.
+    Returns (direction_ok, score)."""
+    predicted, moved = mid - entry, actual - entry
+    if predicted == 0:
+        return moved == 0, (100.0 if moved == 0 else 0.0)
+    if moved == 0 or (predicted > 0) != (moved > 0):
+        return False, 0.0
+    a, p = abs(moved), abs(predicted)
+    return True, round(100.0 * min(a, p) / max(a, p), 1)
+
+
+def score_row(r):
+    """(Re)compute direction_ok, score and the two move percentages for a scored row."""
+    entry, mid, actual = float(r["price"]), float(r["mid"]), float(r["actual"])
+    ok, score = accuracy_score(entry, mid, actual)
+    r["direction_ok"] = "1" if ok else "0"
+    r["score"] = f"{score:.1f}"
+    r["predicted_move_pct"] = f"{(mid / entry - 1) * 100:+.2f}"
+    r["actual_move_pct"] = f"{(actual / entry - 1) * 100:+.2f}"
+    return r
+
+
+def rescore_all(rows):
+    """Apply the current scoring rules to every scored prediction (keeps history comparable)."""
+    for r in rows:
+        if r.get("status") == "validated" and r.get("actual"):
+            score_row(r)
 
 
 def validate(rows, symbol, now, price_lookup):
@@ -38,14 +62,15 @@ def validate(rows, symbol, now, price_lookup):
         r["actual"] = f"{price:.2f}"
         r["actual_time"] = when.isoformat(timespec="minutes")
         r["hit"] = "1" if low <= price <= high else "0"
-        r["direction_ok"] = "1" if (r["direction"] == "up") == (price >= prev) else "0"
         r["error_pct"] = f"{(price - mid) / mid * 100:.2f}"
-        r["score"] = f"{accuracy_score(low, high, mid, price):.1f}"
+        score_row(r)
         r["status"] = "validated"
         r["validated_at"] = now.isoformat(timespec="minutes")
         scored.append(r)
         log(f"{symbol}: scored {r['slot_id']} range {low:.2f}-{high:.2f} actual {price:.2f} "
-            f"at {when:%a %H:%M} {'HIT' if r['hit'] == '1' else 'MISS'} score {r['score']}%")
+            f"at {when:%a %H:%M}: direction {'right' if r['direction_ok'] == '1' else 'WRONG'}, "
+            f"score {r['score']}% (predicted {r['predicted_move_pct']}%, actual {r['actual_move_pct']}%), "
+            f"range {'HIT' if r['hit'] == '1' else 'MISS'}")
     return scored
 
 
@@ -55,14 +80,13 @@ def accuracy(rows, symbol, window):
     if not done:
         return {"hit_rate": None, "n": 0, "avg_width_pct": None, "direction_rate": None, "avg_score": None}
     n = len(done)
-    scores = [float(r["score"]) if r.get("score") else
-              accuracy_score(float(r["low"]), float(r["high"]), float(r["mid"]), float(r["actual"])) for r in done]
+    scores = [float(score_row(dict(r))["score"]) for r in done]
     return {
         "avg_score": sum(scores) / n,
         "hit_rate": sum(int(r["hit"]) for r in done) / n,
         "n": n,
         "avg_width_pct": sum((float(r["high"]) - float(r["low"])) / float(r["price"]) for r in done) / n * 100,
-        "direction_rate": sum(int(r["direction_ok"]) for r in done) / n,
+        "direction_rate": sum(int(score_row(dict(r))["direction_ok"]) for r in done) / n,
     }
 
 
