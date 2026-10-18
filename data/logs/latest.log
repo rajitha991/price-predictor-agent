@@ -1,28 +1,25 @@
-[2026-10-18 10:00:36] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
-[2026-10-18 10:00:39] semiconductors: evidence {'headlines_google_news': 0, 'headlines_finnhub': 22, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0}
-[2026-10-18 10:00:40] AI call -> gemini-3.8-flash
-[2026-10-18 10:02:01] gemini-3.8-flash answered in 82s
-[2026-10-18 10:02:04] natural_gas: evidence {'headlines_google_news': 0, 'headlines_finnhub': 12, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 8, 'alpha_vantage_avg_sentiment': 0}
-[2026-10-18 10:02:04] AI call -> gemini-3.8-flash
-[2026-10-18 10:03:41] gemini-3.8-flash answered in 97s
-[2026-10-18 10:03:43] crude_oil: evidence {'headlines_google_news': 0, 'headlines_finnhub': 19, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 8, 'alpha_vantage_avg_sentiment': 0}
-[2026-10-18 10:03:43] AI call -> gemini-3.8-flash
-[2026-10-18 10:05:37] gemini-3.8-flash answered in 114s
-Failed to get ticker 'BTC-USD' reason: Failed to perform, curl: (16) . See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
-[2026-10-18 10:05:40] bitcoin: evidence {'headlines_google_news': 0, 'headlines_finnhub': 21, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
-[2026-10-18 10:05:40] AI call -> gemini-3.8-flash
-[2026-10-18 10:07:37] gemini-3.8-flash answered in 117s
-[2026-10-18 10:07:39] silver: evidence {'headlines_google_news': 0, 'headlines_finnhub': 13, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 6, 'alpha_vantage_avg_sentiment': 0}
-[2026-10-18 10:07:39] AI call -> gemini-3.8-flash
-[2026-10-18 10:09:37] Gemini gemini-3.8-flash failed: 504 Deadline expired before operation could complete.
-[2026-10-18 10:09:37] AI call -> gemini-3.7-flash
-[2026-10-18 10:10:02] gemini-3.7-flash answered in 24s
-[2026-10-18 10:10:03] AI call -> gemini-3.7-flash
-[2026-10-18 10:10:28] gemini-3.7-flash answered in 25s
-[2026-10-18 10:10:28] SOXL: 94.31 -> 85.68 - 101.06 (down, conf 0.58)
-[2026-10-18 10:10:28] BOIL: 20.11 -> 18.62 - 21.22 (down, conf 0.55)
-[2026-10-18 10:10:28] USO: 161.70 -> 157.45 - 171.75 (up, conf 0.82)
-[2026-10-18 10:10:28] BTC: 36.02 -> 35.17 - 37.18 (up, conf 0.64)
-[2026-10-18 10:10:28] AGQ: 58.95 -> 56.72 - 63.12 (up, conf 0.68)
-[2026-10-18 10:10:28] AI calls this run: 7, answered by: {'gemini-3.8-flash': 4, 'gemini-3.7-flash': 2}, budget left 485s
-[2026-10-18 10:10:29] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com
+[2026-10-18 22:00:35] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
+[2026-10-18 22:00:39] semiconductors: evidence {'headlines_google_news': 0, 'headlines_finnhub': 24, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0}
+[2026-10-18 22:00:40] AI call -> gemini-3.8-flash
+[2026-10-18 22:00:45] gemini-3.8-flash answered in 5s
+[2026-10-18 22:00:48] natural_gas: evidence {'headlines_google_news': 0, 'headlines_finnhub': 13, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 8, 'alpha_vantage_avg_sentiment': 0}
+[2026-10-18 22:00:48] AI call -> gemini-3.8-flash
+[2026-10-18 22:00:57] gemini-3.8-flash answered in 9s
+[2026-10-18 22:00:59] crude_oil: evidence {'headlines_google_news': 0, 'headlines_finnhub': 19, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 8, 'alpha_vantage_avg_sentiment': 0}
+[2026-10-18 22:00:59] AI call -> gemini-3.8-flash
+[2026-10-18 22:01:06] gemini-3.8-flash answered in 7s
+[2026-10-18 22:01:08] bitcoin: evidence {'headlines_google_news': 0, 'headlines_finnhub': 22, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
+[2026-10-18 22:01:08] AI call -> gemini-3.8-flash
+[2026-10-18 22:01:14] gemini-3.8-flash answered in 6s
+[2026-10-18 22:01:16] silver: evidence {'headlines_google_news': 0, 'headlines_finnhub': 13, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 6, 'alpha_vantage_avg_sentiment': 0}
+[2026-10-18 22:01:16] AI call -> gemini-3.8-flash
+[2026-10-18 22:01:19] gemini-3.8-flash answered in 3s
+[2026-10-18 22:01:22] AI call -> gemini-3.8-flash
+[2026-10-18 22:01:32] gemini-3.8-flash answered in 10s
+[2026-10-18 22:01:32] SOXL: 94.31 -> 85.68 - 101.06 (down, conf 0.58)
+[2026-10-18 22:01:32] BOIL: 20.11 -> 18.78 - 21.03 (down, conf 0.57)
+[2026-10-18 22:01:32] USO: 161.70 -> 157.88 - 170.43 (up, conf 0.72)
+[2026-10-18 22:01:32] BTC: 36.02 -> 34.82 - 36.81 (down, conf 0.55)
+[2026-10-18 22:01:32] AGQ: 58.95 -> 56.61 - 61.99 (up, conf 0.52)
+[2026-10-18 22:01:32] AI calls this run: 6, answered by: {'gemini-3.8-flash': 6}, budget left 1021s
+[2026-10-18 22:01:34] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com
