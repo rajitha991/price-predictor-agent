@@ -1,41 +1,43 @@
 {
   "group": "natural_gas",
-  "version": 8,
+  "version": 9,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "Henry Hub natural gas weather model GFS ECMWF",
+    "NOAA 6-10 8-14 day weather outlook natural gas",
     "EIA natural gas storage report injection withdrawal",
-    "LNG feedgas flows Freeport Sabine Pass Cameron",
-    "US dry natural gas production Bcf d",
-    "Gulf of Mexico natural gas shut ins production restore"
+    "LNG feedgas flows Sabine Pass Cameron Freeport Corpus",
+    "US lower 48 dry gas production daily Bcf",
+    "Waha natural gas cash prices Permian"
   ],
   "news_tickers": [
     "EQT",
     "LNG",
     "AR",
-    "EXE",
-    "CTRA",
     "CHK",
-    "RRC"
+    "RRC",
+    "SWN",
+    "KMI"
   ],
   "market_indicators": [
     "NG=F",
     "UNG",
     "KOLD",
     "CL=F",
-    "BNO",
     "EQT",
+    "LNG",
+    "KMI",
     "DX-Y.NYB",
     "^VIX"
   ],
   "news_focus": [
-    "15-day GFS and ECMWF weather model runs (HDDs/CDDs shifts, especially over weekends)",
-    "Weekend weather model trend changes between Friday close and Sunday night futures open",
-    "EIA weekly storage injections vs 5-year averages",
-    "Gulf of Mexico shut-in restoration speed following tropical storm disruptions"
+    "Short-term NOAA and 15-day GFS/ECMWF weather model changes (HDDs/CDDs delta, especially weekend shifts)",
+    "Mean-reversion tendencies after multi-day +5% or -5% exhaustion runs in shoulder season (April/October)",
+    "US LNG terminal feedgas intake shifts vs domestic Lower-48 dry gas production levels",
+    "EIA weekly storage surprises versus market consensus estimates"
   ],
-  "news_rules": "BOIL is a +2x leveraged ETF on Henry Hub futures. European TTF gas rallies, global geopolitical conflict, and Brent/TTF spikes do NOT transfer into US physical Henry Hub gains due to rigid US LNG export capacity limits. Hurricane shut-ins are fleeting; prompt month US gas promptly sells off as soon as storm passes and offshore infrastructure restores output.",
-  "sentiment_rules": "Strictly enforce a zero-weight rule for European TTF or Middle East geopolitics when scoring US gas sentiment. Weekend momentum carries almost zero predictive power for Sunday night openings; weekend shifts in ECMWF/GFS weather degree days dominate. Do not allow positive Friday closes to anchor bullish predictions into the weekend.",
+  "news_rules": "STRICT ENFORCEMENT: Never turn bullish on Henry Hub purely due to European TTF spikes, Middle East geopolitical escalation, or crude oil rallies; physical LNG export capacity caps mean domestic US supply remains trapped. October and April shoulder seasons are prone to sharp technical mean reversions when multi-day momentum gets stretched without freezing cold or extreme heat. Do not extrapolate Gulf of Mexico storm shut-ins as durable bullish events once storms make landfall.",
+  "sentiment_rules": "TTF rallies, Brent spikes, and geopolitical unrest have zero positive predictive power for Henry Hub; discount them entirely. Do not chase multi-day runs: when prompt NG=F or BOIL has dropped >5-6% across 72h into support during shoulder seasons without fresh freeze catalysts, anticipate technical mean-reversion bounces rather than continuing downside. Weekend carryover must be driven exclusively by 12Z/00Z Sunday weather model runs, not Friday closes.",
   "calibration": {
     "BOIL": {
       "width_multiplier": 1.9,
@@ -100,6 +102,15 @@
         "BOIL": 0.778
       },
       "note": "Replaced TTF=F with BNO and widened market indicator cues to stop relying on European gas rallies which repeatedly lured predictions into false bullish continuation; reduced llm_shift_cap to limit biased over-shifting during low-liquidity weekend gaps."
+    },
+    {
+      "version": 9,
+      "date": "2026-10-19T06:00-04:00",
+      "accuracy_before": {
+        "BOIL": 0.3
+      },
+      "measure": "direction_rate",
+      "note": "Added NOAA outlooks and Waha cash pricing to news queries, added KMI and SWN while removing irrelevant international gas bleed, and inserted explicit rules to stop chasing shoulder-season trend exhaustion and prevent geopolitical TTF noise from biasing Henry Hub sentiment."
     }
   ]
 }

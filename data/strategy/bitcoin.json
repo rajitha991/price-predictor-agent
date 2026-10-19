@@ -1,18 +1,17 @@
 {
   "group": "bitcoin",
-  "version": 5,
+  "version": 6,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
-    "bitcoin price liquidation short squeeze rebound",
     "bitcoin spot ETF net inflows outflows daily",
+    "bitcoin liquidation short squeeze bounce",
     "crypto market liquidations open interest funding rate",
-    "bitcoin oversold capitulation bottom bounce"
+    "bitcoin whale accumulation exchange reserves"
   ],
   "news_tickers": [
     "COIN",
     "MSTR",
     "MARA",
-    "HOOD",
     "IBIT",
     "FBTC"
   ],
@@ -30,16 +29,16 @@
   ],
   "news_focus": [
     "spot bitcoin ETF flows and institutional desk reports",
-    "liquidation cascades, funding rates, and short squeeze dynamics",
-    "macro risk appetite, bond yields (^TNX), and US dollar momentum",
-    "whale accumulation, exchange reserves, and leverage washouts"
+    "leverage washouts, liquidation cascades, and subsequent short-squeeze potential",
+    "macro risk appetite, US dollar momentum, and bond yields",
+    "whale accumulation and exchange reserve trends"
   ],
-  "news_rules": "Beware that massive liquidation headlines and extreme panic often mark flush-out capitulation bottoms rather than continuing downtrends. Treat multi-hundred-million-dollar liquidation events as potential exhaustion points primed for violent short-squeeze rebounds.",
-  "sentiment_rules": "Do not aggressively skew directional ranges downward during extreme retail fear or after flush-outs; rapid short covering frequently forces price through recent resistance. Keep the upper boundary wide enough to accommodate V-shaped mean-reversion bounces and lift the shift cap to avoid underestimating upward surges following heavy liquidations.",
+  "news_rules": "Do not treat ETF outflows or macro headlines as continuation bearish signals when liquidation cascades exceed hundreds of millions; these heavily overleveraged flushes regularly create sharp V-shaped short squeezes. Prioritize immediate order-book health, liquidations, and ETF flow reversals over lagging macro data.",
+  "sentiment_rules": "Avoid overly defensive bearish shifts after major flush-out events. When sentiment hits extreme fear or local bottoms following aggressive liquidations, favor mean-reversion upside as trapped shorts unwind. Raise the llm_shift_cap to ensure strong directional conviction translates into accurate calls.",
   "calibration": {
     "BTC": {
       "width_multiplier": 1.45,
-      "llm_shift_cap": 0.5
+      "llm_shift_cap": 0.65
     }
   },
   "changelog": [
@@ -76,6 +75,15 @@
         "BTC": 0.769
       },
       "note": "Increased width_multiplier and llm_shift_cap slightly for BTC to better account for rapid upside mean-reversion bounces and short-covering squeezes that previously breached the upper boundary during heavy liquidation phases."
+    },
+    {
+      "version": 6,
+      "date": "2026-10-19T06:00-04:00",
+      "accuracy_before": {
+        "BTC": 0.25
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to 0.65 to allow stronger directional conviction, and refined news rules to heavily discount lagging macro/ETF outflow narratives when massive liquidation flushes signal impending short squeezes."
     }
   ]
 }

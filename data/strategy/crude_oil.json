@@ -1,6 +1,6 @@
 {
   "group": "crude_oil",
-  "version": 3,
+  "version": 4,
   "seed_hash": "51a25b344f",
   "news_queries": [
     "oil prices",
@@ -33,12 +33,12 @@
     "geopolitical supply risk (Middle East, Houthi strikes on oil infrastructure, Russia sanctions, shipping lanes) and hurricanes in the Gulf",
     "demand signals (China data, US gasoline demand, refinery runs), US sanctions adjustments, and the US dollar"
   ],
-  "news_rules": "Crude reacts most to sudden geopolitical attacks on key energy infrastructure and inventory surprises, but be alert to sharp intraday mean-reversion reversals when initial risk spikes fade or sanctions ease.",
-  "sentiment_rules": "The overnight CL=F / Brent (BZ=F) futures move is critical, but avoid chasing extreme geopolitical spikes or overextending bullish positions when sentiment shows early exhaustion or profit-taking.",
+  "news_rules": "Crude reacts most to sudden geopolitical attacks on key energy infrastructure and inventory surprises. Crucially, recognize when extreme geopolitical risk premiums are already fully priced in, and be highly alert to mean-reversion exhaustion and profit-taking when initial headlines fail to disrupt physical flows.",
+  "sentiment_rules": "Avoid chasing parabolic overnight spikes or overextending bullish positions when sentiment shows exhaustion, profit-taking, or counter-headlines (such as sanctions relief or waiver discussions). Respect sharp intraday reversals.",
   "calibration": {
     "USO": {
       "width_multiplier": 1.25,
-      "llm_shift_cap": 0.4
+      "llm_shift_cap": 0.25
     }
   },
   "changelog": [
@@ -62,6 +62,15 @@
         "USO": 0.786
       },
       "note": "Added a shadow fleet sanctions query to capture supply-easing news and slightly increased USO width_multiplier to account for extreme geopolitical mean-reversions and high volatility."
+    },
+    {
+      "version": 4,
+      "date": "2026-10-19T06:00-04:00",
+      "accuracy_before": {
+        "USO": 0.45
+      },
+      "measure": "direction_rate",
+      "note": "Lowered llm_shift_cap for USO from 0.4 to 0.25 to prevent over-indexing on persistent geopolitical headlines when markets are experiencing mean-reversion and profit-taking. Added explicit rules to guard against chasing stale geopolitical risk premiums."
     }
   ]
 }

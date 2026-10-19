@@ -1,16 +1,18 @@
 {
   "group": "silver",
-  "version": 2,
+  "version": 3,
   "seed_hash": "d4efc01e46",
   "news_queries": [
     "silver price",
     "gold price Fed rate",
-    "US dollar Treasury yields"
+    "US dollar Treasury yields",
+    "industrial silver demand solar"
   ],
   "news_tickers": [
     "PAAS",
     "WPM",
-    "HL"
+    "HL",
+    "FSM"
   ],
   "market_indicators": [
     "SI=F",
@@ -18,20 +20,21 @@
     "HG=F",
     "DX-Y.NYB",
     "^TNX",
-    "NQ=F"
+    "NQ=F",
+    "^VIX"
   ],
   "news_focus": [
-    "US dollar index and real Treasury yields",
-    "Fed policy expectations, CPI/PCE, jobs data",
-    "gold price moves and central-bank buying",
-    "industrial demand (solar panels, electronics), China data, mine supply"
+    "US dollar index and real Treasury yields as primary directional drivers",
+    "Fed policy expectations, CPI/PCE, jobs data and rate cuts/hikes",
+    "gold price moves and central-bank buying correlation",
+    "industrial demand signals (solar panels, electronics) and physical inventory levels"
   ],
-  "news_rules": "Silver follows gold and the dollar most days; industrial news matters on slower days.",
-  "sentiment_rules": "The overnight SI=F futures move is the strongest signal for the 6 AM run; a rising dollar (DX-Y.NYB) or yields (^TNX) is bearish.",
+  "news_rules": "Silver closely tracks gold and the inverse of the US dollar/yields; however, heavy weight must be given to recent multi-hour price momentum over stale macro narratives to avoid fighting the tape.",
+  "sentiment_rules": "The overnight SI=F futures move and 12-hour momentum are the strongest signals for direction; do not over-index on stale multi-day trends or minor safe-haven chatter when underlying futures are rallying.",
   "calibration": {
     "AGQ": {
       "width_multiplier": 1.0,
-      "llm_shift_cap": 0.5
+      "llm_shift_cap": 0.4
     }
   },
   "changelog": [
@@ -44,6 +47,15 @@
       "version": 2,
       "date": "2026-10-08T09:05-04:00",
       "note": "re-seeded because config.yaml changed"
+    },
+    {
+      "version": 3,
+      "date": "2026-10-19T06:00-04:00",
+      "accuracy_before": {
+        "AGQ": 0.45
+      },
+      "measure": "direction_rate",
+      "note": "Added ^VIX and solar demand queries to better capture risk-off shifts and industrial components, and tightened rules to prevent fighting strong 12-hour momentum pivots."
     }
   ]
 }
