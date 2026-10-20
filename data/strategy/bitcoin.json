@@ -1,44 +1,43 @@
 {
   "group": "bitcoin",
-  "version": 6,
+  "version": 7,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
     "bitcoin spot ETF net inflows outflows daily",
-    "bitcoin liquidation short squeeze bounce",
-    "crypto market liquidations open interest funding rate",
-    "bitcoin whale accumulation exchange reserves"
+    "bitcoin price rebound support levels overnight",
+    "bitcoin CME futures premium basis open interest",
+    "crypto market liquidations funding rates short squeeze"
   ],
   "news_tickers": [
-    "COIN",
-    "MSTR",
-    "MARA",
     "IBIT",
-    "FBTC"
+    "FBTC",
+    "BITO",
+    "MSTR",
+    "COIN"
   ],
   "market_indicators": [
     "BTC-USD",
     "ETH-USD",
-    "SOL-USD",
-    "COIN",
+    "BTC=F",
+    "IBIT",
     "MSTR",
     "NQ=F",
     "ES=F",
     "DX-Y.NYB",
-    "^VIX",
-    "^TNX"
+    "^VIX"
   ],
   "news_focus": [
-    "spot bitcoin ETF flows and institutional desk reports",
-    "leverage washouts, liquidation cascades, and subsequent short-squeeze potential",
-    "macro risk appetite, US dollar momentum, and bond yields",
-    "whale accumulation and exchange reserve trends"
+    "spot bitcoin ETF flows and daily net creation or redemption figures",
+    "CME futures basis, weekend gap fills, and open interest dynamics",
+    "immediate BTC-USD support defense and intraday bounce exhaustion",
+    "macro catalysts including US dollar shifts, CPI releases, and Fed remarks"
   ],
-  "news_rules": "Do not treat ETF outflows or macro headlines as continuation bearish signals when liquidation cascades exceed hundreds of millions; these heavily overleveraged flushes regularly create sharp V-shaped short squeezes. Prioritize immediate order-book health, liquidations, and ETF flow reversals over lagging macro data.",
-  "sentiment_rules": "Avoid overly defensive bearish shifts after major flush-out events. When sentiment hits extreme fear or local bottoms following aggressive liquidations, favor mean-reversion upside as trapped shorts unwind. Raise the llm_shift_cap to ensure strong directional conviction translates into accurate calls.",
+  "news_rules": "Do not chase delayed short-squeeze narratives after a rebound has already completed, and do not extrapolate minor pullbacks or single-day ETF outflows into multi-session declines when BTC-USD is defending major support. When BTC-USD trades 24/7 above key support bands ($81k-$83k), treat intraday weakness as mean-reversion dip buying into the US session open rather than persistent continuation selling.",
+  "sentiment_rules": "Heavily weigh the 12-hour trailing momentum of BTC-USD and BTC=F directly preceding the target slot rather than stale equity volatility (^VIX) or macro risk-off headlines. When spot prices show stabilization or positive delta over 12 hours despite negative headlines, prioritize technical price action over pessimistic sentiment. Lower llm_shift_cap to prevent erratic sentiment swings from overriding statistical mean reversion.",
   "calibration": {
     "BTC": {
       "width_multiplier": 1.45,
-      "llm_shift_cap": 0.65
+      "llm_shift_cap": 0.4
     }
   },
   "changelog": [
@@ -84,6 +83,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap to 0.65 to allow stronger directional conviction, and refined news rules to heavily discount lagging macro/ETF outflow narratives when massive liquidation flushes signal impending short squeezes."
+    },
+    {
+      "version": 7,
+      "date": "2026-10-20T18:00-04:00",
+      "accuracy_before": {
+        "BTC": 0.2
+      },
+      "measure": "direction_rate",
+      "note": "Replaced lagging equity proxy MARA with BTC=F and BITO to track CME futures basis and overnight session gaps, and added strict rules against over-interpreting stale ETF outflows or lagging liquidation bounce narratives. Lowered llm_shift_cap from 0.65 to 0.40 to prevent excessive directional flip-flopping driven by noisy news sentiment."
     }
   ]
 }
