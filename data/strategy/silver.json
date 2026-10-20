@@ -1,18 +1,19 @@
 {
   "group": "silver",
-  "version": 3,
+  "version": 4,
   "seed_hash": "d4efc01e46",
   "news_queries": [
-    "silver price",
-    "gold price Fed rate",
-    "US dollar Treasury yields",
+    "silver price trend",
+    "gold price silver ratio",
+    "US dollar index Treasury yields",
     "industrial silver demand solar"
   ],
   "news_tickers": [
     "PAAS",
     "WPM",
     "HL",
-    "FSM"
+    "FSM",
+    "CDE"
   ],
   "market_indicators": [
     "SI=F",
@@ -24,17 +25,17 @@
     "^VIX"
   ],
   "news_focus": [
-    "US dollar index and real Treasury yields as primary directional drivers",
-    "Fed policy expectations, CPI/PCE, jobs data and rate cuts/hikes",
-    "gold price moves and central-bank buying correlation",
-    "industrial demand signals (solar panels, electronics) and physical inventory levels"
+    "Strictly follow the recent 12-hour momentum of silver futures (SI=F) rather than fighting the tape with stale macro narratives.",
+    "Evaluate US Dollar index and real Treasury yield shifts strictly for their immediate multi-hour impact on precious metals.",
+    "Monitor industrial metal bellwethers like copper (HG=F) as a confirming signal for silver's direction.",
+    "Avoid over-interpreting minor geopolitical safe-haven headlines when underlying futures momentum contradicts them."
   ],
-  "news_rules": "Silver closely tracks gold and the inverse of the US dollar/yields; however, heavy weight must be given to recent multi-hour price momentum over stale macro narratives to avoid fighting the tape.",
-  "sentiment_rules": "The overnight SI=F futures move and 12-hour momentum are the strongest signals for direction; do not over-index on stale multi-day trends or minor safe-haven chatter when underlying futures are rallying.",
+  "news_rules": "Silver is highly sensitive to immediate futures momentum (SI=F). When overnight and 12-hour momentum diverge from macro expectations (like inflation or dollar moves), the short-term price action must take precedence to avoid missing reversals.",
+  "sentiment_rules": "Do not let bearish multi-day macro themes override clear 12-hour price recoveries or rallies in underlying silver futures. Prioritize the most recent 12-hour SI=F and GC=F prints above all else.",
   "calibration": {
     "AGQ": {
       "width_multiplier": 1.0,
-      "llm_shift_cap": 0.4
+      "llm_shift_cap": 0.5
     }
   },
   "changelog": [
@@ -56,6 +57,15 @@
       },
       "measure": "direction_rate",
       "note": "Added ^VIX and solar demand queries to better capture risk-off shifts and industrial components, and tightened rules to prevent fighting strong 12-hour momentum pivots."
+    },
+    {
+      "version": 4,
+      "date": "2026-10-20T06:00-04:00",
+      "accuracy_before": {
+        "AGQ": 0.45
+      },
+      "measure": "direction_rate",
+      "note": "Raised llm_shift_cap to 0.5 to allow stronger conviction when momentum shifts, and updated news rules to strongly enforce tracking short-term 12-hour SI=F momentum over stale multi-day macro trends."
     }
   ]
 }

@@ -1,47 +1,41 @@
 {
   "group": "natural_gas",
-  "version": 9,
+  "version": 10,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "Henry Hub natural gas weather model GFS ECMWF",
     "NOAA 6-10 8-14 day weather outlook natural gas",
     "EIA natural gas storage report injection withdrawal",
-    "LNG feedgas flows Sabine Pass Cameron Freeport Corpus",
     "US lower 48 dry gas production daily Bcf",
-    "Waha natural gas cash prices Permian"
+    "natural gas technical mean reversion shoulder season"
   ],
   "news_tickers": [
     "EQT",
     "LNG",
     "AR",
     "CHK",
-    "RRC",
-    "SWN",
-    "KMI"
+    "RRC"
   ],
   "market_indicators": [
     "NG=F",
     "UNG",
     "KOLD",
     "CL=F",
-    "EQT",
-    "LNG",
-    "KMI",
     "DX-Y.NYB",
     "^VIX"
   ],
   "news_focus": [
-    "Short-term NOAA and 15-day GFS/ECMWF weather model changes (HDDs/CDDs delta, especially weekend shifts)",
-    "Mean-reversion tendencies after multi-day +5% or -5% exhaustion runs in shoulder season (April/October)",
-    "US LNG terminal feedgas intake shifts vs domestic Lower-48 dry gas production levels",
-    "EIA weekly storage surprises versus market consensus estimates"
+    "Short-term NOAA and 15-day GFS/ECMWF weather model changes and degree day shifts",
+    "Exhaustion and technical mean-reversion signals after multi-day +5% or -5% moves during shoulder months",
+    "US Lower-48 dry gas production levels versus LNG feedgas demand",
+    "EIA weekly storage updates and immediate market reaction"
   ],
-  "news_rules": "STRICT ENFORCEMENT: Never turn bullish on Henry Hub purely due to European TTF spikes, Middle East geopolitical escalation, or crude oil rallies; physical LNG export capacity caps mean domestic US supply remains trapped. October and April shoulder seasons are prone to sharp technical mean reversions when multi-day momentum gets stretched without freezing cold or extreme heat. Do not extrapolate Gulf of Mexico storm shut-ins as durable bullish events once storms make landfall.",
-  "sentiment_rules": "TTF rallies, Brent spikes, and geopolitical unrest have zero positive predictive power for Henry Hub; discount them entirely. Do not chase multi-day runs: when prompt NG=F or BOIL has dropped >5-6% across 72h into support during shoulder seasons without fresh freeze catalysts, anticipate technical mean-reversion bounces rather than continuing downside. Weekend carryover must be driven exclusively by 12Z/00Z Sunday weather model runs, not Friday closes.",
+  "news_rules": "STRICT ENFORCEMENT: Never turn bullish or bearish purely based on European TTF, Middle East geopolitics, or crude oil rallies; domestic US supply is trapped by export capacity limits. During shoulder seasons (April/October), heavily prioritize technical mean reversion when GFS/ECMWF models lack extreme weather catalysts and prompt prices stretch >5% over multi-day periods.",
+  "sentiment_rules": "TTF and Brent spikes have zero predictive value for Henry Hub\u2014completely ignore them. Counter-trend mean reversion must be respected: when BOIL or prompt NG=F has dropped sharply over 72 hours without fresh cold catalysts, anticipate strong technical bounce-backs rather than chasing downside momentum. Do not let external macro noise override domestic weather fundamentals.",
   "calibration": {
     "BOIL": {
       "width_multiplier": 1.9,
-      "llm_shift_cap": 0.2
+      "llm_shift_cap": 0.4
     }
   },
   "changelog": [
@@ -111,6 +105,15 @@
       },
       "measure": "direction_rate",
       "note": "Added NOAA outlooks and Waha cash pricing to news queries, added KMI and SWN while removing irrelevant international gas bleed, and inserted explicit rules to stop chasing shoulder-season trend exhaustion and prevent geopolitical TTF noise from biasing Henry Hub sentiment."
+    },
+    {
+      "version": 10,
+      "date": "2026-10-20T06:00-04:00",
+      "accuracy_before": {
+        "BOIL": 0.35
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to 0.4 to allow the model to actively capture technical mean-reversion bounces after stretched multi-day runs, and refined news queries to focus purely on domestic balances and weather instead of distracting international indicators."
     }
   ]
 }

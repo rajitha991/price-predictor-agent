@@ -1,13 +1,13 @@
 {
   "group": "semiconductors",
-  "version": 6,
+  "version": 7,
   "seed_hash": "3d29b6c4bf",
   "news_queries": [
-    "semiconductor chip stocks rally selloff premarket",
-    "Nvidia OR AMD OR TSMC OR Broadcom guidance earnings",
-    "AI hyperscaler capex server demand Microsoft Alphabet",
-    "chip equipment ASML Applied Materials Lam Research",
-    "semiconductor export controls tariffs China"
+    "semiconductor supply chain inventory orders capex",
+    "Nvidia OR AMD OR TSMC supply chain fab orders",
+    "AI data center server demand orders shipments",
+    "ASML lithography equipment orders shipments",
+    "semiconductor export controls tariffs China updates"
   ],
   "news_tickers": [
     "NVDA",
@@ -34,21 +34,21 @@
     "BTC-USD"
   ],
   "news_focus": [
-    "verified intraday guidance, earnings surprise margins, and premarket order book signals from top holdings (NVDA, TSM, AVGO)",
-    "immediate macro catalyst timing (CPI, PPI prints within the 12h prediction window) overriding prior micro beats",
-    "concrete fab equipment tool orders, pushouts, or export restrictions (ASML, AMAT, LRCX)",
-    "hyperscaler quarterly capex actual allocations versus abstract speculation"
+    "verified intraday supply chain orders, actual component shipments, and concrete fab tool lead times rather than abstract sentiment",
+    "immediate macro surprises (CPI, PPI, Treasury yields) that alter valuation frameworks for high-beta leverage products",
+    "concrete equipment bookings, fab expansions, and real-time delivery metrics from key equipment makers",
+    "hyperscaler infrastructure deployment actuals versus speculative commentary"
   ],
-  "news_rules": "Never project continuation of weekend or multi-day selloffs based on stale commentary once price has dropped >10% over 3 sessions; acute capitulation without fresh overnight negative filings strongly indicates a mean-reversion snapback. Do not use positive micro earnings (e.g. ASML/TSM) to predict a bull move if an impending CPI/PPI release or Treasury yield surge (^TNX) threatens high-beta tech open valuation.",
-  "sentiment_rules": "Strictly evaluate technical exhaustion and oversold bounce dynamics: when ^SOX or SOXL suffers an extended multi-day decline and overnight futures (NQ=F) flatten or stabilize, default to positive mean-reversion (+1% to +5%) rather than perpetual drift lower. Conversely, after sharp rebound attempts into scheduled macro releases (CPI/PPI), prohibit bullish complacency unless futures are unequivocally positive. Give primary directional weight to 12-hour NQ=F and 2330.TW/8035.T moves over trailing 72-hour sentiment.",
+  "news_rules": "Never project continuation of extended sell-offs (>8% drops over multiple sessions) based on stale macro commentary or past CEO warnings once prices reflect oversold extremes; acute capitulation without fresh overnight negative filings triggers aggressive mean-reversion bounces. Prioritize immediate price action and regional lead indicators (2330.TW, 8035.T) over backward-looking narrative summaries.",
+  "sentiment_rules": "Strictly enforce mean-reversion rules after multi-day pullbacks: when ^SOX or SOXL drops sharply over 3+ sessions and overnight futures stabilize or turn green, mandate a positive directional bias to capture snapback rallies. Prohibit second-guessing technical oversold conditions with stale macro fear. Give absolute priority to overnight futures (NQ=F) and Asian bellwether closes (2330.TW) over lagging news commentary.",
   "calibration": {
     "SOXL": {
       "width_multiplier": 1.45,
-      "llm_shift_cap": 0.35
+      "llm_shift_cap": 0.55
     },
     "SOXS": {
       "width_multiplier": 1.4,
-      "llm_shift_cap": 0.35
+      "llm_shift_cap": 0.45
     }
   },
   "changelog": [
@@ -94,6 +94,15 @@
       },
       "measure": "direction_rate",
       "note": "Replaced SK Hynix ticker with broader tech proxy BTC-USD and tuned queries for actionable premarket and equipment trends. Updated news and sentiment rules to aggressively prevent short-bias drift after multi-day capitulation sell-offs and widened calibration bands to accommodate 3x leveraged volatility."
+    },
+    {
+      "version": 7,
+      "date": "2026-10-20T06:00-04:00",
+      "accuracy_before": {
+        "SOXL": 0.35
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap for SOXL to allow the model to fully commit to sharp mean-reversion bounces after deep multi-day sell-offs, and updated news rules/focus to reject stale macro narratives in favor of immediate Asian market leads and oversold technical recovery dynamics."
     }
   ]
 }

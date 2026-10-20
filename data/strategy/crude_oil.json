@@ -1,13 +1,13 @@
 {
   "group": "crude_oil",
-  "version": 4,
+  "version": 5,
   "seed_hash": "51a25b344f",
   "news_queries": [
     "oil prices",
     "OPEC+ output OR production cut OR quota",
     "EIA crude inventories OR API crude stocks",
     "Middle East OR Houthi OR Saudi oil supply disruptions",
-    "US sanctions oil shadow fleet"
+    "US sanctions oil shadow fleet OR Russian oil waiver"
   ],
   "news_tickers": [
     "XOM",
@@ -33,12 +33,12 @@
     "geopolitical supply risk (Middle East, Houthi strikes on oil infrastructure, Russia sanctions, shipping lanes) and hurricanes in the Gulf",
     "demand signals (China data, US gasoline demand, refinery runs), US sanctions adjustments, and the US dollar"
   ],
-  "news_rules": "Crude reacts most to sudden geopolitical attacks on key energy infrastructure and inventory surprises. Crucially, recognize when extreme geopolitical risk premiums are already fully priced in, and be highly alert to mean-reversion exhaustion and profit-taking when initial headlines fail to disrupt physical flows.",
-  "sentiment_rules": "Avoid chasing parabolic overnight spikes or overextending bullish positions when sentiment shows exhaustion, profit-taking, or counter-headlines (such as sanctions relief or waiver discussions). Respect sharp intraday reversals.",
+  "news_rules": "Crude reacts most to sudden geopolitical attacks on key energy infrastructure and inventory surprises. Critically, recognize when extreme geopolitical risk premiums are already fully priced in, and be highly alert to mean-reversion exhaustion and profit-taking when initial headlines fail to disrupt physical flows or when counter-headlines (like sanction waivers) emerge.",
+  "sentiment_rules": "Avoid chasing parabolic overnight spikes or overextending bullish positions when sentiment shows exhaustion, profit-taking, or counter-headlines (such as sanctions relief or waiver discussions). Respect sharp intraday reversals and apply mean-reversion filters when sentiment overreacts to persistent geopolitical headlines.",
   "calibration": {
     "USO": {
       "width_multiplier": 1.25,
-      "llm_shift_cap": 0.25
+      "llm_shift_cap": 0.2
     }
   },
   "changelog": [
@@ -71,6 +71,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered llm_shift_cap for USO from 0.4 to 0.25 to prevent over-indexing on persistent geopolitical headlines when markets are experiencing mean-reversion and profit-taking. Added explicit rules to guard against chasing stale geopolitical risk premiums."
+    },
+    {
+      "version": 5,
+      "date": "2026-10-20T06:00-04:00",
+      "accuracy_before": {
+        "USO": 0.4
+      },
+      "measure": "direction_rate",
+      "note": "Lowered llm_shift_cap to 0.20 and updated news rules to strongly penalize chasing exhausted geopolitical risk premiums following recurring headlines without physical flow disruptions."
     }
   ]
 }
