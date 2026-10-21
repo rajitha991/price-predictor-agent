@@ -1,12 +1,13 @@
 {
   "group": "bitcoin",
-  "version": 7,
+  "version": 8,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
     "bitcoin spot ETF net inflows outflows daily",
     "bitcoin price rebound support levels overnight",
-    "bitcoin CME futures premium basis open interest",
-    "crypto market liquidations funding rates short squeeze"
+    "bitcoin liquidations funding rates open interest",
+    "bitcoin weekend gap CME basis open",
+    "crypto market whale accumulation dip buy"
   ],
   "news_tickers": [
     "IBIT",
@@ -24,20 +25,20 @@
     "NQ=F",
     "ES=F",
     "DX-Y.NYB",
-    "^VIX"
+    "^TNX"
   ],
   "news_focus": [
-    "spot bitcoin ETF flows and daily net creation or redemption figures",
-    "CME futures basis, weekend gap fills, and open interest dynamics",
-    "immediate BTC-USD support defense and intraday bounce exhaustion",
-    "macro catalysts including US dollar shifts, CPI releases, and Fed remarks"
+    "spot bitcoin ETF flow reversals and whether redemptions are already priced in",
+    "leverage washouts and liquidation cascades acting as local exhaustion bottoms",
+    "24/7 BTC-USD spot delta directly leading into the NYSE cash open",
+    "real-time spot support defense ($81k-$83k) overriding backward-looking macro headlines"
   ],
-  "news_rules": "Do not chase delayed short-squeeze narratives after a rebound has already completed, and do not extrapolate minor pullbacks or single-day ETF outflows into multi-session declines when BTC-USD is defending major support. When BTC-USD trades 24/7 above key support bands ($81k-$83k), treat intraday weakness as mean-reversion dip buying into the US session open rather than persistent continuation selling.",
-  "sentiment_rules": "Heavily weigh the 12-hour trailing momentum of BTC-USD and BTC=F directly preceding the target slot rather than stale equity volatility (^VIX) or macro risk-off headlines. When spot prices show stabilization or positive delta over 12 hours despite negative headlines, prioritize technical price action over pessimistic sentiment. Lower llm_shift_cap to prevent erratic sentiment swings from overriding statistical mean reversion.",
+  "news_rules": "Do not treat backward-looking ETF outflow tallies or broad macro risk-off headlines (e.g. rising VIX, dollar ticks) as a reason to predict negative moves when BTC-USD spot is defending key support or consolidating flat/positive over 12h. In 24/7 crypto markets, ETF outflows reported from the prior session are lagging; when massive liquidations occur, treat them as exhaustion bottoms rather than ongoing cascades unless spot clearly breaks support.",
+  "sentiment_rules": "Strictly anchor directional bias to the 12-hour trailing return of BTC-USD and BTC=F directly preceding the target slot. If BTC-USD is flat or positive over the last 12 hours while held above support bands, strictly avoid negative predictions regardless of macro sentiment. Remove ^VIX from market indicators as equity volatility spikes frequently trigger false bearish crypto calls during spot crypto consolidation.",
   "calibration": {
     "BTC": {
       "width_multiplier": 1.45,
-      "llm_shift_cap": 0.4
+      "llm_shift_cap": 0.25
     }
   },
   "changelog": [
@@ -92,6 +93,15 @@
       },
       "measure": "direction_rate",
       "note": "Replaced lagging equity proxy MARA with BTC=F and BITO to track CME futures basis and overnight session gaps, and added strict rules against over-interpreting stale ETF outflows or lagging liquidation bounce narratives. Lowered llm_shift_cap from 0.65 to 0.40 to prevent excessive directional flip-flopping driven by noisy news sentiment."
+    },
+    {
+      "version": 8,
+      "date": "2026-10-21T18:00-04:00",
+      "accuracy_before": {
+        "BTC": 0.3
+      },
+      "measure": "direction_rate",
+      "note": "Replaced misleading equity volatility (^VIX) with Treasury yield (^TNX), lowered llm_shift_cap from 0.4 to 0.25 to prevent sentiment swings from fighting statistical support, and instructed the analyst to treat lagging ETF outflows as priced-in exhaustion bottoms rather than momentum drivers."
     }
   ]
 }
