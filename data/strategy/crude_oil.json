@@ -1,6 +1,6 @@
 {
   "group": "crude_oil",
-  "version": 5,
+  "version": 6,
   "seed_hash": "51a25b344f",
   "news_queries": [
     "oil prices",
@@ -80,6 +80,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered llm_shift_cap to 0.20 and updated news rules to strongly penalize chasing exhausted geopolitical risk premiums following recurring headlines without physical flow disruptions."
+    },
+    {
+      "version": 6,
+      "date": "2026-10-21T06:00-04:00",
+      "accuracy_before": {
+        "USO": 0.3
+      },
+      "measure": "direction_rate",
+      "note": "Reduced llm_shift_cap from 0.2 to 0.15 to curb over-extending bullish forecasts during persistent geopolitical headlines that suffer from profit-taking and mean-reversion exhaustion."
     }
   ]
 }

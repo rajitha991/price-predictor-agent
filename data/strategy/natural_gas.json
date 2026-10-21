@@ -1,6 +1,6 @@
 {
   "group": "natural_gas",
-  "version": 10,
+  "version": 11,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "Henry Hub natural gas weather model GFS ECMWF",
@@ -30,12 +30,12 @@
     "US Lower-48 dry gas production levels versus LNG feedgas demand",
     "EIA weekly storage updates and immediate market reaction"
   ],
-  "news_rules": "STRICT ENFORCEMENT: Never turn bullish or bearish purely based on European TTF, Middle East geopolitics, or crude oil rallies; domestic US supply is trapped by export capacity limits. During shoulder seasons (April/October), heavily prioritize technical mean reversion when GFS/ECMWF models lack extreme weather catalysts and prompt prices stretch >5% over multi-day periods.",
-  "sentiment_rules": "TTF and Brent spikes have zero predictive value for Henry Hub\u2014completely ignore them. Counter-trend mean reversion must be respected: when BOIL or prompt NG=F has dropped sharply over 72 hours without fresh cold catalysts, anticipate strong technical bounce-backs rather than chasing downside momentum. Do not let external macro noise override domestic weather fundamentals.",
+  "news_rules": "STRICT ENFORCEMENT: Never turn bullish or bearish purely based on European TTF, Middle East geopolitics, or crude oil rallies; domestic US supply is trapped by export capacity limits. During shoulder seasons, heavily prioritize technical mean reversion when prices stretch >5% over multi-day periods and momentum stalls.",
+  "sentiment_rules": "TTF and Brent spikes have zero predictive value for Henry Hub\u2014completely ignore them. Respect counter-trend mean reversion: when BOIL or prompt NG=F has dropped sharply over 72 hours without fresh cold catalysts, anticipate technical bounce-backs rather than chasing downside momentum.",
   "calibration": {
     "BOIL": {
       "width_multiplier": 1.9,
-      "llm_shift_cap": 0.4
+      "llm_shift_cap": 0.5
     }
   },
   "changelog": [
@@ -114,6 +114,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap to 0.4 to allow the model to actively capture technical mean-reversion bounces after stretched multi-day runs, and refined news queries to focus purely on domestic balances and weather instead of distracting international indicators."
+    },
+    {
+      "version": 11,
+      "date": "2026-10-21T06:00-04:00",
+      "accuracy_before": {
+        "BOIL": 0.4
+      },
+      "measure": "direction_rate",
+      "note": "Raised llm_shift_cap for BOIL to allow stronger directional conviction during high-volatility moves and reinforced shoulder-season mean-reversion rules to prevent over-chasing exhausted trends."
     }
   ]
 }

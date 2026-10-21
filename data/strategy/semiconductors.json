@@ -1,6 +1,6 @@
 {
   "group": "semiconductors",
-  "version": 7,
+  "version": 8,
   "seed_hash": "3d29b6c4bf",
   "news_queries": [
     "semiconductor supply chain inventory orders capex",
@@ -44,11 +44,11 @@
   "calibration": {
     "SOXL": {
       "width_multiplier": 1.45,
-      "llm_shift_cap": 0.55
+      "llm_shift_cap": 0.4
     },
     "SOXS": {
       "width_multiplier": 1.4,
-      "llm_shift_cap": 0.45
+      "llm_shift_cap": 0.4
     }
   },
   "changelog": [
@@ -103,6 +103,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap for SOXL to allow the model to fully commit to sharp mean-reversion bounces after deep multi-day sell-offs, and updated news rules/focus to reject stale macro narratives in favor of immediate Asian market leads and oversold technical recovery dynamics."
+    },
+    {
+      "version": 8,
+      "date": "2026-10-21T06:00-04:00",
+      "accuracy_before": {
+        "SOXL": 0.3
+      },
+      "measure": "direction_rate",
+      "note": "Lowered llm_shift_cap for SOXL to 0.4 to reduce over-reactive directional swings and curb false-positive signals driven by lagging narrative commentary during volatile multi-day swings."
     }
   ]
 }

@@ -1,39 +1,46 @@
-[2026-10-20 22:00:37] AGQ: scored 2026-10-20-AM range 55.88-62.07 actual 61.09 at Tue 17:33: direction WRONG, score 0.0% (predicted -0.52%, actual +3.19%), range HIT
-[2026-10-20 22:00:37] BOIL: scored 2026-10-20-AM range 17.01-20.70 actual 19.65 at Tue 17:36: direction WRONG, score 0.0% (predicted -3.74%, actual +0.77%), range HIT
-[2026-10-20 22:00:37] BTC: scored 2026-10-19-PM range 35.36-37.15 actual 35.95 at Tue 07:23: direction WRONG, score 0.0% (predicted +0.19%, actual -0.64%), range HIT
-[2026-10-20 22:00:37] BTC: scored 2026-10-20-AM range 35.37-37.73 actual 36.54 at Tue 17:40: direction right, score 97.6% (predicted +1.11%, actual +1.13%), range HIT
-[2026-10-20 22:00:37] SOXL: scored 2026-10-20-AM range 77.96-102.07 actual 103.75 at Tue 17:59: direction WRONG, score 0.0% (predicted -6.15%, actual +9.15%), range MISS
-[2026-10-20 22:00:38] USO: scored 2026-10-20-AM range 160.24-172.14 actual 160.46 at Tue 17:41: direction WRONG, score 0.0% (predicted +1.08%, actual -2.34%), range HIT
-[2026-10-20 22:00:39] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
-[2026-10-20 22:00:44] semiconductors: evidence {'headlines_google_news': 18, 'headlines_finnhub': 24, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 1, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0}
-[2026-10-20 22:00:44] AI call -> gemini-3.8-flash
-[2026-10-20 22:00:59] gemini-3.8-flash answered in 14s
-[2026-10-20 22:01:02] natural_gas: evidence {'headlines_google_news': 12, 'headlines_finnhub': 13, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 6, 'alpha_vantage_avg_sentiment': 0}
-[2026-10-20 22:01:02] AI call -> gemini-3.8-flash
-[2026-10-20 22:01:09] gemini-3.8-flash answered in 7s
-[2026-10-20 22:01:12] crude_oil: evidence {'headlines_google_news': 39, 'headlines_finnhub': 26, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 8, 'alpha_vantage_avg_sentiment': 0}
-[2026-10-20 22:01:12] AI call -> gemini-3.8-flash
-[2026-10-20 22:01:18] gemini-3.8-flash answered in 5s
-[2026-10-20 22:01:18] AI call -> gemini-3.8-flash
-[2026-10-20 22:01:43] gemini-3.8-flash answered in 24s
-[2026-10-20 22:01:43] bitcoin: strategy -> v7: Replaced lagging equity proxy MARA with BTC=F and BITO to track CME futures basis and overnight session gaps, and added strict rules against over-interpreting stale ETF outflows or lagging liquidation bounce narratives. Lowered llm_shift_cap from 0.65 to 0.40 to prevent excessive directional flip-flopping driven by noisy news sentiment.
-[2026-10-20 22:01:46] bitcoin: evidence {'headlines_google_news': 23, 'headlines_finnhub': 23, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 9, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
-[2026-10-20 22:01:46] AI call -> gemini-3.8-flash
-[2026-10-20 22:01:56] gemini-3.8-flash answered in 10s
-[2026-10-20 22:01:59] silver: evidence {'headlines_google_news': 32, 'headlines_finnhub': 15, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 7, 'alpha_vantage_avg_sentiment': 0}
-[2026-10-20 22:01:59] AI call -> gemini-3.8-flash
-[2026-10-20 22:02:10] gemini-3.8-flash answered in 11s
-[2026-10-20 22:02:10] gemini-3.8-flash returned invalid JSON (invalid JSON from model (Expecting ',' delimiter: line 27 column 2 (char 1900))); asking again
-[2026-10-20 22:02:10] AI call -> gemini-3.8-flash
-[2026-10-20 22:02:10] Gemini gemini-3.8-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2026-10-20 22:02:16] AI call -> gemini-3.7-flash
-[2026-10-20 22:02:40] gemini-3.7-flash answered in 24s
-[2026-10-20 22:02:41] AI call -> gemini-3.7-flash
-[2026-10-20 22:02:47] gemini-3.7-flash answered in 6s
-[2026-10-20 22:02:47] SOXL: 104.35 -> 100.06 - 116.20 (up, conf 0.82)
-[2026-10-20 22:02:47] BOIL: 19.65 -> 18.22 - 20.39 (down, conf 0.62)
-[2026-10-20 22:02:47] USO: 160.61 -> 155.33 - 165.36 (down, conf 0.74)
-[2026-10-20 22:02:47] BTC: 36.54 -> 35.95 - 37.77 (up, conf 0.86)
-[2026-10-20 22:02:47] AGQ: 61.08 -> 59.86 - 65.46 (up, conf 0.84)
-[2026-10-20 22:02:48] AI calls this run: 9, answered by: {'gemini-3.8-flash': 6, 'gemini-3.7-flash': 2}, budget left 947s
-[2026-10-20 22:02:49] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com
+[2026-10-21 10:00:36] AGQ: scored 2026-10-20-PM range 59.86-65.46 actual 59.87 at Wed 05:36: direction WRONG, score 0.0% (predicted +2.49%, actual -1.98%), range HIT
+[2026-10-21 10:00:37] BOIL: scored 2026-10-20-PM range 18.22-20.39 actual 18.99 at Wed 05:59: direction right, score 56.1% (predicted -1.88%, actual -3.36%), range HIT
+[2026-10-21 10:00:37] BTC: scored 2026-10-20-PM range 35.95-37.77 actual 36.87 at Wed 05:24: direction right, score 93.9% (predicted +0.85%, actual +0.90%), range HIT
+[2026-10-21 10:00:37] SOXL: scored 2026-10-20-PM range 100.06-116.20 actual 101.35 at Wed 05:59: direction WRONG, score 0.0% (predicted +3.33%, actual -2.87%), range HIT
+[2026-10-21 10:00:38] USO: scored 2026-10-20-PM range 155.33-165.36 actual 162.77 at Wed 05:58: direction WRONG, score 0.0% (predicted -0.21%, actual +1.34%), range HIT
+[2026-10-21 10:00:40] AI call -> gemini-3.8-flash
+[2026-10-21 10:01:06] Gemini gemini-3.8-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-10-21 10:01:06] AI call -> gemini-3.7-flash
+[2026-10-21 10:01:07] Gemini gemini-3.7-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-10-21 10:01:12] AI call -> gemini-3.5-flash-lite
+[2026-10-21 10:01:14] gemini-3.5-flash-lite answered in 2s
+[2026-10-21 10:01:14] semiconductors: strategy -> v8: Lowered llm_shift_cap for SOXL to 0.4 to reduce over-reactive directional swings and curb false-positive signals driven by lagging narrative commentary during volatile multi-day swings.
+[2026-10-21 10:01:14] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
+[2026-10-21 10:01:19] semiconductors: evidence {'headlines_google_news': 12, 'headlines_finnhub': 20, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 1, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0}
+[2026-10-21 10:01:19] AI call -> gemini-3.5-flash-lite
+[2026-10-21 10:01:21] gemini-3.5-flash-lite answered in 2s
+[2026-10-21 10:01:25] AI call -> gemini-3.5-flash-lite
+[2026-10-21 10:01:27] gemini-3.5-flash-lite answered in 2s
+[2026-10-21 10:01:27] natural_gas: strategy -> v11: Raised llm_shift_cap for BOIL to allow stronger directional conviction during high-volatility moves and reinforced shoulder-season mean-reversion rules to prevent over-chasing exhausted trends.
+[2026-10-21 10:01:30] natural_gas: evidence {'headlines_google_news': 1, 'headlines_finnhub': 6, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 6, 'alpha_vantage_avg_sentiment': 0}
+[2026-10-21 10:01:31] AI call -> gemini-3.5-flash-lite
+[2026-10-21 10:01:32] gemini-3.5-flash-lite answered in 2s
+[2026-10-21 10:01:37] AI call -> gemini-3.5-flash-lite
+[2026-10-21 10:01:38] gemini-3.5-flash-lite answered in 2s
+[2026-10-21 10:01:38] crude_oil: strategy -> v6: Reduced llm_shift_cap from 0.2 to 0.15 to curb over-extending bullish forecasts during persistent geopolitical headlines that suffer from profit-taking and mean-reversion exhaustion.
+[2026-10-21 10:01:42] crude_oil: evidence {'headlines_google_news': 30, 'headlines_finnhub': 11, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 8, 'alpha_vantage_avg_sentiment': 0}
+[2026-10-21 10:01:43] AI call -> gemini-3.5-flash-lite
+[2026-10-21 10:01:45] gemini-3.5-flash-lite answered in 2s
+[2026-10-21 10:01:48] bitcoin: evidence {'headlines_google_news': 12, 'headlines_finnhub': 13, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 9, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
+[2026-10-21 10:01:49] AI call -> gemini-3.5-flash-lite
+[2026-10-21 10:01:50] gemini-3.5-flash-lite answered in 1s
+[2026-10-21 10:01:55] AI call -> gemini-3.5-flash-lite
+[2026-10-21 10:01:57] gemini-3.5-flash-lite answered in 2s
+[2026-10-21 10:01:57] silver: strategy -> v5: Reduced llm_shift_cap slightly to limit over-correction on noisy sentiment swings and tightened news queries to focus purely on immediate silver futures momentum and industrial signals.
+[2026-10-21 10:01:59] silver: evidence {'headlines_google_news': 25, 'headlines_finnhub': 7, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 6, 'alpha_vantage_avg_sentiment': 0}
+[2026-10-21 10:02:01] AI call -> gemini-3.5-flash-lite
+[2026-10-21 10:02:03] gemini-3.5-flash-lite answered in 2s
+[2026-10-21 10:02:07] AI call -> gemini-3.5-flash-lite
+[2026-10-21 10:02:08] gemini-3.5-flash-lite answered in 1s
+[2026-10-21 10:02:08] SOXL: 101.34 -> 89.52 - 116.71 (up, conf 0.60)
+[2026-10-21 10:02:08] BOIL: 18.99 -> 16.84 - 19.72 (down, conf 0.70)
+[2026-10-21 10:02:08] USO: 162.75 -> 158.70 - 170.50 (up, conf 0.65)
+[2026-10-21 10:02:08] BTC: 36.83 -> 36.12 - 38.26 (up, conf 0.70)
+[2026-10-21 10:02:08] AGQ: 59.64 -> 55.92 - 61.23 (down, conf 0.65)
+[2026-10-21 10:02:08] AI calls this run: 12, answered by: {'gemini-3.5-flash-lite': 10}, budget left 987s
+[2026-10-21 10:02:12] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com
