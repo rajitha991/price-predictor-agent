@@ -1,6 +1,6 @@
 {
   "group": "crude_oil",
-  "version": 6,
+  "version": 7,
   "seed_hash": "51a25b344f",
   "news_queries": [
     "oil prices",
@@ -89,6 +89,15 @@
       },
       "measure": "direction_rate",
       "note": "Reduced llm_shift_cap from 0.2 to 0.15 to curb over-extending bullish forecasts during persistent geopolitical headlines that suffer from profit-taking and mean-reversion exhaustion."
+    },
+    {
+      "version": 7,
+      "date": "2026-10-22T06:00-04:00",
+      "accuracy_before": {
+        "USO": 0.3
+      },
+      "measure": "direction_rate",
+      "note": "Lowered the llm_shift_cap for USO to 0.15 to mitigate over-confident directional shifts during periods of high geopolitical noise and mean-reversion exhaustion."
     }
   ]
 }

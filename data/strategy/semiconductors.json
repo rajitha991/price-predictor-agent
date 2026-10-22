@@ -1,6 +1,6 @@
 {
   "group": "semiconductors",
-  "version": 8,
+  "version": 9,
   "seed_hash": "3d29b6c4bf",
   "news_queries": [
     "semiconductor supply chain inventory orders capex",
@@ -44,7 +44,7 @@
   "calibration": {
     "SOXL": {
       "width_multiplier": 1.45,
-      "llm_shift_cap": 0.4
+      "llm_shift_cap": 0.55
     },
     "SOXS": {
       "width_multiplier": 1.4,
@@ -112,6 +112,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered llm_shift_cap for SOXL to 0.4 to reduce over-reactive directional swings and curb false-positive signals driven by lagging narrative commentary during volatile multi-day swings."
+    },
+    {
+      "version": 9,
+      "date": "2026-10-22T06:00-04:00",
+      "accuracy_before": {
+        "SOXL": 0.25
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap for SOXL to 0.55 to prevent overly timid directional predictions during sharp mean-reversion snaps following multi-session sell-offs."
     }
   ]
 }
