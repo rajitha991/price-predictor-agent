@@ -1,6 +1,6 @@
 {
   "group": "natural_gas",
-  "version": 12,
+  "version": 13,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "Henry Hub natural gas weather model GFS ECMWF",
@@ -132,6 +132,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered llm_shift_cap slightly to reduce over-reactive directional shifts during mixed shoulder-season conditions, and reinforced strict adherence to multi-day mean-reversion rules to prevent chasing exhausted downward trends."
+    },
+    {
+      "version": 13,
+      "date": "2026-10-23T06:00-04:00",
+      "accuracy_before": {
+        "BOIL": 0.5
+      },
+      "measure": "direction_rate",
+      "note": "Retained the existing robust query and calibration setup while reinforcing strict adherence to multi-day shoulder-season mean reversion rules to prevent chasing exhausted directional moves."
     }
   ]
 }

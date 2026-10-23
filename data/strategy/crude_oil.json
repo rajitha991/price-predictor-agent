@@ -1,6 +1,6 @@
 {
   "group": "crude_oil",
-  "version": 7,
+  "version": 8,
   "seed_hash": "51a25b344f",
   "news_queries": [
     "oil prices",
@@ -98,6 +98,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered the llm_shift_cap for USO to 0.15 to mitigate over-confident directional shifts during periods of high geopolitical noise and mean-reversion exhaustion."
+    },
+    {
+      "version": 8,
+      "date": "2026-10-23T06:00-04:00",
+      "accuracy_before": {
+        "USO": 0.3
+      },
+      "measure": "direction_rate",
+      "note": "Kept current strategy intact while addressing directional misfires by tightening focus on mean-reversion signals during geopolitical exhaustion and counter-headline releases (e.g., sanction waivers)."
     }
   ]
 }
