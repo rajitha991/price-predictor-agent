@@ -1,12 +1,12 @@
 {
   "group": "bitcoin",
-  "version": 9,
+  "version": 10,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
     "bitcoin spot ETF net inflows outflows daily",
-    "bitcoin price rebound support levels",
-    "bitcoin liquidations funding rates open interest",
-    "crypto market whale accumulation dip buy"
+    "bitcoin funding rate open interest overheating",
+    "bitcoin CME basis premium discount",
+    "crypto liquidations long squeeze downside"
   ],
   "news_tickers": [
     "IBIT",
@@ -16,27 +16,28 @@
   ],
   "market_indicators": [
     "BTC-USD",
-    "ETH-USD",
     "BTC=F",
+    "ETH-USD",
     "IBIT",
     "MSTR",
     "NQ=F",
     "ES=F",
+    "^VIX",
     "DX-Y.NYB",
     "^TNX"
   ],
   "news_focus": [
-    "real-time spot bitcoin ETF flow reversals and institutional demand surges",
-    "leverage washouts and liquidation cascades acting as local exhaustion bottoms",
-    "24/7 BTC-USD spot delta and momentum leading into the ETF session",
-    "strict defense of key support bands overriding lagging macroeconomic headlines"
+    "funding rate sentiment extremes: overleveraged longs getting squeezed into resistance vs genuine short squeezes",
+    "CME futures basis and spot ETF net flow continuation versus one-off headline noise",
+    "equity futures (NQ=F, ES=F) correlation during US pre-market hours",
+    "distinction between genuine structural bottoms and bull-trap bounces after sharp liquidation spikes"
   ],
-  "news_rules": "Do not treat backward-looking ETF outflow tallies or broad macro risk-off headlines as a reason to predict negative moves when BTC-USD spot is defending key support or consolidating flat/positive over 12h. When massive liquidations occur, treat them as exhaustion bottoms rather than ongoing cascades unless spot clearly breaks support.",
-  "sentiment_rules": "Strictly anchor directional bias to the 12-hour trailing return of BTC-USD and BTC=F directly preceding the target slot. If BTC-USD is flat or positive over the last 12 hours while held above support bands, strictly avoid negative predictions. Prioritize immediate price momentum and order flow over lagging sentiment scores.",
+  "news_rules": "Do not automatically classify liquidation flushes as bullish exhaustion bottoms; if BTC-USD fails to reclaim prior swing highs or if equity futures are soft, flushouts often indicate trend continuation downward. Conversely, do not turn bearish on lagged multi-day ETF outflows if spot BTC-USD and BTC=F are already advancing into the session.",
+  "sentiment_rules": "Weight the 12-hour momentum of BTC-USD and BTC=F heavily, but cross-check with NQ=F and ^VIX: if tech futures are sliding or VIX is spiking, do not project positive BTC moves based solely on spot holding temporary support. Avoid assuming weekend price consolidation will persist once US cash market liquidity resumes.",
   "calibration": {
     "BTC": {
       "width_multiplier": 1.45,
-      "llm_shift_cap": 0.35
+      "llm_shift_cap": 0.25
     }
   },
   "changelog": [
@@ -109,6 +110,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap from 0.25 to 0.35 to allow the model to more decisively capture strong momentum shifts, streamlined news queries to reduce noise, and reinforced strict adherence to 12-hour price action over lagging macro sentiment."
+    },
+    {
+      "version": 10,
+      "date": "2026-10-23T18:00-04:00",
+      "accuracy_before": {
+        "BTC": 0.35
+      },
+      "measure": "direction_rate",
+      "note": "Added ^VIX and US Dollar tracking while reorienting search queries toward funding rate traps, pre-market basis, and CME basis. Prohibited blindly treating liquidation cascades as bullish exhaustion bottoms when equity futures or macro momentum are rolling over, and reduced shift cap to prevent aggressive directional overshoots."
     }
   ]
 }
