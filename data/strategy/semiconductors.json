@@ -1,13 +1,13 @@
 {
   "group": "semiconductors",
-  "version": 10,
+  "version": 11,
   "seed_hash": "3d29b6c4bf",
   "news_queries": [
-    "semiconductor supply chain inventory orders capex",
+    "semiconductor export controls tariffs China updates",
     "Nvidia OR AMD OR TSMC supply chain fab orders",
     "AI data center server demand orders shipments",
     "ASML lithography equipment orders shipments",
-    "semiconductor export controls tariffs China updates"
+    "Lam Research applied materials earnings bookings"
   ],
   "news_tickers": [
     "NVDA",
@@ -30,25 +30,23 @@
     "2330.TW",
     "8035.T",
     "^TNX",
-    "DX-Y.NYB",
-    "BTC-USD"
+    "DX-Y.NYB"
   ],
   "news_focus": [
-    "verified intraday supply chain orders, actual component shipments, and concrete fab tool lead times rather than abstract sentiment",
-    "immediate macro surprises (CPI, PPI, Treasury yields) that alter valuation frameworks for high-beta leverage products",
-    "concrete equipment bookings, fab expansions, and real-time delivery metrics from key equipment makers",
-    "hyperscaler infrastructure deployment actuals versus speculative commentary"
+    "real-time fab utilization rates, actual equipment bookings, and verifiable delivery schedules over stale macroeconomic commentary",
+    "immediate geopolitical trade restriction updates or export licensing changes impacting high-end AI chips",
+    "concrete corporate earnings guidance and capital expenditure revisions from key equipment makers like Lam Research and ASML"
   ],
-  "news_rules": "Never project continuation of extended sell-offs (>8% drops over multiple sessions) based on stale macro commentary or past CEO warnings once prices reflect oversold extremes; acute capitulation without fresh overnight negative filings triggers aggressive mean-reversion bounces. Prioritize immediate price action and regional lead indicators (2330.TW, 8035.T) over backward-looking narrative summaries.",
-  "sentiment_rules": "Strictly enforce mean-reversion rules after multi-day pullbacks: when ^SOX or SOXL drops sharply over 3+ sessions and overnight futures stabilize or turn green, mandate a positive directional bias to capture snapback rallies. Prohibit second-guessing technical oversold conditions with stale macro fear. Give absolute priority to overnight futures (NQ=F) and Asian bellwether closes (2330.TW) over lagging news commentary.",
+  "news_rules": "Avoid over-interpreting multi-day sell-offs as permanent capitulation when order books remain robust; weigh actual earnings and verified bookings over broad sector panic. Do not let backward-looking narrative summaries override hard supply chain data.",
+  "sentiment_rules": "Strictly align directional bets with immediate overnight futures (NQ=F) and Asian bellwether closes (2330.TW, 8035.T) rather than chasing fading momentum. When high-beta products like SOXL experience sharp intraday reversals, prioritize recent momentum and technical confirmation over forced mean-reversion assumptions.",
   "calibration": {
     "SOXL": {
       "width_multiplier": 1.45,
-      "llm_shift_cap": 0.4
+      "llm_shift_cap": 0.5
     },
     "SOXS": {
       "width_multiplier": 1.4,
-      "llm_shift_cap": 0.35
+      "llm_shift_cap": 0.4
     }
   },
   "changelog": [
@@ -130,6 +128,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered the llm_shift_cap across calibration to prevent overly aggressive directional pivots during volatile, choppy sessions where sentiment noise frequently overrules strict mean-reversion setups."
+    },
+    {
+      "version": 11,
+      "date": "2026-10-26T06:00-04:00",
+      "accuracy_before": {
+        "SOXL": 0.5
+      },
+      "measure": "direction_rate",
+      "note": "Raised llm_shift_cap slightly to prevent timid directional calls during high-conviction momentum shifts and updated news queries/focus to prioritize equipment maker earnings and concrete supply chain bookings over stale macro fears."
     }
   ]
 }

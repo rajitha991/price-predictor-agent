@@ -1,6 +1,6 @@
 {
   "group": "crude_oil",
-  "version": 8,
+  "version": 9,
   "seed_hash": "51a25b344f",
   "news_queries": [
     "oil prices",
@@ -34,7 +34,7 @@
     "demand signals (China data, US gasoline demand, refinery runs), US sanctions adjustments, and the US dollar"
   ],
   "news_rules": "Crude reacts most to sudden geopolitical attacks on key energy infrastructure and inventory surprises. Critically, recognize when extreme geopolitical risk premiums are already fully priced in, and be highly alert to mean-reversion exhaustion and profit-taking when initial headlines fail to disrupt physical flows or when counter-headlines (like sanction waivers) emerge.",
-  "sentiment_rules": "Avoid chasing parabolic overnight spikes or overextending bullish positions when sentiment shows exhaustion, profit-taking, or counter-headlines (such as sanctions relief or waiver discussions). Respect sharp intraday reversals and apply mean-reversion filters when sentiment overreacts to persistent geopolitical headlines.",
+  "sentiment_rules": "Avoid chasing parabolic overnight spikes or overextending bullish positions when sentiment shows exhaustion, profit-taking, or counter-headlines (such as sanctions relief or waiver discussions). Respect sharp intraday reversals and apply mean-reversion filters when sentiment overreaches to persistent geopolitical headlines.",
   "calibration": {
     "USO": {
       "width_multiplier": 1.25,
@@ -107,6 +107,15 @@
       },
       "measure": "direction_rate",
       "note": "Kept current strategy intact while addressing directional misfires by tightening focus on mean-reversion signals during geopolitical exhaustion and counter-headline releases (e.g., sanction waivers)."
+    },
+    {
+      "version": 9,
+      "date": "2026-10-26T06:00-04:00",
+      "accuracy_before": {
+        "USO": 0.2
+      },
+      "measure": "direction_rate",
+      "note": "Lowered llm_shift_cap for USO from 0.2 to 0.15 to prevent the model from over-indexing on persistent, headline-driven geopolitical risk premiums that frequently suffer from mean-reversion and profit-taking."
     }
   ]
 }

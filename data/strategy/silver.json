@@ -1,14 +1,14 @@
 {
   "group": "silver",
-  "version": 7,
+  "version": 8,
   "seed_hash": "d4efc01e46",
   "news_queries": [
     "silver price trend",
     "gold silver ratio",
-    "industrial silver demand solar",
-    "silver futures momentum",
     "comex silver inventory",
-    "silver options expiry positioning"
+    "silver futures momentum",
+    "industrial silver demand",
+    "silver liquidation margin calls"
   ],
   "news_tickers": [
     "PAAS",
@@ -24,20 +24,21 @@
     "DX-Y.NYB",
     "^TNX",
     "^VIX",
-    "ES=F"
+    "ES=F",
+    "CL=F"
   ],
   "news_focus": [
-    "Prioritize immediate 12-hour price velocity and technical momentum of silver futures (SI=F) over lagging macro narratives like CPI or yields when momentum diverges.",
-    "Account for short-term leveraged positioning and option-expiry induced volatility which frequently cause sharp intraday whipsaws in AGQ.",
-    "Incorporate broader equity risk appetite (ES=F) alongside copper (HG=F) to better gauge intraday industrial and speculative participation.",
-    "Treat macro data releases as short-lived shock events; do not let stale inflation headlines override clear technical continuation prints."
+    "Strictly follow 12-hour momentum prints in silver futures (SI=F) rather than trying to bottom-pick or fade aggressive trends.",
+    "Account for severe liquidation and margin call risks in leveraged silver (AGQ) during high-volatility sell-offs; avoid counter-trend long calls when technical breakdowns occur.",
+    "Incorporate crude oil (CL=F) and broader commodity shocks alongside copper (HG=F) to track macro-driven liquidations.",
+    "Ignore stale multi-day narratives when immediate 12-hour momentum shows strong directional continuation."
   ],
-  "news_rules": "Silver is exceptionally sensitive to leveraged short-term momentum and speculative positioning. When market sentiment or headline news attempts to fade an active 12-hour technical trend in SI=F, the quantitative price print must override editorial commentary.",
-  "sentiment_rules": "Avoid fading strong 12-hour moves in silver futures based on multi-day macro trends or lagging inflation headlines. Prioritize recent 12-hour momentum prints in SI=F and GC=F over subjective commentary and positioning fears.",
+  "news_rules": "Silver is extremely volatile and prone to cascading margin liquidations. When 12-hour price action shows strong momentum, do not fight the trend based on fundamental valuation or safe-haven arguments.",
+  "sentiment_rules": "Prioritize immediate 12-hour futures velocity (SI=F) over lagging macro commentary. If silver is breaking technical levels with rising volume or volatility, align with the breakout direction rather than fading it.",
   "calibration": {
     "AGQ": {
       "width_multiplier": 1.0,
-      "llm_shift_cap": 0.6
+      "llm_shift_cap": 0.4
     }
   },
   "changelog": [
@@ -95,6 +96,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap slightly to allow the model to better capture sharp 2x leveraged reversals, and added a specific query on positioning/options to catch intraday whipsaws that previously caused directional misses."
+    },
+    {
+      "version": 8,
+      "date": "2026-10-26T06:00-04:00",
+      "accuracy_before": {
+        "AGQ": 0.25
+      },
+      "measure": "direction_rate",
+      "note": "Added crude oil (CL=F) to market indicators to better capture commodity-wide shocks and lowered llm_shift_cap slightly to reduce over-aggressive directional flips during choppy periods."
     }
   ]
 }
