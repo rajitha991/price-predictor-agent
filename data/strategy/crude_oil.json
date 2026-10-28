@@ -1,14 +1,14 @@
 {
   "group": "crude_oil",
-  "version": 10,
+  "version": 11,
   "seed_hash": "51a25b344f",
   "news_queries": [
-    "oil prices OPEC inventory Middle East",
-    "WTI Brent crude supply disruption",
-    "US crude inventories API EIA",
-    "OPEC output production quota",
-    "Middle East oil infrastructure attack",
-    "Russia oil sanctions waiver"
+    "crude oil inventory API EIA draw build",
+    "OPEC output production quota agreement",
+    "WTI Brent crude geopolitical supply disruption",
+    "Middle East oil tanker Strait of Hormuz",
+    "US shale production rig count",
+    "energy market sanctions waiver Russia Venezuela"
   ],
   "news_tickers": [
     "XOM",
@@ -16,7 +16,9 @@
     "OXY",
     "COP",
     "SLB",
-    "HAL"
+    "HAL",
+    "PXD",
+    "MPC"
   ],
   "market_indicators": [
     "CL=F",
@@ -27,20 +29,21 @@
     "DX-Y.NYB",
     "NQ=F",
     "^VIX",
-    "^TNX"
+    "^TNX",
+    "NG=F"
   ],
   "news_focus": [
-    "Immediate physical supply disruptions versus headline-driven noise that lacks follow-through",
-    "API and EIA inventory surprises and product demand run rates",
-    "OPEC+ production quota updates and compliance",
-    "Macro factors including US Dollar direction, bond yields, and broader equity risk appetite"
+    "Actual physical supply disruptions versus repeated headline noise that lacks market follow-through",
+    "API and EIA inventory reports, product cracks, and refinery utilization rates",
+    "OPEC+ compliance and sudden policy shifts",
+    "Macroeconomic crosscurrents including USD strength, Treasury yields, and equity risk appetite"
   ],
-  "news_rules": "Avoid treating recurring geopolitical headlines as fresh catalysts when physical flows remain unimpeded. Strictly monitor for mean-reversion exhaustion when prices spike rapidly on unverified or stale supply fears, and weigh counter-headlines like sanction waivers heavily.",
-  "sentiment_rules": "Respect intraday reversals and profit-taking after multi-day rallies. Do not chase extended momentum when market indicators or volatility show signs of settling or risk-on rotations away from safe-haven energy bids.",
+  "news_rules": "Strictly discount recurring geopolitical threats (such as routine Middle East skirmishes) once they are fully priced in, and heavily weight concrete inventory surprises or verified supply flows. Avoid chasing parabolic spikes driven by unverified claims.",
+  "sentiment_rules": "Respect mean-reversion exhaustion and profit-taking following multi-day rallies. When momentum stalls despite bullish headlines, fade the gap and favor consolidation or pullbacks.",
   "calibration": {
     "USO": {
       "width_multiplier": 1.25,
-      "llm_shift_cap": 0.2
+      "llm_shift_cap": 0.35
     }
   },
   "changelog": [
@@ -127,6 +130,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered llm_shift_cap to 0.15 to reduce over-reactive directional shifts and tightened news queries to focus strictly on verified supply impacts rather than repetitive geopolitical noise."
+    },
+    {
+      "version": 11,
+      "date": "2026-10-28T06:00-04:00",
+      "accuracy_before": {
+        "USO": 0.25
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to allow stronger directional conviction when clear inventory or momentum signals emerge, and refined news queries to better distinguish between stale geopolitical noise and actual supply-demand changes."
     }
   ]
 }

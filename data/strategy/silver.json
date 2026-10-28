@@ -1,21 +1,21 @@
 {
   "group": "silver",
-  "version": 9,
+  "version": 10,
   "seed_hash": "d4efc01e46",
   "news_queries": [
     "silver price trend",
     "comex silver inventory",
     "silver futures momentum",
     "silver liquidation margin calls",
-    "precious metals technical breakout",
-    "silver short squeeze"
+    "silver short squeeze",
+    "silver technical support resistance"
   ],
   "news_tickers": [
     "PAAS",
     "WPM",
     "HL",
     "CDE",
-    "FSM"
+    "AGQ"
   ],
   "market_indicators": [
     "SI=F",
@@ -31,14 +31,14 @@
     "Strictly follow 12-hour momentum prints in silver futures (SI=F) rather than trying to bottom-pick or fade aggressive trends.",
     "Account for severe liquidation and margin call risks in leveraged silver (AGQ) during high-volatility sell-offs; avoid counter-trend long calls when technical breakdowns occur.",
     "Incorporate crude oil (CL=F) and broader commodity shocks alongside copper (HG=F) to track macro-driven liquidations.",
-    "Ignore stale multi-day narratives when immediate 12-hour momentum shows strong directional continuation or sudden reversal."
+    "Avoid over-relying on minor 12-hour bounces during larger multi-day downtrends unless key moving averages or support levels show clear volume-backed rejection."
   ],
-  "news_rules": "Silver is extremely volatile and prone to cascading margin liquidations and short squeezes. When 12-hour price action shows strong momentum, do not fight the trend based on fundamental valuation, and immediately adjust for short-covering bounces.",
-  "sentiment_rules": "Prioritize immediate 12-hour futures velocity (SI=F) over lagging macro commentary. If silver is breaking technical levels with rising volume or volatility, align with the breakout direction rather than fading it, acknowledging that oversold conditions frequently trigger sharp snapback rallies.",
+  "news_rules": "Silver is extremely volatile and prone to cascading margin liquidations and short squeezes. When 12-hour price action shows strong momentum, do not fight the trend based on fundamental valuation, and immediately adjust for short-covering bounces or structural flushes.",
+  "sentiment_rules": "Prioritize immediate 12-hour futures velocity (SI=F) over lagging macro commentary. Avoid predicting counter-trend reversals solely based on 'oversold' conditions during sharp liquidations, and strictly align with the dominant multi-day vector unless strong intraday reversal confirmations emerge.",
   "calibration": {
     "AGQ": {
       "width_multiplier": 1.0,
-      "llm_shift_cap": 0.5
+      "llm_shift_cap": 0.4
     }
   },
   "changelog": [
@@ -114,6 +114,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap to 0.5 and refined news queries to better capture technical breakouts and short squeezes, addressing missed reversal points and overly timid directional shifts during rapid silver price snaps."
+    },
+    {
+      "version": 10,
+      "date": "2026-10-28T06:00-04:00",
+      "accuracy_before": {
+        "AGQ": 0.25
+      },
+      "measure": "direction_rate",
+      "note": "Lowered llm_shift_cap slightly to 0.4 and updated news focus and sentiment rules to prevent premature counter-trend calls during strong multi-day liquidations or flushes in leveraged silver."
     }
   ]
 }
