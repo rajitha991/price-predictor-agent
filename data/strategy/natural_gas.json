@@ -1,6 +1,6 @@
 {
   "group": "natural_gas",
-  "version": 16,
+  "version": 17,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "Henry Hub natural gas weather model GFS ECMWF",
@@ -35,7 +35,7 @@
   "calibration": {
     "BOIL": {
       "width_multiplier": 1.9,
-      "llm_shift_cap": 0.5
+      "llm_shift_cap": 0.35
     }
   },
   "changelog": [
@@ -168,6 +168,15 @@
       },
       "measure": "direction_rate",
       "note": "Raised llm_shift_cap slightly to allow the model to more aggressively capture counter-trend mean-reversion bounces after extreme multi-day sell-offs, addressing directional misses caused by chasing exhausted momentum."
+    },
+    {
+      "version": 17,
+      "date": "2026-10-29T06:00-04:00",
+      "accuracy_before": {
+        "BOIL": 0.55
+      },
+      "measure": "direction_rate",
+      "note": "Lowered llm_shift_cap for BOIL from 0.5 to 0.35 to reduce over-extrapolation and false-positive directional shifts during whipsawing shoulder-season sessions, aligning better with mean-reversion rules."
     }
   ]
 }
