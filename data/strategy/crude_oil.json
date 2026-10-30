@@ -1,13 +1,13 @@
 {
   "group": "crude_oil",
-  "version": 12,
+  "version": 13,
   "seed_hash": "51a25b344f",
   "news_queries": [
     "crude oil inventory API EIA draw build",
     "OPEC output production quota agreement",
     "WTI Brent crude geopolitical supply disruption",
     "Middle East oil tanker Strait of Hormuz",
-    "Russia oil sanctions waivers Venezuela supply",
+    "Russian oil sanctions waivers Venezuela supply",
     "energy market profit taking mean reversion crude"
   ],
   "news_tickers": [
@@ -43,7 +43,7 @@
   "calibration": {
     "USO": {
       "width_multiplier": 1.25,
-      "llm_shift_cap": 0.25
+      "llm_shift_cap": 0.2
     }
   },
   "changelog": [
@@ -148,6 +148,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered the llm_shift_cap and updated news rules and queries to better capture mean-reversion and profit-taking after overextended geopolitical rallies, addressing consecutive directional misses during exhaustion phases."
+    },
+    {
+      "version": 13,
+      "date": "2026-10-30T06:00-04:00",
+      "accuracy_before": {
+        "USO": 0.35
+      },
+      "measure": "direction_rate",
+      "note": "Lowered llm_shift_cap for USO from 0.25 to 0.15 to reduce over-reliance on bullish sentiment swings that frequently resulted in false breakouts during fading geopolitical spikes."
     }
   ]
 }

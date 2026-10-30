@@ -1,13 +1,14 @@
 {
   "group": "silver",
-  "version": 11,
+  "version": 12,
   "seed_hash": "d4efc01e46",
   "news_queries": [
     "silver price trend",
     "comex silver inventory",
     "silver futures momentum",
     "silver technical support resistance",
-    "silver liquidation margin calls"
+    "silver liquidation margin calls",
+    "silver short squeeze"
   ],
   "news_tickers": [
     "PAAS",
@@ -35,7 +36,7 @@
   "calibration": {
     "AGQ": {
       "width_multiplier": 1.0,
-      "llm_shift_cap": 0.5
+      "llm_shift_cap": 0.4
     }
   },
   "changelog": [
@@ -129,6 +130,15 @@
       },
       "measure": "direction_rate",
       "note": "Raised llm_shift_cap slightly to allow the model to better capture aggressive directional moves in leveraged silver and refined news queries to focus purely on immediate price momentum and liquidation levels."
+    },
+    {
+      "version": 12,
+      "date": "2026-10-30T06:00-04:00",
+      "accuracy_before": {
+        "AGQ": 0.3
+      },
+      "measure": "direction_rate",
+      "note": "Reduced the llm_shift_cap to 0.4 to prevent overconfident directional flips during mixed momentum periods and added a specific short squeeze search query to capture sudden technical rallies."
     }
   ]
 }

@@ -1,13 +1,14 @@
 {
   "group": "natural_gas",
-  "version": 17,
+  "version": 18,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "Henry Hub natural gas weather model GFS ECMWF",
     "NOAA 6-10 8-14 day weather outlook natural gas",
     "EIA natural gas storage report injection withdrawal",
     "US lower 48 dry gas production daily Bcf",
-    "natural gas technical mean reversion shoulder season"
+    "LNG feedgas flows Sabine Pass Freeport Corpus Christi",
+    "prompt month natural gas contract roll Henry Hub"
   ],
   "news_tickers": [
     "EQT",
@@ -26,16 +27,16 @@
   ],
   "news_focus": [
     "Short-term NOAA and 15-day GFS/ECMWF weather model changes and degree day shifts",
-    "Exhaustion and technical mean-reversion signals after multi-day +5% or -5% moves during shoulder months",
-    "US Lower-48 dry gas production levels versus LNG feedgas demand",
-    "EIA weekly storage updates and immediate market reaction"
+    "US Lower-48 dry gas production levels versus LNG export feedgas intake",
+    "EIA weekly storage surprises and contract roll/expiration calendar effects",
+    "Distinguishing structural fundamental trend continuation from false premature mean-reversion calls"
   ],
-  "news_rules": "STRICT ENFORCEMENT: Never turn bullish or bearish purely based on European TTF, Middle East geopolitics, or crude oil rallies; domestic US supply is trapped by export capacity limits. During shoulder seasons, heavily prioritize technical mean reversion when prices stretch >5% over multi-day periods and momentum stalls.",
-  "sentiment_rules": "TTF and Brent spikes have zero predictive value for Henry Hub\u2014completely ignore them. Respect counter-trend mean reversion: when BOIL or prompt NG=F has dropped sharply over 72 hours without fresh cold catalysts, anticipate technical bounce-backs rather than chasing downside momentum. Do not over-extrapolate persistent trailing moves when indicators show short-term exhaustion.",
+  "news_rules": "STRICT ENFORCEMENT: Never turn bullish or bearish purely based on European TTF, Middle East geopolitics, or crude oil rallies. In shoulder season without verified cold forecasts or surging LNG feedgas, persistent fundamental downtrends frequently grind lower; do NOT anticipate counter-trend mean reversion or call a bottom simply because NG dropped over consecutive sessions. Ignore equity M&A noise (like EQT/RRC), which does not move physical prompt Henry Hub prices.",
+  "sentiment_rules": "Avoid prematurely calling technical mean reversion or bounces during shoulder months without an explicit weather catalyst or EIA storage surprise. When multi-day momentum is down, do not flip positive solely because price breached round numbers (e.g. $3.00) or dropped >9%. Pay close attention to contract roll spreads (prompt expiration) which can generate misleading synthetic 12-hour momentum jumps.",
   "calibration": {
     "BOIL": {
       "width_multiplier": 1.9,
-      "llm_shift_cap": 0.35
+      "llm_shift_cap": 0.28
     }
   },
   "changelog": [
@@ -177,6 +178,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered llm_shift_cap for BOIL from 0.5 to 0.35 to reduce over-extrapolation and false-positive directional shifts during whipsawing shoulder-season sessions, aligning better with mean-reversion rules."
+    },
+    {
+      "version": 18,
+      "date": "2026-10-30T06:00-04:00",
+      "accuracy_before": {
+        "BOIL": 0.55
+      },
+      "measure": "direction_rate",
+      "note": "Lowered llm_shift_cap and explicitly banned premature bottom-fishing/mean-reversion calls in sentiment and news rules, as repeated false bounce predictions during shoulder season downtrends caused most wrong-direction calls."
     }
   ]
 }

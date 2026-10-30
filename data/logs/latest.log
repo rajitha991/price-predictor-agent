@@ -7,7 +7,7 @@ See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace 
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:518: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   df.rename(columns={
-[2026-10-29 22:00:31] AGQ: scored 2026-10-29-AM range 46.20-51.59 actual 49.23 at Thu 17:55: direction right, score 65.8% (predicted -2.40%, actual -1.58%), range HIT
+[2026-10-30 10:00:31] AGQ: scored 2026-10-29-PM range 45.15-51.07 actual 46.55 at Fri 05:26: direction right, score 45.1% (predicted -2.46%, actual -5.44%), range HIT
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:568: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   quotes.sort_index(inplace=True)
@@ -17,7 +17,7 @@ See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace 
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:518: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   df.rename(columns={
-[2026-10-29 22:00:31] BOIL: scored 2026-10-29-AM range 15.82-18.75 actual 16.08 at Thu 18:00: direction WRONG, score 0.0% (predicted +0.29%, actual -6.35%), range HIT
+[2026-10-30 10:00:31] BOIL: scored 2026-10-29-PM range 14.61-16.80 actual 16.04 at Fri 05:53: direction right, score 9.8% (predicted -2.55%, actual -0.25%), range HIT
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:568: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   quotes.sort_index(inplace=True)
@@ -27,7 +27,7 @@ See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace 
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:518: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   df.rename(columns={
-[2026-10-29 22:00:31] BTC: scored 2026-10-29-AM range 34.16-36.35 actual 34.90 at Thu 17:23: direction right, score 30.6% (predicted -0.42%, actual -1.38%), range HIT
+[2026-10-30 10:00:31] BTC: scored 2026-10-29-PM range 33.60-35.61 actual 34.27 at Fri 05:20: direction right, score 49.2% (predicted -0.89%, actual -1.81%), range HIT
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:568: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   quotes.sort_index(inplace=True)
@@ -37,7 +37,7 @@ See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace 
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:518: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   df.rename(columns={
-[2026-10-29 22:00:31] SOXL: scored 2026-10-29-AM range 88.32-115.34 actual 89.19 at Thu 17:59: direction WRONG, score 0.0% (predicted +0.53%, actual -11.17%), range HIT
+[2026-10-30 10:00:32] SOXL: scored 2026-10-29-PM range 76.10-92.71 actual 84.07 at Fri 05:59: direction right, score 98.5% (predicted -5.15%, actual -5.07%), range HIT
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:568: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   quotes.sort_index(inplace=True)
@@ -47,25 +47,7 @@ See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace 
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:518: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   df.rename(columns={
-[2026-10-29 22:00:32] USO: scored 2026-10-29-AM range 160.06-171.97 actual 168.18 at Thu 17:58: direction right, score 4.6% (predicted +0.07%, actual +1.44%), range HIT
-/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:568: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
-See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
-  quotes.sort_index(inplace=True)
-/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:514: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
-See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
-  df.drop(
-/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:518: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
-See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
-  df.rename(columns={
-/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:568: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
-See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
-  quotes.sort_index(inplace=True)
-/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:514: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
-See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
-  df.drop(
-/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:518: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
-See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
-  df.rename(columns={
+[2026-10-30 10:00:32] USO: scored 2026-10-29-PM range 164.25-176.26 actual 170.14 at Fri 05:59: direction right, score 99.5% (predicted +1.17%, actual +1.17%), range HIT
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:568: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   quotes.sort_index(inplace=True)
@@ -93,7 +75,6 @@ See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace 
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:518: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   df.rename(columns={
-[2026-10-29 22:00:35] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:568: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   quotes.sort_index(inplace=True)
@@ -112,6 +93,7 @@ See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace 
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:518: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   df.rename(columns={
+[2026-10-30 10:00:34] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:568: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   quotes.sort_index(inplace=True)
@@ -175,13 +157,32 @@ See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace 
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:518: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   df.rename(columns={
-[2026-10-29 22:00:40] semiconductors: evidence {'headlines_google_news': 14, 'headlines_finnhub': 24, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 14, 'earnings_until_target': 0, 'market_indicators': 9, 'alpha_vantage_avg_sentiment': 0}
-[2026-10-29 22:00:41] AI call -> gemini-3.8-flash
-[2026-10-29 22:00:43] Gemini gemini-3.8-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2026-10-29 22:00:47] AI call -> gemini-3.7-flash
-[2026-10-29 22:00:49] Gemini gemini-3.7-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2026-10-29 22:00:53] AI call -> gemini-3.5-flash-lite
-[2026-10-29 22:00:55] gemini-3.5-flash-lite answered in 2s
+/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:568: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  quotes.sort_index(inplace=True)
+/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:514: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(
+/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:518: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.rename(columns={
+/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:568: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  quotes.sort_index(inplace=True)
+/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:514: Pandas4Warning: The inplace keyword in DataFrame.drop is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.drop(
+/opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:518: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
+See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
+  df.rename(columns={
+[2026-10-30 10:00:40] semiconductors: evidence {'headlines_google_news': 17, 'headlines_finnhub': 17, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 8, 'earnings_until_target': 0, 'market_indicators': 9, 'alpha_vantage_avg_sentiment': 0}
+[2026-10-30 10:00:41] AI call -> gemini-3.8-flash
+[2026-10-30 10:01:20] gemini-3.8-flash answered in 39s
+[2026-10-30 10:01:20] AI call -> gemini-3.8-flash
+[2026-10-30 10:03:19] Gemini gemini-3.8-flash failed: 504 Deadline expired before operation could complete.
+[2026-10-30 10:03:19] AI call -> gemini-3.7-flash
+[2026-10-30 10:04:30] gemini-3.7-flash answered in 71s
+[2026-10-30 10:04:30] natural_gas: strategy -> v18: Lowered llm_shift_cap and explicitly banned premature bottom-fishing/mean-reversion calls in sentiment and news rules, as repeated false bounce predictions during shoulder season downtrends caused most wrong-direction calls.
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:568: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   quotes.sort_index(inplace=True)
@@ -218,9 +219,16 @@ See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace 
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:518: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   df.rename(columns={
-[2026-10-29 22:00:58] natural_gas: evidence {'headlines_google_news': 10, 'headlines_finnhub': 26, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 14, 'earnings_until_target': 1, 'market_indicators': 6, 'alpha_vantage_avg_sentiment': 0}
-[2026-10-29 22:00:59] AI call -> gemini-3.5-flash-lite
-[2026-10-29 22:01:00] gemini-3.5-flash-lite answered in 1s
+[2026-10-30 10:04:33] natural_gas: evidence {'headlines_google_news': 0, 'headlines_finnhub': 9, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 8, 'earnings_until_target': 0, 'market_indicators': 6, 'alpha_vantage_avg_sentiment': 0}
+[2026-10-30 10:04:33] AI call -> gemini-3.7-flash
+[2026-10-30 10:05:05] gemini-3.7-flash answered in 33s
+[2026-10-30 10:05:05] AI call -> gemini-3.8-flash
+[2026-10-30 10:05:08] Gemini gemini-3.8-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-10-30 10:05:11] AI call -> gemini-3.7-flash
+[2026-10-30 10:05:14] Gemini gemini-3.7-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-10-30 10:05:17] AI call -> gemini-3.5-flash-lite
+[2026-10-30 10:05:29] gemini-3.5-flash-lite answered in 11s
+[2026-10-30 10:05:29] crude_oil: strategy -> v13: Lowered llm_shift_cap for USO from 0.25 to 0.15 to reduce over-reliance on bullish sentiment swings that frequently resulted in false breakouts during fading geopolitical spikes.
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:568: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   quotes.sort_index(inplace=True)
@@ -257,9 +265,9 @@ See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace 
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:518: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   df.rename(columns={
-[2026-10-29 22:01:04] crude_oil: evidence {'headlines_google_news': 23, 'headlines_finnhub': 31, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 14, 'earnings_until_target': 2, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0}
-[2026-10-29 22:01:05] AI call -> gemini-3.5-flash-lite
-[2026-10-29 22:01:07] gemini-3.5-flash-lite answered in 2s
+[2026-10-30 10:05:33] crude_oil: evidence {'headlines_google_news': 19, 'headlines_finnhub': 5, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 8, 'earnings_until_target': 2, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0}
+[2026-10-30 10:05:33] AI call -> gemini-3.5-flash-lite
+[2026-10-30 10:05:34] gemini-3.5-flash-lite answered in 2s
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:568: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   quotes.sort_index(inplace=True)
@@ -305,9 +313,12 @@ See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace 
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:518: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   df.rename(columns={
-[2026-10-29 22:01:10] bitcoin: evidence {'headlines_google_news': 24, 'headlines_finnhub': 19, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 14, 'earnings_until_target': 2, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
-[2026-10-29 22:01:11] AI call -> gemini-3.5-flash-lite
-[2026-10-29 22:01:14] gemini-3.5-flash-lite answered in 3s
+[2026-10-30 10:05:38] bitcoin: evidence {'headlines_google_news': 19, 'headlines_finnhub': 18, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 8, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
+[2026-10-30 10:05:39] AI call -> gemini-3.5-flash-lite
+[2026-10-30 10:05:40] gemini-3.5-flash-lite answered in 2s
+[2026-10-30 10:05:45] AI call -> gemini-3.5-flash-lite
+[2026-10-30 10:05:46] gemini-3.5-flash-lite answered in 2s
+[2026-10-30 10:05:46] silver: strategy -> v12: Reduced the llm_shift_cap to 0.4 to prevent overconfident directional flips during mixed momentum periods and added a specific short squeeze search query to capture sudden technical rallies.
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:568: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   quotes.sort_index(inplace=True)
@@ -335,9 +346,9 @@ See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace 
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:518: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   df.rename(columns={
-[2026-10-29 22:01:17] silver: evidence {'headlines_google_news': 21, 'headlines_finnhub': 11, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 14, 'earnings_until_target': 0, 'market_indicators': 8, 'alpha_vantage_avg_sentiment': 0}
-[2026-10-29 22:01:17] AI call -> gemini-3.5-flash-lite
-[2026-10-29 22:01:19] gemini-3.5-flash-lite answered in 2s
+[2026-10-30 10:05:49] silver: evidence {'headlines_google_news': 19, 'headlines_finnhub': 5, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 8, 'earnings_until_target': 0, 'market_indicators': 8, 'alpha_vantage_avg_sentiment': 0}
+[2026-10-30 10:05:51] AI call -> gemini-3.5-flash-lite
+[2026-10-30 10:05:52] gemini-3.5-flash-lite answered in 2s
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:568: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   quotes.sort_index(inplace=True)
@@ -440,12 +451,12 @@ See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace 
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:518: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   df.rename(columns={
-[2026-10-29 22:01:23] AI call -> gemini-3.5-flash-lite
-[2026-10-29 22:01:25] gemini-3.5-flash-lite answered in 2s
-[2026-10-29 22:01:25] SOXL: 88.56 -> 76.10 - 92.71 (down, conf 0.85)
-[2026-10-29 22:01:25] BOIL: 16.08 -> 14.61 - 16.80 (down, conf 0.90)
-[2026-10-29 22:01:25] USO: 168.18 -> 164.25 - 176.26 (up, conf 0.70)
-[2026-10-29 22:01:25] BTC: 34.90 -> 33.60 - 35.61 (down, conf 0.80)
-[2026-10-29 22:01:25] AGQ: 49.23 -> 45.15 - 51.07 (down, conf 0.90)
-[2026-10-29 22:01:25] AI calls this run: 8, answered by: {'gemini-3.5-flash-lite': 6}, budget left 1025s
-[2026-10-29 22:01:26] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com
+[2026-10-30 10:05:57] AI call -> gemini-3.5-flash-lite
+[2026-10-30 10:05:59] gemini-3.5-flash-lite answered in 2s
+[2026-10-30 10:05:59] SOXL: 83.92 -> 68.89 - 86.05 (down, conf 0.90)
+[2026-10-30 10:05:59] BOIL: 16.04 -> 14.19 - 16.68 (down, conf 0.75)
+[2026-10-30 10:05:59] USO: 170.14 -> 166.82 - 177.99 (up, conf 0.80)
+[2026-10-30 10:05:59] BTC: 34.27 -> 33.19 - 34.88 (down, conf 0.85)
+[2026-10-30 10:05:59] AGQ: 46.61 -> 43.70 - 47.37 (down, conf 0.90)
+[2026-10-30 10:05:59] AI calls this run: 12, answered by: {'gemini-3.8-flash': 1, 'gemini-3.7-flash': 2, 'gemini-3.5-flash-lite': 6}, budget left 751s
+[2026-10-30 10:06:00] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com
