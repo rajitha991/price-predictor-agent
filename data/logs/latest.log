@@ -43,7 +43,7 @@ See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace 
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:518: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   df.rename(columns={
-[2026-10-31 22:00:39] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
+[2026-11-01 11:00:35] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:568: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   quotes.sort_index(inplace=True)
@@ -125,9 +125,11 @@ See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace 
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:518: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   df.rename(columns={
-[2026-10-31 22:00:44] semiconductors: evidence {'headlines_google_news': 12, 'headlines_finnhub': 16, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 9, 'alpha_vantage_avg_sentiment': 0}
-[2026-10-31 22:00:44] AI call -> gemini-3.8-flash
-[2026-10-31 22:02:31] gemini-3.8-flash answered in 107s
+[2026-11-01 11:00:38] semiconductors: evidence {'headlines_google_news': 0, 'headlines_finnhub': 22, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 9, 'alpha_vantage_avg_sentiment': 0}
+[2026-11-01 11:00:38] AI call -> gemini-3.8-flash
+[2026-11-01 11:02:37] Gemini gemini-3.8-flash failed: 504 Deadline expired before operation could complete.
+[2026-11-01 11:02:37] AI call -> gemini-3.7-flash
+[2026-11-01 11:04:25] gemini-3.7-flash answered in 108s
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:568: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   quotes.sort_index(inplace=True)
@@ -164,11 +166,11 @@ See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace 
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:518: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   df.rename(columns={
-[2026-10-31 22:02:34] natural_gas: evidence {'headlines_google_news': 0, 'headlines_finnhub': 11, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 6, 'alpha_vantage_avg_sentiment': 0}
-[2026-10-31 22:02:34] AI call -> gemini-3.8-flash
-[2026-10-31 22:02:37] Gemini gemini-3.8-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2026-10-31 22:02:40] AI call -> gemini-3.7-flash
-[2026-10-31 22:04:22] gemini-3.7-flash answered in 102s
+[2026-11-01 11:04:27] natural_gas: evidence {'headlines_google_news': 0, 'headlines_finnhub': 13, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 6, 'alpha_vantage_avg_sentiment': 0}
+[2026-11-01 11:04:27] AI call -> gemini-3.8-flash
+[2026-11-01 11:06:26] Gemini gemini-3.8-flash failed: 504 Deadline expired before operation could complete.
+[2026-11-01 11:06:26] AI call -> gemini-3.7-flash
+[2026-11-01 11:07:09] gemini-3.7-flash answered in 44s
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:568: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   quotes.sort_index(inplace=True)
@@ -205,11 +207,9 @@ See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace 
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:518: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   df.rename(columns={
-[2026-10-31 22:04:25] crude_oil: evidence {'headlines_google_news': 20, 'headlines_finnhub': 20, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0}
-[2026-10-31 22:04:25] AI call -> gemini-3.8-flash
-[2026-10-31 22:04:27] Gemini gemini-3.8-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2026-10-31 22:04:31] AI call -> gemini-3.7-flash
-[2026-10-31 22:05:28] gemini-3.7-flash answered in 57s
+[2026-11-01 11:07:12] crude_oil: evidence {'headlines_google_news': 0, 'headlines_finnhub': 21, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0}
+[2026-11-01 11:07:12] AI call -> gemini-3.7-flash
+[2026-11-01 11:08:31] gemini-3.7-flash answered in 79s
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:568: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   quotes.sort_index(inplace=True)
@@ -255,11 +255,13 @@ See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace 
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:518: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   df.rename(columns={
-[2026-10-31 22:05:31] bitcoin: evidence {'headlines_google_news': 21, 'headlines_finnhub': 20, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
-[2026-10-31 22:05:31] AI call -> gemini-3.7-flash
-[2026-10-31 22:05:35] Gemini gemini-3.7-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2026-10-31 22:05:37] AI call -> gemini-3.5-flash-lite
-[2026-10-31 22:05:39] gemini-3.5-flash-lite answered in 2s
+[2026-11-01 11:08:33] bitcoin: evidence {'headlines_google_news': 0, 'headlines_finnhub': 22, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
+[2026-11-01 11:08:33] AI call -> gemini-3.8-flash
+[2026-11-01 11:10:31] Gemini gemini-3.8-flash failed: 504 Deadline expired before operation could complete.
+[2026-11-01 11:10:31] AI call -> gemini-3.7-flash
+[2026-11-01 11:12:30] Gemini gemini-3.7-flash failed: 504 Deadline expired before operation could complete.
+[2026-11-01 11:12:30] AI call -> gemini-3.5-flash-lite
+[2026-11-01 11:12:32] gemini-3.5-flash-lite answered in 2s
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:568: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   quotes.sort_index(inplace=True)
@@ -287,9 +289,13 @@ See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace 
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:518: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   df.rename(columns={
-[2026-10-31 22:05:42] silver: evidence {'headlines_google_news': 15, 'headlines_finnhub': 10, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 8, 'alpha_vantage_avg_sentiment': 0}
-[2026-10-31 22:05:43] AI call -> gemini-3.5-flash-lite
-[2026-10-31 22:05:45] gemini-3.5-flash-lite answered in 2s
+[2026-11-01 11:12:34] silver: evidence {'headlines_google_news': 0, 'headlines_finnhub': 10, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 8, 'alpha_vantage_avg_sentiment': 0}
+[2026-11-01 11:12:36] AI call -> gemini-3.8-flash
+[2026-11-01 11:14:35] Gemini gemini-3.8-flash failed: 504 Deadline expired before operation could complete.
+[2026-11-01 11:14:35] AI call -> gemini-3.7-flash
+[2026-11-01 11:14:37] Gemini gemini-3.7-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-11-01 11:14:41] AI call -> gemini-3.5-flash-lite
+[2026-11-01 11:14:42] gemini-3.5-flash-lite answered in 1s
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:568: Pandas4Warning: The inplace keyword in DataFrame.sort_index is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   quotes.sort_index(inplace=True)
@@ -392,12 +398,12 @@ See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace 
 /opt/hostedtoolcache/Python/3.12.15/x64/lib/python3.12/site-packages/yfinance/utils.py:518: Pandas4Warning: The inplace keyword in DataFrame.rename is deprecated and will be removed in a future version (PDEP-8).
 See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.
   df.rename(columns={
-[2026-10-31 22:05:49] AI call -> gemini-3.5-flash-lite
-[2026-10-31 22:05:51] gemini-3.5-flash-lite answered in 2s
-[2026-10-31 22:05:51] SOXL: 78.01 -> 67.99 - 82.46 (down, conf 0.85)
-[2026-10-31 22:05:51] BOIL: 16.08 -> 14.99 - 16.66 (down, conf 0.75)
-[2026-10-31 22:05:51] USO: 169.08 -> 164.17 - 176.18 (up, conf 0.65)
-[2026-10-31 22:05:51] BTC: 34.13 -> 32.93 - 34.95 (down, conf 0.70)
-[2026-10-31 22:05:51] AGQ: 43.70 -> 40.37 - 45.69 (down, conf 0.80)
-[2026-10-31 22:05:51] AI calls this run: 9, answered by: {'gemini-3.8-flash': 1, 'gemini-3.7-flash': 2, 'gemini-3.5-flash-lite': 3}, budget left 765s
-[2026-10-31 22:05:52] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com
+[2026-11-01 11:14:47] AI call -> gemini-3.5-flash-lite
+[2026-11-01 11:14:49] gemini-3.5-flash-lite answered in 2s
+[2026-11-01 11:14:49] SOXL: 78.01 -> 67.70 - 82.47 (down, conf 0.85)
+[2026-11-01 11:14:49] BOIL: 16.07 -> 14.90 - 16.74 (down, conf 0.75)
+[2026-11-01 11:14:49] USO: 169.08 -> 163.19 - 175.12 (down, conf 0.60)
+[2026-11-01 11:14:49] BTC: 34.13 -> 32.83 - 35.01 (down, conf 0.70)
+[2026-11-01 11:14:49] AGQ: 43.70 -> 40.91 - 45.15 (down, conf 0.75)
+[2026-11-01 11:14:49] AI calls this run: 12, answered by: {'gemini-3.7-flash': 3, 'gemini-3.5-flash-lite': 3}, budget left 223s
+[2026-11-01 11:14:50] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com
