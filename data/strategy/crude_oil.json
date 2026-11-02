@@ -1,13 +1,12 @@
 {
   "group": "crude_oil",
-  "version": 13,
+  "version": 14,
   "seed_hash": "51a25b344f",
   "news_queries": [
     "crude oil inventory API EIA draw build",
     "OPEC output production quota agreement",
     "WTI Brent crude geopolitical supply disruption",
     "Middle East oil tanker Strait of Hormuz",
-    "Russian oil sanctions waivers Venezuela supply",
     "energy market profit taking mean reversion crude"
   ],
   "news_tickers": [
@@ -33,10 +32,10 @@
     "NG=F"
   ],
   "news_focus": [
-    "Separating actual physical supply shocks from recurring geopolitical headline noise that faces rapid mean-reversion",
-    "API and EIA inventory reports, product cracks, and refinery utilization rates as primary directional drivers",
-    "Monitoring sanctions waivers, diplomatic off-ramps, and OPEC+ compliance that trigger sharp profit-taking pullbacks",
-    "Macroeconomic crosscurrents including USD strength, Treasury yields, and equity risk appetite"
+    "Prioritizing concrete physical inventory prints over recurring, priced-in geopolitical headline noise",
+    "Detecting profit-taking exhaustion and mean-reversion pullbacks when bullish headlines fail to generate follow-through",
+    "Monitoring product crack spreads and refinery margins as leading indicators of physical demand",
+    "Assessing broader macro crosscurrents including USD strength and equity market sentiment"
   ],
   "news_rules": "Strictly discount recurring geopolitical threats once priced in, and heavily weight concrete inventory surprises or verified supply flows. Actively fade overextended rallies when bullish headlines fail to generate further upside momentum, respecting profit-taking exhaustion.",
   "sentiment_rules": "Respect mean-reversion exhaustion following multi-day rallies or sharp geopolitical spikes. When momentum stalls despite bullish headlines, fade the gap and favor consolidation or pullbacks.",
@@ -157,6 +156,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered llm_shift_cap for USO from 0.25 to 0.15 to reduce over-reliance on bullish sentiment swings that frequently resulted in false breakouts during fading geopolitical spikes."
+    },
+    {
+      "version": 14,
+      "date": "2026-11-02T06:00-05:00",
+      "accuracy_before": {
+        "USO": 0.35
+      },
+      "measure": "direction_rate",
+      "note": "Lowered the llm_shift_cap to 0.15 to curb overconfident directional shifts driven by stale geopolitical noise, and tightened rules to aggressively fade unconfirmed rallies."
     }
   ]
 }

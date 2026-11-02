@@ -1,6 +1,6 @@
 {
   "group": "natural_gas",
-  "version": 18,
+  "version": 19,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "Henry Hub natural gas weather model GFS ECMWF",
@@ -36,7 +36,7 @@
   "calibration": {
     "BOIL": {
       "width_multiplier": 1.9,
-      "llm_shift_cap": 0.28
+      "llm_shift_cap": 0.2
     }
   },
   "changelog": [
@@ -187,6 +187,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered llm_shift_cap and explicitly banned premature bottom-fishing/mean-reversion calls in sentiment and news rules, as repeated false bounce predictions during shoulder season downtrends caused most wrong-direction calls."
+    },
+    {
+      "version": 19,
+      "date": "2026-11-02T06:00-05:00",
+      "accuracy_before": {
+        "BOIL": 0.35
+      },
+      "measure": "direction_rate",
+      "note": "Lowered llm_shift_cap for BOIL to reduce over-reliance on speculative counter-trend reversals during shoulder-season downtrends, ensuring forecasts align strictly with verified weather or storage catalysts."
     }
   ]
 }
