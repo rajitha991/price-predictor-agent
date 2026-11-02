@@ -1,13 +1,14 @@
 {
   "group": "semiconductors",
-  "version": 11,
+  "version": 12,
   "seed_hash": "3d29b6c4bf",
   "news_queries": [
     "semiconductor export controls tariffs China updates",
     "Nvidia OR AMD OR TSMC supply chain fab orders",
     "AI data center server demand orders shipments",
     "ASML lithography equipment orders shipments",
-    "Lam Research applied materials earnings bookings"
+    "Lam Research applied materials earnings bookings",
+    "Intel guidance fab restructuring Q4"
   ],
   "news_tickers": [
     "NVDA",
@@ -18,8 +19,8 @@
     "MU",
     "AMAT",
     "LRCX",
-    "QCOM",
-    "ARM"
+    "INTC",
+    "MRVL"
   ],
   "market_indicators": [
     "NQ=F",
@@ -35,14 +36,14 @@
   "news_focus": [
     "real-time fab utilization rates, actual equipment bookings, and verifiable delivery schedules over stale macroeconomic commentary",
     "immediate geopolitical trade restriction updates or export licensing changes impacting high-end AI chips",
-    "concrete corporate earnings guidance and capital expenditure revisions from key equipment makers like Lam Research and ASML"
+    "concrete corporate earnings guidance, restructuring plans, and capital expenditure revisions from key makers like Intel, Lam Research, and ASML"
   ],
-  "news_rules": "Avoid over-interpreting multi-day sell-offs as permanent capitulation when order books remain robust; weigh actual earnings and verified bookings over broad sector panic. Do not let backward-looking narrative summaries override hard supply chain data.",
-  "sentiment_rules": "Strictly align directional bets with immediate overnight futures (NQ=F) and Asian bellwether closes (2330.TW, 8035.T) rather than chasing fading momentum. When high-beta products like SOXL experience sharp intraday reversals, prioritize recent momentum and technical confirmation over forced mean-reversion assumptions.",
+  "news_rules": "Avoid over-interpreting multi-day sell-offs as permanent capitulation when order books remain robust; weigh actual earnings and verified bookings over broad sector panic. Do not let backward-looking narrative summaries override hard supply chain data, and pay immediate attention to negative guidance shockers from bellwethers like Intel.",
+  "sentiment_rules": "Strictly align directional bets with immediate overnight futures (NQ=F) and Asian bellwether closes (2330.TW, 8035.T) rather than chasing fading momentum. When high-beta products like SOXL experience sharp intraday reversals or sector shocks, strictly adhere to technical momentum and breadth indicators (^SOX) rather than forcing mean-reversion.",
   "calibration": {
     "SOXL": {
       "width_multiplier": 1.45,
-      "llm_shift_cap": 0.5
+      "llm_shift_cap": 0.4
     },
     "SOXS": {
       "width_multiplier": 1.4,
@@ -137,6 +138,15 @@
       },
       "measure": "direction_rate",
       "note": "Raised llm_shift_cap slightly to prevent timid directional calls during high-conviction momentum shifts and updated news queries/focus to prioritize equipment maker earnings and concrete supply chain bookings over stale macro fears."
+    },
+    {
+      "version": 12,
+      "date": "2026-11-02T18:00-05:00",
+      "accuracy_before": {
+        "SOXL": 0.55
+      },
+      "measure": "direction_rate",
+      "note": "Added Intel to tickers and queries to capture sector-wide shockwaves, and slightly lowered llm_shift_cap to prevent over-aggressive directional guessing during high volatility regimes."
     }
   ]
 }
