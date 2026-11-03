@@ -1,6 +1,6 @@
 {
   "group": "bitcoin",
-  "version": 11,
+  "version": 12,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
     "bitcoin spot ETF net inflows outflows daily",
@@ -38,7 +38,7 @@
   "calibration": {
     "BTC": {
       "width_multiplier": 1.45,
-      "llm_shift_cap": 0.25
+      "llm_shift_cap": 0.2
     }
   },
   "changelog": [
@@ -129,6 +129,15 @@
       },
       "measure": "direction_rate",
       "note": "Added specific queries tracking exchange inflows and whale accumulation, included GBTC in news_tickers for a complete ETF flow picture, and refined news and sentiment rules to prevent premature bullish bottom-calling during heavy institutional outflow cycles."
+    },
+    {
+      "version": 12,
+      "date": "2026-11-03T18:00-05:00",
+      "accuracy_before": {
+        "BTC": 0.55
+      },
+      "measure": "direction_rate",
+      "note": "Lowered llm_shift_cap slightly to 0.2 to prevent over-adjusting based on misleading short-term bounces, and reinforced strict adherence to 12-hour trailing momentum during periods of heavy institutional outflows."
     }
   ]
 }
