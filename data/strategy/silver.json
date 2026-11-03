@@ -1,13 +1,13 @@
 {
   "group": "silver",
-  "version": 13,
+  "version": 14,
   "seed_hash": "d4efc01e46",
   "news_queries": [
     "silver price trend",
     "comex silver inventory",
-    "silver futures momentum",
-    "silver short squeeze",
-    "silver bottom bounce reversal"
+    "silver short squeeze bounce",
+    "silver oversold mean reversion",
+    "silver industrial demand"
   ],
   "news_tickers": [
     "PAAS",
@@ -35,7 +35,7 @@
   "calibration": {
     "AGQ": {
       "width_multiplier": 1.0,
-      "llm_shift_cap": 0.5
+      "llm_shift_cap": 0.3
     }
   },
   "changelog": [
@@ -147,6 +147,15 @@
       },
       "measure": "direction_rate",
       "note": "Added a query targeting reversal bounces and updated the guidance to prevent chasing extreme downside momentum after multi-day liquidation washouts, raising the llm_shift_cap slightly to allow stronger reversal calls."
+    },
+    {
+      "version": 14,
+      "date": "2026-11-03T06:00-05:00",
+      "accuracy_before": {
+        "AGQ": 0.3
+      },
+      "measure": "direction_rate",
+      "note": "Lowered llm_shift_cap to 0.3 to reduce overconfident directional swings during choppy sessions and added explicit short-squeeze and mean-reversion query terms to catch sharp upside bounces."
     }
   ]
 }
