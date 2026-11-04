@@ -1,13 +1,13 @@
 {
   "group": "silver",
-  "version": 14,
+  "version": 15,
   "seed_hash": "d4efc01e46",
   "news_queries": [
     "silver price trend",
     "comex silver inventory",
-    "silver short squeeze bounce",
     "silver oversold mean reversion",
-    "silver industrial demand"
+    "silver industrial demand",
+    "silver short covering bounce"
   ],
   "news_tickers": [
     "PAAS",
@@ -26,16 +26,16 @@
     "CL=F"
   ],
   "news_focus": [
-    "Account for extreme oversold bounce potentials and violent mean-reversion rallies following steep 72-hour liquidations in leveraged silver ETFs.",
+    "Account for extreme oversold bounce potentials and violent mean-reversion rallies following steep liquidations in leveraged silver ETFs.",
     "Avoid blindly extrapolating ongoing downward momentum when silver reaches multi-month technical supports or oversold RSI levels.",
     "Integrate copper (HG=F) and gold (GC=F) correlation checks to catch early stabilization before a leveraged reversal takes hold."
   ],
   "news_rules": "Silver is prone to sharp, violent snap-back rallies after heavy liquidation cascades. When 12-hour or 72-hour drops become excessive, do not project continuous downside without factoring in aggressive short-covering and technical bounces.",
-  "sentiment_rules": "Beware of persistent lagging bearish sentiment that chases the market after major washouts. Balance momentum signals with mean-reversion awareness when sentiment scores hit extreme negative thresholds.",
+  "sentiment_rules": "Beware of persistent lagging bearish sentiment that chases the market after major washouts. Balance momentum signals with mean-reversion awareness when sentiment scores hit extreme negative thresholds, and respect sharp snap-back potential.",
   "calibration": {
     "AGQ": {
       "width_multiplier": 1.0,
-      "llm_shift_cap": 0.3
+      "llm_shift_cap": 0.4
     }
   },
   "changelog": [
@@ -156,6 +156,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered llm_shift_cap to 0.3 to reduce overconfident directional swings during choppy sessions and added explicit short-squeeze and mean-reversion query terms to catch sharp upside bounces."
+    },
+    {
+      "version": 15,
+      "date": "2026-11-04T18:00-05:00",
+      "accuracy_before": {
+        "AGQ": 0.35
+      },
+      "measure": "direction_rate",
+      "note": "Increased the llm_shift_cap to 0.4 to allow the model to fully capitalize on violent mean-reversion and oversold bounces rather than being too timid on reversals."
     }
   ]
 }

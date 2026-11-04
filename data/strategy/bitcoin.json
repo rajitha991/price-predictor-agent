@@ -1,6 +1,6 @@
 {
   "group": "bitcoin",
-  "version": 12,
+  "version": 13,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
     "bitcoin spot ETF net inflows outflows daily",
@@ -31,14 +31,14 @@
     "heavy institutional ETF outflows versus accumulation by corporate treasuries and whales",
     "liquidation cascades clearing leverage and their immediate follow-through direction",
     "correlation with equity futures (NQ=F, ES=F) and macro risk-off triggers during thin liquidity periods",
-    "distinguishing between temporary support holding and sustained selling pressure near key psychological levels like $80k"
+    "distinguishing between temporary support holding and sustained selling pressure near key psychological levels"
   ],
-  "news_rules": "Do not treat massive multi-day ETF outflows or exchange inflows as noise; when institutional capital is actively withdrawing, respect the downward drift and avoid premature bottom-calling. Conversely, recognize that short-term bounces from key support can fail rapidly if macro equity pressure persists.",
-  "sentiment_rules": "Heavily weigh the 12-hour trailing momentum of BTC-USD and BTC=F. If recent spot and futures returns are negative alongside heavy ETF outflows, align the sentiment score with the prevailing downward vector rather than hoping for a mean-reversion bounce.",
+  "news_rules": "Avoid over-extrapolating multi-day panic or stale exchange hack news when spot prices have already absorbed the shock and begun a mean-reversion bounce. Recognize when heavy selling has exhausted itself and short-term oversold conditions trigger upward momentum.",
+  "sentiment_rules": "Do not blindly follow trailing negative momentum if key support levels hold and short-term 12-hour indicators signal an oversold bounce. Balance the prevailing macro trend with immediate micro-reversion signals.",
   "calibration": {
     "BTC": {
       "width_multiplier": 1.45,
-      "llm_shift_cap": 0.2
+      "llm_shift_cap": 0.25
     }
   },
   "changelog": [
@@ -138,6 +138,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered llm_shift_cap slightly to 0.2 to prevent over-adjusting based on misleading short-term bounces, and reinforced strict adherence to 12-hour trailing momentum during periods of heavy institutional outflows."
+    },
+    {
+      "version": 13,
+      "date": "2026-11-04T18:00-05:00",
+      "accuracy_before": {
+        "BTC": 0.55
+      },
+      "measure": "direction_rate",
+      "note": "Adjusted rules to prevent over-indexing on stale bearish news and trailing momentum when markets reach oversold support levels, allowing for more responsive mean-reversion detection."
     }
   ]
 }

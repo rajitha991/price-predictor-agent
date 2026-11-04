@@ -1,26 +1,26 @@
 {
   "group": "semiconductors",
-  "version": 13,
+  "version": 14,
   "seed_hash": "3d29b6c4bf",
   "news_queries": [
+    "semiconductor earnings guidance surprise today",
+    "Nvidia AMD TSMC AI chip demand updates",
+    "FOMC interest rate yields semiconductor impact",
     "semiconductor export controls tariffs China updates",
-    "Nvidia OR AMD OR TSMC supply chain fab orders",
-    "AI data center server demand orders shipments",
-    "ASML lithography equipment orders shipments",
-    "Intel guidance fab restructuring Q4",
-    "Samsung SK Hynix memory earnings pricing"
+    "ASML Lam Research chip equipment bookings",
+    "Micron SK Hynix memory spot prices"
   ],
   "news_tickers": [
     "NVDA",
     "TSM",
-    "AVGO",
     "AMD",
+    "AVGO",
     "ASML",
     "MU",
     "AMAT",
     "LRCX",
     "INTC",
-    "MRVL"
+    "QCOM"
   ],
   "market_indicators": [
     "NQ=F",
@@ -31,23 +31,24 @@
     "2330.TW",
     "8035.T",
     "^TNX",
-    "DX-Y.NYB"
+    "DX-Y.NYB",
+    "ARM"
   ],
   "news_focus": [
-    "real-time fab utilization rates, actual equipment bookings, and verifiable delivery schedules over stale macroeconomic commentary",
-    "immediate geopolitical trade restriction updates or export licensing changes impacting high-end AI chips",
-    "concrete corporate earnings guidance, restructuring plans, and capital expenditure revisions from key makers like Intel, Lam Research, ASML, and memory leaders"
+    "breaking quarterly earnings surprises, forward EPS/revenue guide cuts, and hyperscaler capex revisions over stale narrative summaries",
+    "macroeconomic catalyst shocks such as FOMC rate decisions, PCE inflation prints, and sudden Treasury yield (^TNX) spikes",
+    "fresh trade restriction enforcement and actual packaging bottlenecks or supply disruptions over multi-day repeated headlines"
   ],
-  "news_rules": "Avoid over-interpreting multi-day sell-offs or panic dips as permanent capitulation when order books and memory pricing remain robust; weigh actual earnings and verified bookings over broad sector panic. Do not let backward-looking narrative summaries override hard supply chain data, and pay immediate attention to negative guidance shockers or positive memory pricing spikes.",
-  "sentiment_rules": "Strictly align directional bets with immediate overnight futures (NQ=F) and Asian bellwether closes (2330.TW, 8035.T) rather than chasing fading momentum. When high-beta products like SOXL experience sharp intraday reversals or sector shocks, strictly adhere to technical momentum and breadth indicators (^SOX) combined with VIX direction rather than forcing mean-reversion.",
+  "news_rules": "Do not treat single-company guidance shocks (e.g. Intel) as an indefinite multi-day drag once the news is older than 24-48 hours; distinguish between idiosyncratic legacy fab issues and broad AI compute demand. In the 12 hours surrounding high-impact macro announcements (FOMC, PCE), heavily discount idiosyncratic company bullishness if broader liquidity conditions turn risk-off.",
+  "sentiment_rules": "Beware of chasing momentum after 2-3 consecutive sessions of deep declines (SOX down >7-8%); heavily oversold high-beta instruments like SOXL routinely stage violent 3-5% relief bounces regardless of lingering negative news headlines. When 12-hour NQ=F and SMH show stabilization or divergence against multi-day negative trends, default to mean-reversion rather than projecting ongoing capitulation.",
   "calibration": {
     "SOXL": {
       "width_multiplier": 1.45,
-      "llm_shift_cap": 0.5
+      "llm_shift_cap": 0.4
     },
     "SOXS": {
       "width_multiplier": 1.4,
-      "llm_shift_cap": 0.4
+      "llm_shift_cap": 0.35
     }
   },
   "changelog": [
@@ -156,6 +157,15 @@
       },
       "measure": "direction_rate",
       "note": "Added a targeted memory search query to capture SK Hynix/Samsung earnings dynamics and slightly raised the llm_shift_cap for SOXL to prevent overly timid directional calls during high-momentum moves."
+    },
+    {
+      "version": 14,
+      "date": "2026-11-04T18:00-05:00",
+      "accuracy_before": {
+        "SOXL": 0.45
+      },
+      "measure": "direction_rate",
+      "note": "Replaced stale lagging news queries with searches targeting intraday earnings reactions, Fed macro shocks, and premarket chip movers. Updated sentiment rules to stop chasing multi-day selloffs into sharp technical bounces (curbing excessive trend continuation after deep drawdowns) and slightly tightened llm_shift_cap to limit overconfident directional whipsaws."
     }
   ]
 }

@@ -1,13 +1,13 @@
 {
   "group": "crude_oil",
-  "version": 15,
+  "version": 16,
   "seed_hash": "51a25b344f",
   "news_queries": [
-    "crude oil inventory API EIA draw build actual",
-    "crude oil profit taking mean reversion selloff",
-    "OPEC output quota compliance actual barrels",
-    "WTI Brent crude physical demand crack spreads",
-    "Middle East oil tanker Strait of Hormuz impact"
+    "crude oil inventory API EIA actual draw build",
+    "crude oil geopolitical deescalation peace talks",
+    "OPEC actual production compliance barrels",
+    "product crack spreads refinery margins demand",
+    "WTI Brent prompt spreads backwardation contango"
   ],
   "news_tickers": [
     "XOM",
@@ -32,17 +32,17 @@
     "NG=F"
   ],
   "news_focus": [
-    "Prioritizing concrete physical inventory prints and actual supply disruptions over recurring, priced-in geopolitical headline noise",
-    "Detecting profit-taking exhaustion and mean-reversion pullbacks when bullish headlines fail to generate follow-through or prices become overextended",
-    "Monitoring product crack spreads and refinery margins as leading indicators of actual physical demand versus speculative noise",
-    "Assessing broader macro crosscurrents including USD strength, equity market sentiment, and prompt spread structures"
+    "Prioritizing actual physical inventory prints and confirmed supply disruptions over recurring, priced-in geopolitical headline noise",
+    "Aggressively fading overextended rallies driven by geopolitical fears when diplomatic deescalation or peace talks emerge",
+    "Monitoring product crack spreads and prompt spread structures as true leading indicators of physical tightness versus speculative noise",
+    "Assessing broader macro crosscurrents including USD strength and inventory surprises to catch sharp mean-reversion pullbacks"
   ],
-  "news_rules": "Strictly discount recurring geopolitical threats and unverified headline noise once priced in. Heavily weight concrete inventory surprises, actual supply flows, and profit-taking exhaustion when rallies stall. When bullish geopolitical catalysts fail to spark follow-through, aggressively fade the move and favor mean-reversion pullbacks.",
-  "sentiment_rules": "Respect mean-reversion exhaustion following multi-day rallies or sharp geopolitical spikes. When momentum stalls despite bullish headlines, fade the gap and favor consolidation or sharp pullbacks. Avoid chasing overextended upside momentum in crude oil.",
+  "news_rules": "Heavily discount recurring Middle East headline noise and unverified threats that quickly get priced in or reversed by diplomatic talks. When geopolitical spikes fail to generate follow-through or peace talks materialize, actively fade the risk premium and pivot to mean-reversion short/long positions based on inventory and prompt spreads.",
+  "sentiment_rules": "Respect mean-reversion exhaustion following multi-day spikes driven by geopolitical headlines. When momentum stalls or diplomatic deescalation occurs, fade the gap aggressively. Avoid chasing overextended upside momentum in crude oil when sentiment is artificially inflated by temporary fear premiums.",
   "calibration": {
     "USO": {
       "width_multiplier": 1.25,
-      "llm_shift_cap": 0.2
+      "llm_shift_cap": 0.35
     }
   },
   "changelog": [
@@ -174,6 +174,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered llm_shift_cap to 0.15 to reduce sensitivity to false-positive geopolitical headlines and updated rules to aggressively fade overextended rallies that fail to generate follow-through."
+    },
+    {
+      "version": 16,
+      "date": "2026-11-04T18:00-05:00",
+      "accuracy_before": {
+        "USO": 0.4
+      },
+      "measure": "direction_rate",
+      "note": "Adjusted news focus and sentiment rules to aggressively penalize chasing unverified geopolitical risk premiums that frequently reverse on peace talks, raising the llm_shift_cap slightly to allow more decisive direction shifts when momentum breaks."
     }
   ]
 }

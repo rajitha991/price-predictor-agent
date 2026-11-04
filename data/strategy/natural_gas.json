@@ -1,6 +1,6 @@
 {
   "group": "natural_gas",
-  "version": 20,
+  "version": 21,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "Henry Hub natural gas weather model GFS ECMWF",
@@ -8,7 +8,7 @@
     "EIA natural gas storage report injection withdrawal",
     "US lower 48 dry gas production daily Bcf",
     "LNG feedgas flows Sabine Pass Freeport Corpus Christi",
-    "prompt month natural gas contract roll Henry Hub"
+    "natural gas short covering market positioning"
   ],
   "news_tickers": [
     "EQT",
@@ -28,15 +28,15 @@
   "news_focus": [
     "Short-term NOAA and 15-day GFS/ECMWF weather model changes and degree day shifts",
     "US Lower-48 dry gas production levels versus LNG export feedgas intake",
-    "EIA weekly storage surprises and contract roll/expiration calendar effects",
-    "Recognizing sharp multi-day continuation versus exhaustion bounces during shoulder months"
+    "EIA weekly storage surprises and prompt contract pricing dynamics",
+    "Recognizing sharp multi-day continuation versus violent short-covering bounces during oversold conditions"
   ],
-  "news_rules": "STRICT ENFORCEMENT: Never turn bullish or bearish purely based on European TTF, Middle East geopolitics, or crude oil rallies. In shoulder season without verified cold forecasts or surging LNG feedgas, persistent fundamental downtrends frequently grind lower; however, be mindful of excessive short positioning leading to sharp short-covering bounces. Ignore equity M&A noise (like EQT/RRC), which does not move physical prompt Henry Hub prices.",
-  "sentiment_rules": "Avoid assuming continuous straight-line drops; after heavy multi-day liquidations (e.g., BOIL down over consecutive sessions), recognize that market positioning can trigger sharp, violent short-covering rallies even in the absence of major weather catalysts. Pay close attention to contract roll spreads and oversold technical conditions that frequently cause sharp counter-trend bounces.",
+  "news_rules": "STRICT ENFORCEMENT: Never turn bullish or bearish purely based on European TTF, Middle East geopolitics, or crude oil rallies. In shoulder season without verified cold forecasts or surging LNG feedgas, persistent fundamental downtrends frequently grind lower; however, constantly respect market positioning and oversold extremes which trigger violent short-covering rallies contrary to prevailing fundamental bias. Ignore equity M&A noise (like EQT/RRC), which does not move physical prompt Henry Hub prices.",
+  "sentiment_rules": "Avoid assuming continuous straight-line drops; after heavy multi-day liquidations (e.g., BOIL down over consecutive sessions), heavily weigh market positioning and potential short-covering. When BOIL experiences extended declines, lean into mean-reversion and counter-trend bounce signals rather than chasing extended downside momentum.",
   "calibration": {
     "BOIL": {
       "width_multiplier": 1.9,
-      "llm_shift_cap": 0.35
+      "llm_shift_cap": 0.45
     }
   },
   "changelog": [
@@ -205,6 +205,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap for BOIL to 0.35 to allow the model to capture violent short-covering bounces following multi-day liquidations, and adjusted sentiment rules to respect oversold rebound potential during shoulder season."
+    },
+    {
+      "version": 21,
+      "date": "2026-11-04T18:00-05:00",
+      "accuracy_before": {
+        "BOIL": 0.35
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to allow the model to better capture sharp short-covering bounces following multi-day liquidations, and added a specific query and rule focus on market positioning to prevent persistent short bias during oversold bounces."
     }
   ]
 }
