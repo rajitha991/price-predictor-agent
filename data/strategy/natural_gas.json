@@ -1,42 +1,46 @@
 {
   "group": "natural_gas",
-  "version": 21,
+  "version": 22,
   "seed_hash": "cea4cadc36",
   "news_queries": [
-    "Henry Hub natural gas weather model GFS ECMWF",
-    "NOAA 6-10 8-14 day weather outlook natural gas",
+    "natural gas short covering market positioning",
+    "Henry Hub natural gas prompt futures technical analysis",
     "EIA natural gas storage report injection withdrawal",
-    "US lower 48 dry gas production daily Bcf",
+    "US Lower 48 natural gas production daily Bcf",
     "LNG feedgas flows Sabine Pass Freeport Corpus Christi",
-    "natural gas short covering market positioning"
+    "natural gas market sentiment oversold"
   ],
   "news_tickers": [
     "EQT",
     "LNG",
     "AR",
     "CHK",
-    "RRC"
+    "RRC",
+    "SWN",
+    "CTRA"
   ],
   "market_indicators": [
     "NG=F",
     "UNG",
     "KOLD",
+    "BOIL",
     "CL=F",
     "DX-Y.NYB",
-    "^VIX"
+    "^VIX",
+    "10Y-2Y"
   ],
   "news_focus": [
-    "Short-term NOAA and 15-day GFS/ECMWF weather model changes and degree day shifts",
-    "US Lower-48 dry gas production levels versus LNG export feedgas intake",
-    "EIA weekly storage surprises and prompt contract pricing dynamics",
-    "Recognizing sharp multi-day continuation versus violent short-covering bounces during oversold conditions"
+    "Prioritize technical positioning (oversold/overbought) over fundamental news during shoulder season.",
+    "Identify 'short-covering' triggers: look for 3+ days of consecutive declines followed by minor intraday stabilization.",
+    "Monitor LNG feedgas flows as a binary indicator for demand support.",
+    "Ignore equity-specific M&A news; focus exclusively on prompt Henry Hub price action."
   ],
-  "news_rules": "STRICT ENFORCEMENT: Never turn bullish or bearish purely based on European TTF, Middle East geopolitics, or crude oil rallies. In shoulder season without verified cold forecasts or surging LNG feedgas, persistent fundamental downtrends frequently grind lower; however, constantly respect market positioning and oversold extremes which trigger violent short-covering rallies contrary to prevailing fundamental bias. Ignore equity M&A noise (like EQT/RRC), which does not move physical prompt Henry Hub prices.",
-  "sentiment_rules": "Avoid assuming continuous straight-line drops; after heavy multi-day liquidations (e.g., BOIL down over consecutive sessions), heavily weigh market positioning and potential short-covering. When BOIL experiences extended declines, lean into mean-reversion and counter-trend bounce signals rather than chasing extended downside momentum.",
+  "news_rules": "STRICT ENFORCEMENT: Do not assume a fundamental downtrend continues indefinitely. If BOIL has declined for 3+ consecutive sessions, the probability of a violent short-covering bounce increases significantly, regardless of 'mild' weather forecasts. Ignore European TTF and geopolitical noise. If the market is oversold, prioritize mean-reversion signals over fundamental bearishness.",
+  "sentiment_rules": "Avoid 'fundamental bias' traps. If the market has been selling off for days, the news is already priced in. Look for signs of technical exhaustion (e.g., KOLD stalling, BOIL volume spikes). When in doubt, lean into the counter-trend if the asset is at a multi-day low, as shoulder season often sees sharp, news-less reversals.",
   "calibration": {
     "BOIL": {
       "width_multiplier": 1.9,
-      "llm_shift_cap": 0.45
+      "llm_shift_cap": 0.65
     }
   },
   "changelog": [
@@ -214,6 +218,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap to allow the model to better capture sharp short-covering bounces following multi-day liquidations, and added a specific query and rule focus on market positioning to prevent persistent short bias during oversold bounces."
+    },
+    {
+      "version": 22,
+      "date": "2026-11-05T18:00-05:00",
+      "accuracy_before": {
+        "BOIL": 0.25
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to allow the model to more aggressively pivot against the fundamental trend when technical indicators suggest short-covering. Added specific technical indicators and rules to force the model to prioritize multi-day oversold conditions over stale fundamental news."
     }
   ]
 }

@@ -1,14 +1,14 @@
 {
   "group": "semiconductors",
-  "version": 14,
+  "version": 15,
   "seed_hash": "3d29b6c4bf",
   "news_queries": [
-    "semiconductor earnings guidance surprise today",
-    "Nvidia AMD TSMC AI chip demand updates",
-    "FOMC interest rate yields semiconductor impact",
-    "semiconductor export controls tariffs China updates",
-    "ASML Lam Research chip equipment bookings",
-    "Micron SK Hynix memory spot prices"
+    "semiconductor sector mean reversion signals",
+    "SOX index oversold technical analysis",
+    "semiconductor supply chain inventory levels",
+    "Nvidia AMD TSMC AI capex outlook",
+    "semiconductor ETF SOXL sentiment analysis",
+    "FOMC Treasury yield impact on high-beta tech"
   ],
   "news_tickers": [
     "NVDA",
@@ -32,23 +32,24 @@
     "8035.T",
     "^TNX",
     "DX-Y.NYB",
-    "ARM"
+    "SOXL",
+    "SOXS"
   ],
   "news_focus": [
-    "breaking quarterly earnings surprises, forward EPS/revenue guide cuts, and hyperscaler capex revisions over stale narrative summaries",
-    "macroeconomic catalyst shocks such as FOMC rate decisions, PCE inflation prints, and sudden Treasury yield (^TNX) spikes",
-    "fresh trade restriction enforcement and actual packaging bottlenecks or supply disruptions over multi-day repeated headlines"
+    "prioritize 'rate of change' in news over absolute sentiment; identify if a negative headline is already reflected in a 5%+ drop in SOX over 48 hours.",
+    "distinguish between 'structural' AI demand (TSMC/Nvidia) and 'idiosyncratic' legacy failures (Intel/PC-centric).",
+    "monitor for 'capitulation' signals: when news is uniformly negative but price action shows lower-lows failing to break support."
   ],
-  "news_rules": "Do not treat single-company guidance shocks (e.g. Intel) as an indefinite multi-day drag once the news is older than 24-48 hours; distinguish between idiosyncratic legacy fab issues and broad AI compute demand. In the 12 hours surrounding high-impact macro announcements (FOMC, PCE), heavily discount idiosyncratic company bullishness if broader liquidity conditions turn risk-off.",
-  "sentiment_rules": "Beware of chasing momentum after 2-3 consecutive sessions of deep declines (SOX down >7-8%); heavily oversold high-beta instruments like SOXL routinely stage violent 3-5% relief bounces regardless of lingering negative news headlines. When 12-hour NQ=F and SMH show stabilization or divergence against multi-day negative trends, default to mean-reversion rather than projecting ongoing capitulation.",
+  "news_rules": "Ignore news that is >48 hours old; if the market has already dropped >5% in response to a specific company's guidance (e.g., Intel), treat the news as 'priced in' and pivot to mean-reversion analysis. If news is negative but the SOX index is holding support levels, prioritize the technical support over the headline.",
+  "sentiment_rules": "Implement a strict 'Mean Reversion Trigger': If SOXL has dropped >7% in 48 hours, default to a bullish bias regardless of negative headlines unless a new, high-impact macro shock (e.g., surprise rate hike) occurs. If NQ=F and SMH show divergence (e.g., futures up, SOXL down), favor the futures/SMH direction as the leading indicator.",
   "calibration": {
     "SOXL": {
       "width_multiplier": 1.45,
-      "llm_shift_cap": 0.4
+      "llm_shift_cap": 0.55
     },
     "SOXS": {
       "width_multiplier": 1.4,
-      "llm_shift_cap": 0.35
+      "llm_shift_cap": 0.45
     }
   },
   "changelog": [
@@ -166,6 +167,15 @@
       },
       "measure": "direction_rate",
       "note": "Replaced stale lagging news queries with searches targeting intraday earnings reactions, Fed macro shocks, and premarket chip movers. Updated sentiment rules to stop chasing multi-day selloffs into sharp technical bounces (curbing excessive trend continuation after deep drawdowns) and slightly tightened llm_shift_cap to limit overconfident directional whipsaws."
+    },
+    {
+      "version": 15,
+      "date": "2026-11-05T18:00-05:00",
+      "accuracy_before": {
+        "SOXL": 0.45
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to allow the model to more aggressively pivot against stale negative trends. Added explicit mean-reversion rules to prevent the model from 'chasing' capitulation after significant sector sell-offs."
     }
   ]
 }

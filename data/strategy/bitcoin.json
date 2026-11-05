@@ -1,19 +1,23 @@
 {
   "group": "bitcoin",
-  "version": 13,
+  "version": 14,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
     "bitcoin spot ETF net inflows outflows daily",
     "bitcoin liquidations long short open interest",
     "bitcoin Coinbase premium whale accumulation",
-    "crypto market sentiment fear and greed macro"
+    "crypto market sentiment fear and greed macro",
+    "bitcoin funding rates perpetual futures",
+    "bitcoin technical support resistance levels"
   ],
   "news_tickers": [
     "IBIT",
     "FBTC",
     "GBTC",
     "MSTR",
-    "COIN"
+    "COIN",
+    "HOOD",
+    "MARA"
   ],
   "market_indicators": [
     "BTC-USD",
@@ -25,20 +29,22 @@
     "ES=F",
     "^VIX",
     "DX-Y.NYB",
-    "^TNX"
+    "^TNX",
+    "GC=F",
+    "SI=F"
   ],
   "news_focus": [
-    "heavy institutional ETF outflows versus accumulation by corporate treasuries and whales",
-    "liquidation cascades clearing leverage and their immediate follow-through direction",
-    "correlation with equity futures (NQ=F, ES=F) and macro risk-off triggers during thin liquidity periods",
-    "distinguishing between temporary support holding and sustained selling pressure near key psychological levels"
+    "identifying exhaustion in liquidation cascades versus sustained trend-following selling",
+    "divergence between spot ETF flows and perpetual futures funding rates",
+    "correlation with gold (GC=F) and silver (SI=F) as alternative safe-havens during crypto volatility",
+    "detecting mean-reversion signals when price hits psychological support despite negative headlines"
   ],
-  "news_rules": "Avoid over-extrapolating multi-day panic or stale exchange hack news when spot prices have already absorbed the shock and begun a mean-reversion bounce. Recognize when heavy selling has exhausted itself and short-term oversold conditions trigger upward momentum.",
-  "sentiment_rules": "Do not blindly follow trailing negative momentum if key support levels hold and short-term 12-hour indicators signal an oversold bounce. Balance the prevailing macro trend with immediate micro-reversion signals.",
+  "news_rules": "Prioritize real-time funding rate data and liquidation volume over stale news headlines. If price holds support despite negative news, assume the news is priced in and favor a mean-reversion bounce. Ignore 'hack' news older than 12 hours unless it triggers a sustained liquidation cascade.",
+  "sentiment_rules": "Do not chase momentum if the 12-hour RSI or funding rates suggest an oversold condition. If sentiment is 'Fear' but price is stable or rising, prioritize the price action over the sentiment score. Treat equity futures (NQ=F) as a lead indicator for risk-on/off, but prioritize crypto-native funding rates for direction.",
   "calibration": {
     "BTC": {
       "width_multiplier": 1.45,
-      "llm_shift_cap": 0.25
+      "llm_shift_cap": 0.45
     }
   },
   "changelog": [
@@ -147,6 +153,15 @@
       },
       "measure": "direction_rate",
       "note": "Adjusted rules to prevent over-indexing on stale bearish news and trailing momentum when markets reach oversold support levels, allowing for more responsive mean-reversion detection."
+    },
+    {
+      "version": 14,
+      "date": "2026-11-05T18:00-05:00",
+      "accuracy_before": {
+        "BTC": 0.45
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to allow for stronger contrarian calls when technicals diverge from news. Added funding rates and precious metals to indicators to better capture liquidity shifts and safe-haven rotation."
     }
   ]
 }

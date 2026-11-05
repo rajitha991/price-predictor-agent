@@ -1,19 +1,23 @@
 {
   "group": "silver",
-  "version": 15,
+  "version": 16,
   "seed_hash": "d4efc01e46",
   "news_queries": [
-    "silver price trend",
-    "comex silver inventory",
-    "silver oversold mean reversion",
-    "silver industrial demand",
-    "silver short covering bounce"
+    "silver futures technical analysis",
+    "silver market sentiment",
+    "silver industrial demand outlook",
+    "COMEX silver warehouse stocks",
+    "silver short covering vs liquidation",
+    "precious metals macro drivers"
   ],
   "news_tickers": [
+    "AGQ",
+    "SLV",
     "PAAS",
     "WPM",
     "HL",
-    "AGQ"
+    "CDE",
+    "FCX"
   ],
   "market_indicators": [
     "SI=F",
@@ -23,19 +27,22 @@
     "^TNX",
     "^VIX",
     "ES=F",
-    "CL=F"
+    "CL=F",
+    "US10Y",
+    "DXY"
   ],
   "news_focus": [
-    "Account for extreme oversold bounce potentials and violent mean-reversion rallies following steep liquidations in leveraged silver ETFs.",
-    "Avoid blindly extrapolating ongoing downward momentum when silver reaches multi-month technical supports or oversold RSI levels.",
-    "Integrate copper (HG=F) and gold (GC=F) correlation checks to catch early stabilization before a leveraged reversal takes hold."
+    "Prioritize identifying 'exhaustion' signals in 12-hour momentum over continuing trends.",
+    "Monitor the relationship between Silver (SI=F) and Copper (HG=F) as a leading indicator for industrial demand shifts.",
+    "Detect divergence: If Silver price drops but Gold (GC=F) or Mining stocks (PAAS, WPM) hold steady, favor a mean-reversion long.",
+    "Ignore 'standard' mining updates; focus exclusively on liquidity events, margin calls, and technical support/resistance breaks."
   ],
-  "news_rules": "Silver is prone to sharp, violent snap-back rallies after heavy liquidation cascades. When 12-hour or 72-hour drops become excessive, do not project continuous downside without factoring in aggressive short-covering and technical bounces.",
-  "sentiment_rules": "Beware of persistent lagging bearish sentiment that chases the market after major washouts. Balance momentum signals with mean-reversion awareness when sentiment scores hit extreme negative thresholds, and respect sharp snap-back potential.",
+  "news_rules": "Silver is a high-beta, sentiment-driven asset. When 12-hour moves exceed 2.5%, assume the move is overextended. Do not project further movement in the same direction unless volume/macro data confirms a breakout. If sentiment is 'extremely bearish' after a 3-day drop, prioritize a reversal long over trend-following.",
+  "sentiment_rules": "Sentiment often lags in silver. If news is overwhelmingly negative but price is holding support, prioritize the price action (mean reversion) over the news narrative. Treat the VIX as a contrarian indicator for silver: a spiking VIX often signals a bottoming process for precious metals due to forced liquidation exhaustion.",
   "calibration": {
     "AGQ": {
-      "width_multiplier": 1.0,
-      "llm_shift_cap": 0.4
+      "width_multiplier": 1.2,
+      "llm_shift_cap": 0.6
     }
   },
   "changelog": [
@@ -165,6 +172,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased the llm_shift_cap to 0.4 to allow the model to fully capitalize on violent mean-reversion and oversold bounces rather than being too timid on reversals."
+    },
+    {
+      "version": 16,
+      "date": "2026-11-05T18:00-05:00",
+      "accuracy_before": {
+        "AGQ": 0.35
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to allow for more aggressive contrarian calls, as the model was too timid to predict reversals. Added specific rules to prioritize price action over lagging sentiment and to use Gold/Copper divergence as a leading indicator for silver pivots."
     }
   ]
 }
