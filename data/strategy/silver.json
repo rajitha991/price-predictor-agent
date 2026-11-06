@@ -1,6 +1,6 @@
 {
   "group": "silver",
-  "version": 16,
+  "version": 17,
   "seed_hash": "d4efc01e46",
   "news_queries": [
     "silver futures technical analysis",
@@ -27,22 +27,20 @@
     "^TNX",
     "^VIX",
     "ES=F",
-    "CL=F",
-    "US10Y",
-    "DXY"
+    "CL=F"
   ],
   "news_focus": [
-    "Prioritize identifying 'exhaustion' signals in 12-hour momentum over continuing trends.",
+    "Prioritize identifying 'exhaustion' signals in 12-hour momentum over continuing trends, specifically preventing chasing extended moves in leveraged ETFs.",
     "Monitor the relationship between Silver (SI=F) and Copper (HG=F) as a leading indicator for industrial demand shifts.",
     "Detect divergence: If Silver price drops but Gold (GC=F) or Mining stocks (PAAS, WPM) hold steady, favor a mean-reversion long.",
     "Ignore 'standard' mining updates; focus exclusively on liquidity events, margin calls, and technical support/resistance breaks."
   ],
-  "news_rules": "Silver is a high-beta, sentiment-driven asset. When 12-hour moves exceed 2.5%, assume the move is overextended. Do not project further movement in the same direction unless volume/macro data confirms a breakout. If sentiment is 'extremely bearish' after a 3-day drop, prioritize a reversal long over trend-following.",
-  "sentiment_rules": "Sentiment often lags in silver. If news is overwhelmingly negative but price is holding support, prioritize the price action (mean reversion) over the news narrative. Treat the VIX as a contrarian indicator for silver: a spiking VIX often signals a bottoming process for precious metals due to forced liquidation exhaustion.",
+  "news_rules": "Silver is a high-beta, sentiment-driven asset. When 12-hour moves exceed 2.5%, assume the move is overextended and heavily prone to sharp mean-reversion, especially in 2x leveraged ETFs like AGQ. Do not project further movement in the same direction unless volume/macro data confirms a breakout. If sentiment is 'extremely bearish' after a multi-day drop, strictly prioritize a reversal long over trend-following.",
+  "sentiment_rules": "Sentiment often lags in silver. When news is overwhelmingly negative or panicked but price is holding key support or showing oversold divergence, strictly prioritize the price action (mean reversion) over the lagging news narrative. Treat the VIX as a contrarian exhaustion indicator: a spiking VIX often signals an imminent bottoming process for precious metals due to forced liquidation exhaustion.",
   "calibration": {
     "AGQ": {
       "width_multiplier": 1.2,
-      "llm_shift_cap": 0.6
+      "llm_shift_cap": 0.4
     }
   },
   "changelog": [
@@ -181,6 +179,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap to allow for more aggressive contrarian calls, as the model was too timid to predict reversals. Added specific rules to prioritize price action over lagging sentiment and to use Gold/Copper divergence as a leading indicator for silver pivots."
+    },
+    {
+      "version": 17,
+      "date": "2026-11-06T18:00-05:00",
+      "accuracy_before": {
+        "AGQ": 0.35
+      },
+      "measure": "direction_rate",
+      "note": "Lowered llm_shift_cap to 0.4 to reduce over-extrapolation on lagging sentiment swings and tightened market indicators, emphasizing contrarian mean-reversion after overextended 12-hour moves."
     }
   ]
 }

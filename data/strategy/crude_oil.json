@@ -1,25 +1,25 @@
 {
   "group": "crude_oil",
-  "version": 17,
+  "version": 18,
   "seed_hash": "51a25b344f",
   "news_queries": [
-    "crude oil EIA inventory report actual vs forecast",
-    "US crude oil production barrels per day",
-    "OPEC+ production quota compliance status",
-    "WTI Brent prompt spread backwardation contango",
-    "US refinery utilization rates crack spreads",
-    "crude oil geopolitical risk premium exhaustion"
+    "crude oil prompt spread backwardation contango",
+    "crude oil EIA inventory report forecast draw build",
+    "OPEC crude oil output export tanker tracking",
+    "WTI crude oil technical support resistance pivot",
+    "Middle East oil supply disruption reality confirmed",
+    "crude oil price technical bounce oversold overbought"
   ],
   "news_tickers": [
+    "USO",
+    "BNO",
+    "XLE",
     "XOM",
     "CVX",
     "OXY",
     "COP",
-    "SLB",
-    "MPC",
     "VLO",
-    "PXD",
-    "DVN",
+    "MPC",
     "EOG"
   ],
   "market_indicators": [
@@ -27,27 +27,27 @@
     "BZ=F",
     "RB=F",
     "HO=F",
-    "XLE",
     "DX-Y.NYB",
-    "NQ=F",
     "^VIX",
     "^TNX",
-    "NG=F",
+    "ES=F",
+    "NQ=F",
+    "XLE",
     "GC=F",
-    "SI=F"
+    "HYG"
   ],
   "news_focus": [
-    "Prioritize physical supply/demand data (EIA, refinery utilization) over geopolitical headlines.",
-    "Identify 'priced-in' geopolitical events by comparing price action to the magnitude of the news event.",
-    "Use prompt spreads (WTI/Brent) as the primary indicator of physical market tightness.",
-    "Monitor the US Dollar (DX-Y) and Treasury yields (^TNX) as the primary macro-drivers of oil price direction."
+    "Disregard sensational geopolitical headlines unless concrete pipeline, export terminal, or wellhead production outages are verified.",
+    "Contrast headlines with prompt spreads (CL=F vs BZ=F and RB/HO cracks): if crack spreads or prompt spreads do not widen, treat headline spikes as immediate sell/fade setups.",
+    "In weekend and overnight slots, heavily bias toward mean-reversion rather than continuation of late-session moves.",
+    "Explicitly identify oversold capitulation points (price down >5-7% in 48 hours) to forecast tactical relief bounces rather than chasing downward momentum."
   ],
-  "news_rules": "Ignore recurring, unverified Middle East threats unless they result in confirmed infrastructure damage or physical supply halts. If a geopolitical event occurs but prices fail to make a new high within 4 hours, assume the market has priced it in and pivot to a mean-reversion strategy. Treat all 'war premium' spikes as short-term opportunities to fade if the prompt spread does not widen simultaneously.",
-  "sentiment_rules": "Strictly enforce mean-reversion when RSI or price action indicates overextension following a headline-driven spike. If the news is 'bullish' but the price is failing to break resistance, prioritize the price action over the news. Avoid chasing momentum after 12+ hours of sustained gains; assume profit-taking is imminent.",
+  "news_rules": "Never project upward continuation above prior resistance (e.g. $102/bbl or previous highs) solely on recurring Middle East tensions. When headlines repeat previously known risks (Strait of Hormuz, Persian Gulf warnings), default to direction: DOWN if price is in upper half of multi-day range. If crude has plunged >3% over the prior 24 hours without fresh fundamental escalation, anticipate a technical dead-cat bounce and avoid negative predictions.",
+  "sentiment_rules": "Heavily weigh 12-hour momentum deceleration: if 12-hour price change flattens while 72-hour is strongly positive, the next move is DOWN (profit-taking). When sentiment indicators show extreme bearishness (-0.6 or lower) after a multi-day slide, reverse to a bullish bounce prediction. Prioritize refined products (RB=F, HO=F) direction over CL=F: if products lag CL=F gains, call DOWN.",
   "calibration": {
     "USO": {
-      "width_multiplier": 1.1,
-      "llm_shift_cap": 0.25
+      "width_multiplier": 1.15,
+      "llm_shift_cap": 0.22
     }
   },
   "changelog": [
@@ -197,6 +197,15 @@
       },
       "measure": "direction_rate",
       "note": "Reduced llm_shift_cap to prevent over-reaction to noisy headlines and added specific physical indicators (refinery utilization, prompt spreads) to ground the analysis in fundamentals rather than sentiment. The strategy now explicitly mandates fading geopolitical spikes that fail to show immediate follow-through."
+    },
+    {
+      "version": 18,
+      "date": "2026-11-06T18:00-05:00",
+      "accuracy_before": {
+        "USO": 0.4
+      },
+      "measure": "direction_rate",
+      "note": "Replaced lagging equity tickers with physical oil proxies (BNO, USO) and added leading crack spread/shipping indicators; updated rules to enforce aggressive fading of weekend/headline geopolitical spikes that fail to follow through during overnight sessions, preventing repeated buying at cycle tops and selling at oversold bounces."
     }
   ]
 }
