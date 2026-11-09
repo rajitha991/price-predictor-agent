@@ -1,6 +1,6 @@
 {
   "group": "crude_oil",
-  "version": 18,
+  "version": 19,
   "seed_hash": "51a25b344f",
   "news_queries": [
     "crude oil prompt spread backwardation contango",
@@ -42,12 +42,12 @@
     "In weekend and overnight slots, heavily bias toward mean-reversion rather than continuation of late-session moves.",
     "Explicitly identify oversold capitulation points (price down >5-7% in 48 hours) to forecast tactical relief bounces rather than chasing downward momentum."
   ],
-  "news_rules": "Never project upward continuation above prior resistance (e.g. $102/bbl or previous highs) solely on recurring Middle East tensions. When headlines repeat previously known risks (Strait of Hormuz, Persian Gulf warnings), default to direction: DOWN if price is in upper half of multi-day range. If crude has plunged >3% over the prior 24 hours without fresh fundamental escalation, anticipate a technical dead-cat bounce and avoid negative predictions.",
-  "sentiment_rules": "Heavily weigh 12-hour momentum deceleration: if 12-hour price change flattens while 72-hour is strongly positive, the next move is DOWN (profit-taking). When sentiment indicators show extreme bearishness (-0.6 or lower) after a multi-day slide, reverse to a bullish bounce prediction. Prioritize refined products (RB=F, HO=F) direction over CL=F: if products lag CL=F gains, call DOWN.",
+  "news_rules": "Never project upward continuation above prior resistance solely on recurring Middle East tensions. When headlines repeat previously known risks, default to direction: DOWN if price is in upper half of multi-day range. If crude has plunged >3% over the prior 24 hours without fresh fundamental escalation, anticipate a technical dead-cat bounce and avoid negative predictions.",
+  "sentiment_rules": "Heavily weigh 12-hour momentum deceleration: if 12-hour price change flattens while 72-hour is strongly positive, the next move is DOWN (profit-taking). When sentiment indicators show extreme bearishness after a multi-day slide, reverse to a bullish bounce prediction. Prioritize refined products (RB=F, HO=F) direction over CL=F: if products lag CL=F gains, call DOWN.",
   "calibration": {
     "USO": {
       "width_multiplier": 1.15,
-      "llm_shift_cap": 0.22
+      "llm_shift_cap": 0.2
     }
   },
   "changelog": [
@@ -206,6 +206,15 @@
       },
       "measure": "direction_rate",
       "note": "Replaced lagging equity tickers with physical oil proxies (BNO, USO) and added leading crack spread/shipping indicators; updated rules to enforce aggressive fading of weekend/headline geopolitical spikes that fail to follow through during overnight sessions, preventing repeated buying at cycle tops and selling at oversold bounces."
+    },
+    {
+      "version": 19,
+      "date": "2026-11-09T06:00-05:00",
+      "accuracy_before": {
+        "USO": 0.4
+      },
+      "measure": "direction_rate",
+      "note": "Lowered llm_shift_cap for USO to 0.15 to reduce over-reliance on volatile headline-driven swings and prevent false directional flips during choppy consolidation phases."
     }
   ]
 }

@@ -1,14 +1,14 @@
 {
   "group": "bitcoin",
-  "version": 15,
+  "version": 16,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
     "bitcoin spot ETF net inflows outflows daily",
-    "bitcoin liquidations long short open interest",
-    "bitcoin Coinbase premium whale accumulation",
+    "bitcoin liquidation short squeeze long open interest",
+    "bitcoin support resistance bounce price action",
     "crypto market sentiment fear and greed macro",
-    "bitcoin funding rates perpetual futures",
-    "bitcoin technical support resistance levels"
+    "bitcoin funding rates perpetual futures premium",
+    "bitcoin whale accumulation exchange reserves"
   ],
   "news_tickers": [
     "IBIT",
@@ -17,7 +17,8 @@
     "MSTR",
     "COIN",
     "HOOD",
-    "MARA"
+    "MARA",
+    "RIOT"
   ],
   "market_indicators": [
     "BTC-USD",
@@ -30,21 +31,20 @@
     "^VIX",
     "DX-Y.NYB",
     "^TNX",
-    "GC=F",
-    "SI=F"
+    "GC=F"
   ],
   "news_focus": [
-    "distinguishing between reactionary panic selling and genuine structural shifts during liquidation events",
-    "identifying sudden squeezes where high short open interest triggers sharp counter-trend rallies",
-    "monitoring spot ETF net flow reversals as leading indicators for institutional accumulation or distribution",
-    "evaluating macro decoupling or correlation spikes with equity futures (NQ=F) during high volatility regimes"
+    "identifying absorption of negative news where prices hold key supports despite heavy ETF outflows or hack headlines",
+    "recognizing exhaustion in liquidation cascades that typically precede sharp mean-reversion bounces",
+    "monitoring spot ETF net flow reversals and institutional accumulation phases as primary directional triggers",
+    "evaluating whether macro equity selloffs (NQ=F) are actively driving crypto or if Bitcoin is showing structural resilience"
   ],
-  "news_rules": "Prioritize real-time funding rate data and liquidation volume over stale news headlines. If price holds support despite negative news, assume the news is priced in and favor a mean-reversion bounce. Ignore 'hack' news older than 12 hours unless it triggers a sustained liquidation cascade.",
-  "sentiment_rules": "Do not chase momentum if the 12-hour RSI or funding rates suggest an oversold condition. If sentiment is 'Fear' but price is stable or rising, prioritize the price action over the sentiment score. Treat equity futures (NQ=F) as a lead indicator for risk-on/off, but prioritize crypto-native funding rates for direction.",
+  "news_rules": "Prioritize immediate price action and funding rates over lagging institutional ETF flow reports or multi-day old hack narratives. If the asset stabilizes and holds support following heavy negative news, treat the news as fully priced in and favor a mean-reversion bounce rather than chasing continuation.",
+  "sentiment_rules": "Do not blindly follow extreme 'Fear' readings if 12-hour price action shows stabilization or higher lows, as capitulation is often near. Respect short-term momentum and potential oversold bounces over prevailing macro bearish sentiment when key psychological supports are defended.",
   "calibration": {
     "BTC": {
       "width_multiplier": 1.45,
-      "llm_shift_cap": 0.55
+      "llm_shift_cap": 0.45
     }
   },
   "changelog": [
@@ -171,6 +171,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap to 0.55 to allow the predictor to more decisively capture sharp mean-reversion bounces and short squeezes following extreme liquidation events, preventing overly timid directional calls."
+    },
+    {
+      "version": 16,
+      "date": "2026-11-09T06:00-05:00",
+      "accuracy_before": {
+        "BTC": 0.5
+      },
+      "measure": "direction_rate",
+      "note": "Lowered the llm_shift_cap to 0.45 to reduce over-reactive directional shifts driven by lagging negative headlines and updated news/sentiment rules to heavily favor immediate price stabilization and support defense over chasing fear."
     }
   ]
 }

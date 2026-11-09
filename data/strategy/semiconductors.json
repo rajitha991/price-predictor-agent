@@ -1,21 +1,20 @@
 {
   "group": "semiconductors",
-  "version": 16,
+  "version": 17,
   "seed_hash": "3d29b6c4bf",
   "news_queries": [
-    "semiconductor earnings guidance surprise",
-    "SOX index short squeeze oversold bounce",
-    "Nvidia AMD TSMC capex supply chain",
-    "semiconductor options flow gamma positioning",
-    "high beta tech premarket futures momentum",
-    "FOMC CPI macro risk appetite semiconductor"
+    "semiconductor supply chain capacity orders",
+    "AI hardware infrastructure demand capex",
+    "high beta tech short squeeze premarket",
+    "SOX index momentum reversal oversold",
+    "semiconductor earnings beat guidance momentum"
   ],
   "news_tickers": [
     "NVDA",
     "TSM",
     "AMD",
     "AVGO",
-    "ASML",
+    "QCOM",
     "MU",
     "AMAT",
     "LRCX",
@@ -37,20 +36,20 @@
     "SOXS"
   ],
   "news_focus": [
-    "Strictly evaluate headline shelf-life: negative earnings shocks (like Intel) cause maximum downside in the first 24h; after a >15% cumulative drawdown in SOXL, headlines become fully priced in and high-probability reversal fuel.",
-    "Distinguish broad tech beta from micro-caps: differentiate whether AMD/NVDA/TSMC compute demand is driving the market versus PC/legacy industrial drag (INTC replaced with MRVL/ARM).",
-    "Watch post-event volatility crush (IV collapse post-FOMC, earnings, elections): an implied volatility crush routinely triggers violent short-covering rallies in leveraged ETF products."
+    "Prioritize immediate hardware supply chain demand metrics and forward-looking earnings over lagging or stale single-company guidance warnings (such as old Intel news).",
+    "Recognize that after severe multi-day sell-offs (>10% drops in SOXL), negative headlines become fully priced in and often precede sharp mean-reversion counter-rallies.",
+    "Distinguish between cyclical legacy drag and secular AI infrastructure buildout (NVDA, TSM, AMD, AVGO)."
   ],
-  "news_rules": "Do not chase multi-day negative news: if SOXL has collapsed >10% over the trailing 48-72h, stop predicting further negative continuation on stale corporate headlines. If news is overwhelmingly bearish but 12h/immediate futures (NQ=F) stabilize, treat the panic as exhausted and forecast a sharp mean-reversion counter-rally. Disregard Intel-specific drag on structural AI leaders.",
-  "sentiment_rules": "Enforce strict momentum-exhaustion rules for 3x leverage: If ^VIX or ^VXN spikes >10% in 48h while SOXL plunges >15%, switch immediately to bullish mean-reversion unless active intraday cash selling breaks premarket lows. Prioritize immediate 12-hour momentum of NQ=F and pre-market SMH over 72-hour historical trend. If NQ=F is positive going into the open, never predict a negative session solely on trailing multi-day sentiment.",
+  "news_rules": "Strictly discard multi-day stale negative news: if SOXL has dropped sharply over the trailing 48-72h, stop predicting further continuation on old corporate headlines. Treat persistent bearish sentiment in the presence of stabilizing or positive overnight futures (NQ=F) as exhaustion panic, signaling an imminent mean-reversion bounce.",
+  "sentiment_rules": "Enforce strict momentum-exhaustion rules for 3x leverage: If ^VIX or ^VXN spikes significantly while SOXL plunges, switch immediately to bullish mean-reversion unless active intraday cash selling breaks premarket lows. Prioritize immediate 12-hour momentum of NQ=F and pre-market SMH over trailing 72-hour historical trend. Never predict a negative session solely on trailing multi-day sentiment if NQ=F is positive going into the open.",
   "calibration": {
     "SOXL": {
       "width_multiplier": 1.5,
-      "llm_shift_cap": 0.35
+      "llm_shift_cap": 0.5
     },
     "SOXS": {
       "width_multiplier": 1.4,
-      "llm_shift_cap": 0.35
+      "llm_shift_cap": 0.5
     }
   },
   "changelog": [
@@ -186,6 +185,15 @@
       },
       "measure": "direction_rate",
       "note": "Replaced INTC/QCOM with high-beta MRVL/ARM and added ^VXN to detect tech panic exhaustion; lowered llm_shift_cap from 0.55 to 0.35 to prevent the model from aggressively chasing trailing multi-day sell-offs into violent mean-reversion bounces."
+    },
+    {
+      "version": 17,
+      "date": "2026-11-09T06:00-05:00",
+      "accuracy_before": {
+        "SOXL": 0.25
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to 0.5 to allow stronger directional conviction, and refined news rules/queries to ruthlessly filter out stale multi-day panic headlines (like old Intel warnings) that repeatedly caused false bearish continuations on oversold mean-reversion setups."
     }
   ]
 }

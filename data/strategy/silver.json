@@ -1,14 +1,14 @@
 {
   "group": "silver",
-  "version": 17,
+  "version": 18,
   "seed_hash": "d4efc01e46",
   "news_queries": [
-    "silver futures technical analysis",
-    "silver market sentiment",
-    "silver industrial demand outlook",
-    "COMEX silver warehouse stocks",
-    "silver short covering vs liquidation",
-    "precious metals macro drivers"
+    "silver futures technical support levels",
+    "silver market liquidation exhaustion",
+    "COMEX silver inventory trends",
+    "gold silver ratio analysis",
+    "silver industrial demand vs investment flows",
+    "precious metals mean reversion signals"
   ],
   "news_tickers": [
     "AGQ",
@@ -17,7 +17,8 @@
     "WPM",
     "HL",
     "CDE",
-    "FCX"
+    "FCX",
+    "SCCO"
   ],
   "market_indicators": [
     "SI=F",
@@ -27,20 +28,22 @@
     "^TNX",
     "^VIX",
     "ES=F",
-    "CL=F"
+    "CL=F",
+    "GLD",
+    "SLV"
   ],
   "news_focus": [
-    "Prioritize identifying 'exhaustion' signals in 12-hour momentum over continuing trends, specifically preventing chasing extended moves in leveraged ETFs.",
-    "Monitor the relationship between Silver (SI=F) and Copper (HG=F) as a leading indicator for industrial demand shifts.",
-    "Detect divergence: If Silver price drops but Gold (GC=F) or Mining stocks (PAAS, WPM) hold steady, favor a mean-reversion long.",
-    "Ignore 'standard' mining updates; focus exclusively on liquidity events, margin calls, and technical support/resistance breaks."
+    "Prioritize 12-hour price action over 72-hour trends; if price is at a technical support level, ignore bearish news headlines as 'priced in'.",
+    "Monitor the Gold-Silver ratio: a rising ratio often precedes a silver bottom; a falling ratio confirms silver strength.",
+    "Identify 'liquidation exhaustion': if VIX is spiking and silver is down >2% in 12h, prioritize mean-reversion long regardless of negative news.",
+    "Treat industrial demand (Copper/HG=F) as a secondary confirmation; if Silver diverges from Copper (Silver up, Copper down), prioritize Silver's monetary/safe-haven role."
   ],
-  "news_rules": "Silver is a high-beta, sentiment-driven asset. When 12-hour moves exceed 2.5%, assume the move is overextended and heavily prone to sharp mean-reversion, especially in 2x leveraged ETFs like AGQ. Do not project further movement in the same direction unless volume/macro data confirms a breakout. If sentiment is 'extremely bearish' after a multi-day drop, strictly prioritize a reversal long over trend-following.",
-  "sentiment_rules": "Sentiment often lags in silver. When news is overwhelmingly negative or panicked but price is holding key support or showing oversold divergence, strictly prioritize the price action (mean reversion) over the lagging news narrative. Treat the VIX as a contrarian exhaustion indicator: a spiking VIX often signals an imminent bottoming process for precious metals due to forced liquidation exhaustion.",
+  "news_rules": "Stop chasing momentum. If the 12-hour move is >2%, the move is exhausted. In leveraged ETFs like AGQ, the model has been consistently wrong by projecting trend continuation after sharp moves. If the news is 'bearish' but the price is holding support, the news is lagging\u2014prioritize the support level for a long entry.",
+  "sentiment_rules": "Sentiment is a contrarian indicator for silver. When news is 'panicked' or 'heavily bearish' after a multi-day drop, this is a signal to go long, not short. Ignore macro-narratives (Fed, GDP) if they are stale; focus on the VIX and price divergence from the 72-hour trend.",
   "calibration": {
     "AGQ": {
       "width_multiplier": 1.2,
-      "llm_shift_cap": 0.4
+      "llm_shift_cap": 0.6
     }
   },
   "changelog": [
@@ -188,6 +191,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered llm_shift_cap to 0.4 to reduce over-extrapolation on lagging sentiment swings and tightened market indicators, emphasizing contrarian mean-reversion after overextended 12-hour moves."
+    },
+    {
+      "version": 18,
+      "date": "2026-11-09T06:00-05:00",
+      "accuracy_before": {
+        "AGQ": 0.3
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to allow for stronger conviction in mean-reversion signals. Shifted focus from 72-hour trend-following to 12-hour exhaustion detection to stop the model from predicting further drops after the market has already bottomed."
     }
   ]
 }

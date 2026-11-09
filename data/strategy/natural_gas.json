@@ -1,6 +1,6 @@
 {
   "group": "natural_gas",
-  "version": 23,
+  "version": 24,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "NOAA 6-10 day 8-14 day weather outlook natural gas",
@@ -28,17 +28,17 @@
     "^VIX"
   ],
   "news_focus": [
-    "Strictly track 6-10 and 8-14 day NOAA and ECMWF/GFS weather model runs (runs update around 00z, 06z, 12z, 18z) for shifts in Heating Degree Days (HDDs); prompt gas moves on model run shifts, not trailing backward-looking news.",
+    "Strictly track 6-10 and 8-14 day NOAA and ECMWF/GFS weather model runs for shifts in Heating Degree Days (HDDs); prompt gas moves on model run shifts, not trailing backward-looking news.",
     "Distinguish weekend and pre-market price drift from cash market settlement; cash Henry Hub and early pipeline nominations dictate direction heading into morning trade.",
-    "Differentiate physical EIA storage surprises from forward weather revisions: once an EIA report is released, immediate post-report selloffs often mean-revert within 24 hours if weather forecasts are turning colder.",
+    "Differentiate physical EIA storage surprises from forward weather revisions: post-report selloffs or rallies frequently reverse within 24 hours if weather model trends oppose the immediate storage print.",
     "Drop corporate earnings and M&A focus completely; equity performance has negligible correlation to 12-hour 2x leveraged Henry Hub ETF movements."
   ],
-  "news_rules": "DO NOT predict continuations based on 'shoulder-season soft fundamentals' when weather model guidance is shifting colder or when short positioning is stretched. Henry Hub rallies start aggressively on the slightest cold weather run in early November regardless of high current storage. If prompt NG=F stabilizes above psychological handles ($2.90-$3.00), assume upside mean-reversion unless updated morning/afternoon weather models confirm extreme warmth.",
-  "sentiment_rules": "Avoid stubborn multi-day bearish trend-following. In the 2026-10-30 through 2026-11-03 streak, the model called BOIL down repeatedly (-1.7% to -4.1%) while actual prices gained +2.5% repeatedly. Recognize that prompt natural gas often forms sharp local bottoms when sentiment becomes universally bearish. If 12h NG=F momentum ticks green after a multi-day decline, flip the directional call to positive to catch short-squeeze expansions.",
+  "news_rules": "DO NOT stay anchored to a bearish narrative when price action exhibits consecutive higher lows or when short positioning is excessively stretched. When prompt NG=F stabilizes or ticks green after a multi-day pullback, aggressively re-evaluate sentiment rules to avoid fighting short squeezes.",
+  "sentiment_rules": "Strictly enforce counter-trend discipline: avoid stubborn multi-day bearish trend-following when historical data shows strong propensity for sharp local bottoms and short-squeeze expansions. If 12h NG=F momentum turns positive or prices hold key psychological handles after heavy selling, immediately flip the directional bias to positive.",
   "calibration": {
     "BOIL": {
       "width_multiplier": 1.9,
-      "llm_shift_cap": 0.45
+      "llm_shift_cap": 0.55
     }
   },
   "changelog": [
@@ -234,6 +234,15 @@
       },
       "measure": "direction_rate",
       "note": "Replaced lagging equity earnings queries with forward-looking NOAA/ECMWF weather model and cash basis queries; lowered llm_shift_cap from 0.65 to 0.45 and eliminated the stubborn bearish shoulder-season trend-following rule that caused consecutive wrong downside calls during short-covering bounces."
+    },
+    {
+      "version": 24,
+      "date": "2026-11-09T06:00-05:00",
+      "accuracy_before": {
+        "BOIL": 0.2
+      },
+      "measure": "direction_rate",
+      "note": "Raised llm_shift_cap to 0.55 and updated sentiment/news rules to prevent stubborn multi-day bearish bias, ensuring the model adapts more quickly to sharp short-squeeze reversals."
     }
   ]
 }
