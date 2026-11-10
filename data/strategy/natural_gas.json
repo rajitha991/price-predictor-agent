@@ -1,6 +1,6 @@
 {
   "group": "natural_gas",
-  "version": 24,
+  "version": 25,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "NOAA 6-10 day 8-14 day weather outlook natural gas",
@@ -24,6 +24,7 @@
     "BOIL",
     "KOLD",
     "CL=F",
+    "TTF=F",
     "DX-Y.NYB",
     "^VIX"
   ],
@@ -31,14 +32,14 @@
     "Strictly track 6-10 and 8-14 day NOAA and ECMWF/GFS weather model runs for shifts in Heating Degree Days (HDDs); prompt gas moves on model run shifts, not trailing backward-looking news.",
     "Distinguish weekend and pre-market price drift from cash market settlement; cash Henry Hub and early pipeline nominations dictate direction heading into morning trade.",
     "Differentiate physical EIA storage surprises from forward weather revisions: post-report selloffs or rallies frequently reverse within 24 hours if weather model trends oppose the immediate storage print.",
-    "Drop corporate earnings and M&A focus completely; equity performance has negligible correlation to 12-hour 2x leveraged Henry Hub ETF movements."
+    "Incorporate European Title Transfer Facility (TTF=F) gas benchmark moves to capture global LNG arbitrage and export demand pull affecting US prompt Henry Hub."
   ],
   "news_rules": "DO NOT stay anchored to a bearish narrative when price action exhibits consecutive higher lows or when short positioning is excessively stretched. When prompt NG=F stabilizes or ticks green after a multi-day pullback, aggressively re-evaluate sentiment rules to avoid fighting short squeezes.",
   "sentiment_rules": "Strictly enforce counter-trend discipline: avoid stubborn multi-day bearish trend-following when historical data shows strong propensity for sharp local bottoms and short-squeeze expansions. If 12h NG=F momentum turns positive or prices hold key psychological handles after heavy selling, immediately flip the directional bias to positive.",
   "calibration": {
     "BOIL": {
       "width_multiplier": 1.9,
-      "llm_shift_cap": 0.55
+      "llm_shift_cap": 0.65
     }
   },
   "changelog": [
@@ -243,6 +244,15 @@
       },
       "measure": "direction_rate",
       "note": "Raised llm_shift_cap to 0.55 and updated sentiment/news rules to prevent stubborn multi-day bearish bias, ensuring the model adapts more quickly to sharp short-squeeze reversals."
+    },
+    {
+      "version": 25,
+      "date": "2026-11-10T06:00-05:00",
+      "accuracy_before": {
+        "BOIL": 0.25
+      },
+      "measure": "direction_rate",
+      "note": "Added European TTF gas futures to market_indicators to better capture global LNG export pull, and slightly raised llm_shift_cap for BOIL to prevent overly timid directional calls during high-volatility short squeezes."
     }
   ]
 }

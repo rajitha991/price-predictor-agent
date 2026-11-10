@@ -1,6 +1,6 @@
 {
   "group": "crude_oil",
-  "version": 19,
+  "version": 20,
   "seed_hash": "51a25b344f",
   "news_queries": [
     "crude oil prompt spread backwardation contango",
@@ -39,7 +39,7 @@
   "news_focus": [
     "Disregard sensational geopolitical headlines unless concrete pipeline, export terminal, or wellhead production outages are verified.",
     "Contrast headlines with prompt spreads (CL=F vs BZ=F and RB/HO cracks): if crack spreads or prompt spreads do not widen, treat headline spikes as immediate sell/fade setups.",
-    "In weekend and overnight slots, heavily bias toward mean-reversion rather than continuation of late-session moves.",
+    "In weekend and overnight slots, heavily bias toward mean-reversion rather than continuation of late-session moves, especially following major geopolitical spikes.",
     "Explicitly identify oversold capitulation points (price down >5-7% in 48 hours) to forecast tactical relief bounces rather than chasing downward momentum."
   ],
   "news_rules": "Never project upward continuation above prior resistance solely on recurring Middle East tensions. When headlines repeat previously known risks, default to direction: DOWN if price is in upper half of multi-day range. If crude has plunged >3% over the prior 24 hours without fresh fundamental escalation, anticipate a technical dead-cat bounce and avoid negative predictions.",
@@ -47,7 +47,7 @@
   "calibration": {
     "USO": {
       "width_multiplier": 1.15,
-      "llm_shift_cap": 0.2
+      "llm_shift_cap": 0.4
     }
   },
   "changelog": [
@@ -215,6 +215,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered llm_shift_cap for USO to 0.15 to reduce over-reliance on volatile headline-driven swings and prevent false directional flips during choppy consolidation phases."
+    },
+    {
+      "version": 20,
+      "date": "2026-11-10T06:00-05:00",
+      "accuracy_before": {
+        "USO": 0.45
+      },
+      "measure": "direction_rate",
+      "note": "Increased USO's llm_shift_cap to 0.4 to prevent the predictor from being too timid when calling major trend reversals away from statistical baselines, particularly during aggressive unwinding of geopolitical premiums."
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "group": "semiconductors",
-  "version": 17,
+  "version": 18,
   "seed_hash": "3d29b6c4bf",
   "news_queries": [
     "semiconductor supply chain capacity orders",
@@ -36,8 +36,8 @@
     "SOXS"
   ],
   "news_focus": [
-    "Prioritize immediate hardware supply chain demand metrics and forward-looking earnings over lagging or stale single-company guidance warnings (such as old Intel news).",
-    "Recognize that after severe multi-day sell-offs (>10% drops in SOXL), negative headlines become fully priced in and often precede sharp mean-reversion counter-rallies.",
+    "Prioritize immediate hardware supply chain demand metrics and forward-looking earnings over lagging or stale single-company guidance warnings.",
+    "Aggressively enforce mean-reversion rules after severe multi-day drawdowns (>10% in SOXL); negative headlines are frequently fully priced in and precede aggressive counter-rallies.",
     "Distinguish between cyclical legacy drag and secular AI infrastructure buildout (NVDA, TSM, AMD, AVGO)."
   ],
   "news_rules": "Strictly discard multi-day stale negative news: if SOXL has dropped sharply over the trailing 48-72h, stop predicting further continuation on old corporate headlines. Treat persistent bearish sentiment in the presence of stabilizing or positive overnight futures (NQ=F) as exhaustion panic, signaling an imminent mean-reversion bounce.",
@@ -45,11 +45,11 @@
   "calibration": {
     "SOXL": {
       "width_multiplier": 1.5,
-      "llm_shift_cap": 0.5
+      "llm_shift_cap": 0.7
     },
     "SOXS": {
       "width_multiplier": 1.4,
-      "llm_shift_cap": 0.5
+      "llm_shift_cap": 0.7
     }
   },
   "changelog": [
@@ -194,6 +194,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap to 0.5 to allow stronger directional conviction, and refined news rules/queries to ruthlessly filter out stale multi-day panic headlines (like old Intel warnings) that repeatedly caused false bearish continuations on oversold mean-reversion setups."
+    },
+    {
+      "version": 18,
+      "date": "2026-11-10T06:00-05:00",
+      "accuracy_before": {
+        "SOXL": 0.2
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to 0.7 for both SOXL and SOXS to allow the predictor to more decisively capture sharp mean-reversion bounces following extreme multi-day sell-offs rather than remaining too timidly aligned with stale bearish momentum."
     }
   ]
 }
