@@ -1,52 +1,40 @@
-[2026-11-10 11:00:40] AGQ: scored 2026-11-09-PM range 48.63-54.26 actual 49.01 at Tue 05:59: direction WRONG, score 0.0% (predicted +0.86%, actual -3.77%), range HIT
-[2026-11-10 11:00:40] BOIL: scored 2026-11-09-PM range 17.91-19.94 actual 18.77 at Tue 05:59: direction right, score 68.3% (predicted +2.22%, actual +1.51%), range HIT
-[2026-11-10 11:00:40] BTC: scored 2026-11-09-PM range 32.54-34.23 actual 32.78 at Tue 05:37: direction WRONG, score 0.0% (predicted +0.69%, actual -1.09%), range HIT
-[2026-11-10 11:00:40] SOXL: scored 2026-11-09-PM range 53.64-63.59 actual 55.08 at Tue 05:59: direction WRONG, score 0.0% (predicted +3.31%, actual -2.57%), range HIT
-[2026-11-10 11:00:40] USO: scored 2026-11-09-PM range 137.45-145.75 actual 140.19 at Tue 05:52: direction right, score 20.6% (predicted -0.25%, actual -1.20%), range HIT
-[2026-11-10 11:00:42] AI call -> gemini-3.8-flash
-[2026-11-10 11:00:48] Gemini gemini-3.8-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2026-11-10 11:00:48] AI call -> gemini-3.7-flash
-[2026-11-10 11:00:50] Gemini gemini-3.7-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2026-11-10 11:00:54] AI call -> gemini-3.5-flash-lite
-[2026-11-10 11:00:58] gemini-3.5-flash-lite answered in 4s
-[2026-11-10 11:00:58] semiconductors: strategy -> v18: Increased llm_shift_cap to 0.7 for both SOXL and SOXS to allow the predictor to more decisively capture sharp mean-reversion bounces following extreme multi-day sell-offs rather than remaining too timidly aligned with stale bearish momentum.
-[2026-11-10 11:00:58] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
-[2026-11-10 11:01:04] semiconductors: evidence {'headlines_google_news': 18, 'headlines_finnhub': 20, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 3, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
-[2026-11-10 11:01:04] AI call -> gemini-3.5-flash-lite
-[2026-11-10 11:01:07] gemini-3.5-flash-lite answered in 3s
-[2026-11-10 11:01:10] AI call -> gemini-3.5-flash-lite
-[2026-11-10 11:01:17] gemini-3.5-flash-lite answered in 7s
-[2026-11-10 11:01:17] natural_gas: strategy -> v25: Added European TTF gas futures to market_indicators to better capture global LNG export pull, and slightly raised llm_shift_cap for BOIL to prevent overly timid directional calls during high-volatility short squeezes.
-[2026-11-10 11:01:20] natural_gas: evidence {'headlines_google_news': 1, 'headlines_finnhub': 2, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 3, 'earnings_until_target': 0, 'market_indicators': 8, 'alpha_vantage_avg_sentiment': 0}
-[2026-11-10 11:01:20] AI call -> gemini-3.5-flash-lite
-[2026-11-10 11:01:26] gemini-3.5-flash-lite answered in 6s
-[2026-11-10 11:01:26] AI call -> gemini-3.5-flash-lite
-[2026-11-10 11:01:29] gemini-3.5-flash-lite answered in 2s
-[2026-11-10 11:01:29] crude_oil: strategy -> v20: Increased USO's llm_shift_cap to 0.4 to prevent the predictor from being too timid when calling major trend reversals away from statistical baselines, particularly during aggressive unwinding of geopolitical premiums.
-[2026-11-10 11:01:33] crude_oil: evidence {'headlines_google_news': 14, 'headlines_finnhub': 15, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 3, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
-[2026-11-10 11:01:33] AI call -> gemini-3.5-flash-lite
-[2026-11-10 11:01:34] gemini-3.5-flash-lite answered in 2s
-[2026-11-10 11:01:39] AI call -> gemini-3.5-flash-lite
-[2026-11-10 11:01:40] Gemini gemini-3.5-flash-lite failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2026-11-10 11:01:45] AI call -> gemini-3.1-flash-lite
-[2026-11-10 11:01:46] Gemini gemini-3.1-flash-lite failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2026-11-10 11:01:51] AI call -> gemini-flash-latest
-[2026-11-10 11:01:51] Gemini gemini-flash-latest unavailable: 404 models/gemini-flash-latest is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the
-[2026-11-10 11:01:51] AI call -> groq:openai/gpt-oss-120b
-[2026-11-10 11:01:55] groq:openai/gpt-oss-120b answered in 4s
-[2026-11-10 11:01:55] bitcoin: strategy -> v17: Added funding‑rate and liquidation queries, included BITO ticker, emphasized real‑time market pressure in news_focus/rules, and raised llm_shift_cap to capture stronger directional shifts.
-[2026-11-10 11:01:59] bitcoin: evidence {'headlines_google_news': 26, 'headlines_finnhub': 18, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 3, 'earnings_until_target': 0, 'market_indicators': 11, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
-[2026-11-10 11:01:59] AI call -> groq:openai/gpt-oss-120b
-[2026-11-10 11:01:59] AI call -> groq:openai/gpt-oss-120b
-[2026-11-10 11:02:03] silver: evidence {'headlines_google_news': 20, 'headlines_finnhub': 4, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 3, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0}
-[2026-11-10 11:02:03] AI call -> groq:openai/gpt-oss-120b
-[2026-11-10 11:02:05] groq:openai/gpt-oss-120b answered in 2s
-[2026-11-10 11:02:06] AI call -> groq:openai/gpt-oss-120b
-[2026-11-10 11:02:06] AI prediction step failed (groq: 429 429 {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m4drk7sye259ps1bc69h0vx5` service tier `o) - every ETF uses its statistical band only
-[2026-11-10 11:02:06] SOXL: 54.65 -> 45.83 - 62.10 (down, conf 0.50)
-[2026-11-10 11:02:06] BOIL: 18.77 -> 17.00 - 20.19 (down, conf 0.50)
-[2026-11-10 11:02:06] USO: 140.19 -> 135.33 - 145.65 (up, conf 0.50)
-[2026-11-10 11:02:06] BTC: 32.78 -> 31.93 - 33.84 (up, conf 0.50)
-[2026-11-10 11:02:06] AGQ: 49.01 -> 45.91 - 51.79 (down, conf 0.50)
-[2026-11-10 11:02:06] AI calls this run: 16, answered by: {'gemini-3.5-flash-lite': 6, 'groq:openai/gpt-oss-120b': 2}, budget left 993s
-[2026-11-10 11:02:07] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com
+[2026-11-10 23:00:34] AGQ: scored 2026-11-10-AM range 45.91-51.79 actual 47.45 at Tue 17:53: direction right, score 16.0% (predicted -0.51%, actual -3.18%), range HIT
+[2026-11-10 23:00:34] BOIL: scored 2026-11-10-AM range 17.00-20.19 actual 18.84 at Tue 17:51: direction WRONG, score 0.0% (predicted -1.28%, actual +0.37%), range HIT
+[2026-11-10 23:00:34] BTC: scored 2026-11-10-AM range 31.93-33.84 actual 32.48 at Tue 17:37: direction WRONG, score 0.0% (predicted +0.27%, actual -0.92%), range HIT
+[2026-11-10 23:00:35] SOXL: scored 2026-11-10-AM range 45.83-62.10 actual 56.08 at Tue 17:59: direction WRONG, score 0.0% (predicted -2.38%, actual +2.62%), range HIT
+[2026-11-10 23:00:35] USO: scored 2026-11-10-AM range 135.33-145.65 actual 141.53 at Tue 17:59: direction right, score 14.9% (predicted +0.14%, actual +0.96%), range HIT
+[2026-11-10 23:00:37] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
+[2026-11-10 23:00:45] semiconductors: evidence {'headlines_google_news': 19, 'headlines_finnhub': 24, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 4, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
+[2026-11-10 23:00:45] AI call -> gemini-3.8-flash
+[2026-11-10 23:00:46] Gemini gemini-3.8-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-11-10 23:00:51] AI call -> gemini-3.7-flash
+[2026-11-10 23:00:52] Gemini gemini-3.7-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-11-10 23:00:57] AI call -> gemini-3.5-flash-lite
+[2026-11-10 23:01:03] gemini-3.5-flash-lite answered in 5s
+[2026-11-10 23:01:07] natural_gas: evidence {'headlines_google_news': 4, 'headlines_finnhub': 12, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 4, 'earnings_until_target': 0, 'market_indicators': 8, 'alpha_vantage_avg_sentiment': 0}
+[2026-11-10 23:01:07] AI call -> gemini-3.5-flash-lite
+[2026-11-10 23:01:12] gemini-3.5-flash-lite answered in 5s
+[2026-11-10 23:01:17] crude_oil: evidence {'headlines_google_news': 25, 'headlines_finnhub': 33, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 4, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
+[2026-11-10 23:01:17] AI call -> gemini-3.5-flash-lite
+[2026-11-10 23:01:18] Gemini gemini-3.5-flash-lite failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-11-10 23:01:23] AI call -> gemini-3.1-flash-lite
+[2026-11-10 23:01:23] Gemini gemini-3.1-flash-lite failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-11-10 23:01:29] AI call -> gemini-flash-latest
+[2026-11-10 23:01:29] Gemini gemini-flash-latest unavailable: 404 models/gemini-flash-latest is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the
+[2026-11-10 23:01:29] AI call -> groq:openai/gpt-oss-120b
+[2026-11-10 23:01:33] groq:openai/gpt-oss-120b answered in 4s
+[2026-11-10 23:01:37] bitcoin: evidence {'headlines_google_news': 40, 'headlines_finnhub': 26, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 4, 'earnings_until_target': 0, 'market_indicators': 11, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
+[2026-11-10 23:01:37] AI call -> groq:openai/gpt-oss-120b
+[2026-11-10 23:01:40] groq:openai/gpt-oss-120b answered in 3s
+[2026-11-10 23:01:40] AI call -> groq:openai/gpt-oss-120b
+[2026-11-10 23:01:43] silver: evidence {'headlines_google_news': 24, 'headlines_finnhub': 14, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 4, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0}
+[2026-11-10 23:01:43] AI call -> groq:openai/gpt-oss-120b
+[2026-11-10 23:01:45] AI call -> groq:openai/gpt-oss-120b
+[2026-11-10 23:01:45] AI prediction step failed (groq: 429 429 {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m4drk7sye259ps1bc69h0vx5` service tier `o) - every ETF uses its statistical band only
+[2026-11-10 23:01:45] SOXL: 56.12 -> 50.72 - 61.11 (down, conf 0.50)
+[2026-11-10 23:01:45] BOIL: 18.84 -> 17.75 - 19.91 (down, conf 0.50)
+[2026-11-10 23:01:45] USO: 141.53 -> 137.33 - 146.58 (up, conf 0.50)
+[2026-11-10 23:01:45] BTC: 32.48 -> 31.49 - 33.44 (down, conf 0.50)
+[2026-11-10 23:01:45] AGQ: 47.45 -> 44.63 - 49.80 (down, conf 0.50)
+[2026-11-10 23:01:45] AI calls this run: 12, answered by: {'gemini-3.5-flash-lite': 2, 'groq:openai/gpt-oss-120b': 2}, budget left 1008s
+[2026-11-10 23:01:47] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com
