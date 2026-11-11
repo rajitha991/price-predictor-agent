@@ -1,45 +1,44 @@
 {
   "group": "natural_gas",
-  "version": 25,
+  "version": 26,
   "seed_hash": "cea4cadc36",
   "news_queries": [
-    "NOAA 6-10 day 8-14 day weather outlook natural gas",
-    "ECMWF GFS weather models natural gas heating degree days",
-    "Henry Hub natural gas prompt cash price basis",
-    "EIA natural gas storage report expectations consensus",
-    "US natural gas production freeze offs feedgas daily",
-    "natural gas CFTC COT short positioning managed money"
+    "natural gas weather forecast GFS ECMWF HDD 15 day",
+    "Henry Hub prompt cash natural gas price daily",
+    "EIA natural gas storage report estimate preview",
+    "Lower 48 dry gas production freeze off Bcf",
+    "US LNG feedgas flows Sabine Pass Freeport",
+    "natural gas COT managed money short covering"
   ],
   "news_tickers": [
     "EQT",
     "LNG",
     "AR",
     "CHK",
-    "RRC",
-    "CTRA"
+    "RRC"
   ],
   "market_indicators": [
     "NG=F",
     "UNG",
     "BOIL",
     "KOLD",
-    "CL=F",
     "TTF=F",
+    "CL=F",
     "DX-Y.NYB",
     "^VIX"
   ],
   "news_focus": [
-    "Strictly track 6-10 and 8-14 day NOAA and ECMWF/GFS weather model runs for shifts in Heating Degree Days (HDDs); prompt gas moves on model run shifts, not trailing backward-looking news.",
-    "Distinguish weekend and pre-market price drift from cash market settlement; cash Henry Hub and early pipeline nominations dictate direction heading into morning trade.",
-    "Differentiate physical EIA storage surprises from forward weather revisions: post-report selloffs or rallies frequently reverse within 24 hours if weather model trends oppose the immediate storage print.",
-    "Incorporate European Title Transfer Facility (TTF=F) gas benchmark moves to capture global LNG arbitrage and export demand pull affecting US prompt Henry Hub."
+    "Completely ignore Middle East geopolitical news unless it directly impacts US LNG export terminal operations; Henry Hub is domestically stranded and does not rally on oil or Persian Gulf headlines.",
+    "Track GFS and ECMWF run-to-run 15-day HDD changes exclusively: natural gas price direction over 12 hours is overwhelmingly dictated by weather model runs updated between 00z, 06z, 12z, and 18z.",
+    "Distinguish weekend freeze/thaw risks from generic shoulder-season noise: in early November, seasonal transition naturally incites short covering off support.",
+    "Monitor physical Lower 48 production and LNG feedgas volumes rather than producer quarterly earnings or M&A announcements."
   ],
-  "news_rules": "DO NOT stay anchored to a bearish narrative when price action exhibits consecutive higher lows or when short positioning is excessively stretched. When prompt NG=F stabilizes or ticks green after a multi-day pullback, aggressively re-evaluate sentiment rules to avoid fighting short squeezes.",
-  "sentiment_rules": "Strictly enforce counter-trend discipline: avoid stubborn multi-day bearish trend-following when historical data shows strong propensity for sharp local bottoms and short-squeeze expansions. If 12h NG=F momentum turns positive or prices hold key psychological handles after heavy selling, immediately flip the directional bias to positive.",
+  "news_rules": "DO NOT predict bearish breakdowns when prompt gas is trading flat over weekends with zero fresh bearish weather prints. Lack of news is not a bearish catalyst. If prompt futures test major whole numbers ($2.90, $3.00) without breaking down, default to a mean-reversion bounce rather than anticipating a delayed selloff.",
+  "sentiment_rules": "Strictly prevent calling continuations after sharp multi-day moves. In BOIL, consecutive down slots compress volatility and trigger explosive short squeezes. If 12h momentum shows prices stabilizing or inverse ETF KOLD stalling, flip directional call to bullish or neutral; do not extrapolate 72h weakness into another negative 12h forecast.",
   "calibration": {
     "BOIL": {
       "width_multiplier": 1.9,
-      "llm_shift_cap": 0.65
+      "llm_shift_cap": 0.45
     }
   },
   "changelog": [
@@ -253,6 +252,15 @@
       },
       "measure": "direction_rate",
       "note": "Added European TTF gas futures to market_indicators to better capture global LNG export pull, and slightly raised llm_shift_cap for BOIL to prevent overly timid directional calls during high-volatility short squeezes."
+    },
+    {
+      "version": 26,
+      "date": "2026-11-11T06:00-05:00",
+      "accuracy_before": {
+        "BOIL": 0.25
+      },
+      "measure": "direction_rate",
+      "note": "Replaced lagging equity tickers with prompt drivers and European gas proxies, added explicit rules forbidding Middle East oil geopolitical attribution to domestic Henry Hub, and stopped predicting continuation crashes when prompt futures hold support at round levels."
     }
   ]
 }

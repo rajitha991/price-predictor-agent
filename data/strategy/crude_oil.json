@@ -1,14 +1,14 @@
 {
   "group": "crude_oil",
-  "version": 20,
+  "version": 21,
   "seed_hash": "51a25b344f",
   "news_queries": [
-    "crude oil prompt spread backwardation contango",
-    "crude oil EIA inventory report forecast draw build",
-    "OPEC crude oil output export tanker tracking",
-    "WTI crude oil technical support resistance pivot",
-    "Middle East oil supply disruption reality confirmed",
-    "crude oil price technical bounce oversold overbought"
+    "crude oil prompt time spread backwardation",
+    "OPEC tanker loadings exports tracking volume",
+    "WTI crude oil prompt spread crack",
+    "Middle East oil physical supply outage verified",
+    "crude oil technical oversold bounce support",
+    "EIA crude inventory report forecast actual"
   ],
   "news_tickers": [
     "USO",
@@ -20,7 +20,7 @@
     "COP",
     "VLO",
     "MPC",
-    "EOG"
+    "FRO"
   ],
   "market_indicators": [
     "CL=F",
@@ -31,23 +31,23 @@
     "^VIX",
     "^TNX",
     "ES=F",
-    "NQ=F",
     "XLE",
-    "GC=F",
-    "HYG"
+    "BNO",
+    "HYG",
+    "GC=F"
   ],
   "news_focus": [
-    "Disregard sensational geopolitical headlines unless concrete pipeline, export terminal, or wellhead production outages are verified.",
-    "Contrast headlines with prompt spreads (CL=F vs BZ=F and RB/HO cracks): if crack spreads or prompt spreads do not widen, treat headline spikes as immediate sell/fade setups.",
-    "In weekend and overnight slots, heavily bias toward mean-reversion rather than continuation of late-session moves, especially following major geopolitical spikes.",
-    "Explicitly identify oversold capitulation points (price down >5-7% in 48 hours) to forecast tactical relief bounces rather than chasing downward momentum."
+    "Strictly classify any Middle East geopolitical headline (strikes, tanker incidents, rhetoric) as an immediate FADE/DOWN signal unless accompanied by confirmed, shut-in export barrels or physical terminal damage.",
+    "Cross-reference geopolitical headlines with prompt calendar spreads and refined cracks (RB=F, HO=F): if spreads do not steepen sharply, treat any upward impulse as a trap and forecast DOWN.",
+    "During weekend and overnight sessions, systematically favor DOWN when crude has traded flat to up over prior 48 hours without new physical supply loss.",
+    "Identify multi-day capitulation sell-offs (>5% drop over 48-72h) only predicting UP when selling momentum clearly decelerates and crack spreads begin outperforming crude."
   ],
-  "news_rules": "Never project upward continuation above prior resistance solely on recurring Middle East tensions. When headlines repeat previously known risks, default to direction: DOWN if price is in upper half of multi-day range. If crude has plunged >3% over the prior 24 hours without fresh fundamental escalation, anticipate a technical dead-cat bounce and avoid negative predictions.",
-  "sentiment_rules": "Heavily weigh 12-hour momentum deceleration: if 12-hour price change flattens while 72-hour is strongly positive, the next move is DOWN (profit-taking). When sentiment indicators show extreme bearishness after a multi-day slide, reverse to a bullish bounce prediction. Prioritize refined products (RB=F, HO=F) direction over CL=F: if products lag CL=F gains, call DOWN.",
+  "news_rules": "Never call UP purely on recurring Middle East tensions, war risks, or threats to shipping lanes. If crude is trading in the top half of a recent range or post-spike, default to DOWN. Only call UP if verified physical supply halts are announced or if crude has dropped >5% in 72h and displays technical bottoming with prompt spreads tightening.",
+  "sentiment_rules": "If 12h CL=F momentum is positive or flat while 72h is negative or extended, fade the bounce and predict DOWN. If VIX is surging alongside equity declines, interpret oil gains as short-lived risk premiums destined to bleed; predict DOWN. Prioritize product crack spreads: if RB=F and HO=F underperform CL=F over 12h/24h windows, forecast direction as DOWN.",
   "calibration": {
     "USO": {
       "width_multiplier": 1.15,
-      "llm_shift_cap": 0.4
+      "llm_shift_cap": 0.45
     }
   },
   "changelog": [
@@ -224,6 +224,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased USO's llm_shift_cap to 0.4 to prevent the predictor from being too timid when calling major trend reversals away from statistical baselines, particularly during aggressive unwinding of geopolitical premiums."
+    },
+    {
+      "version": 21,
+      "date": "2026-11-11T06:00-05:00",
+      "accuracy_before": {
+        "USO": 0.55
+      },
+      "measure": "direction_rate",
+      "note": "Replaced lagging equity indicators with front-month calendar spreads and freight tracking to eliminate false geopolitical upside calls; tightened rules to ban buying recurring Middle East headline spikes unless backed by concrete physical outages."
     }
   ]
 }

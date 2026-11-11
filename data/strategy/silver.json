@@ -1,14 +1,14 @@
 {
   "group": "silver",
-  "version": 18,
+  "version": 19,
   "seed_hash": "d4efc01e46",
   "news_queries": [
-    "silver futures technical support levels",
-    "silver market liquidation exhaustion",
-    "COMEX silver inventory trends",
-    "gold silver ratio analysis",
-    "silver industrial demand vs investment flows",
-    "precious metals mean reversion signals"
+    "silver price Comex positioning COT",
+    "silver short squeeze physical premiums",
+    "gold silver ratio breakout",
+    "silver ETF holdings SLV flows",
+    "dollar index Treasury yields metals",
+    "precious metals overnight liquidations"
   ],
   "news_tickers": [
     "AGQ",
@@ -17,8 +17,8 @@
     "WPM",
     "HL",
     "CDE",
-    "FCX",
-    "SCCO"
+    "FSM",
+    "EXK"
   ],
   "market_indicators": [
     "SI=F",
@@ -28,22 +28,22 @@
     "^TNX",
     "^VIX",
     "ES=F",
-    "CL=F",
-    "GLD",
-    "SLV"
+    "SLV",
+    "SIL",
+    "ZSL"
   ],
   "news_focus": [
-    "Prioritize 12-hour price action over 72-hour trends; if price is at a technical support level, ignore bearish news headlines as 'priced in'.",
-    "Monitor the Gold-Silver ratio: a rising ratio often precedes a silver bottom; a falling ratio confirms silver strength.",
-    "Identify 'liquidation exhaustion': if VIX is spiking and silver is down >2% in 12h, prioritize mean-reversion long regardless of negative news.",
-    "Treat industrial demand (Copper/HG=F) as a secondary confirmation; if Silver diverges from Copper (Silver up, Copper down), prioritize Silver's monetary/safe-haven role."
+    "Strictly treat negative liquidation and panic news as a high-conviction bullish contrarian indicator: silver rebounds sharply once forced selling headlines hit maximum intensity.",
+    "Never predict negative direction during weekend/flat consolidation periods (e.g. 11-01, 11-08); silver structurally drifts upward into the Asian/London open unless DXY is surging >0.5%.",
+    "Prioritize Gold (GC=F) direction and Treasury Yields (^TNX) over Copper (HG=F): if gold is holding or rising, silver is in monetary mode and copper weakness is noise.",
+    "Look for extreme sentiment washouts: when news reports 'severe market crash' or 'forced liquidations', the price is almost universally hitting a local bottom within the 12-hour window."
   ],
-  "news_rules": "Stop chasing momentum. If the 12-hour move is >2%, the move is exhausted. In leveraged ETFs like AGQ, the model has been consistently wrong by projecting trend continuation after sharp moves. If the news is 'bearish' but the price is holding support, the news is lagging\u2014prioritize the support level for a long entry.",
-  "sentiment_rules": "Sentiment is a contrarian indicator for silver. When news is 'panicked' or 'heavily bearish' after a multi-day drop, this is a signal to go long, not short. Ignore macro-narratives (Fed, GDP) if they are stale; focus on the VIX and price divergence from the 72-hour trend.",
+  "news_rules": "Do not chase downside momentum in AGQ. When headlines read 'severe correction', 'crashing', or 'heavy liquidation', immediately flip the stance to bullish mean-reversion. During quiet news cycles or weekend sessions with flat 24h price action, the default posture must be slightly positive, not negative, reflecting structural supply squeeze dynamics.",
+  "sentiment_rules": "Spiking ^VIX accompanied by a silver drawdown of >2% in 24h must be scored positive (+0.4 to +0.8) for the forward 12-hour slot as liquidation exhaustion reliably triggers a sharp bounce. Discount 'risk-off equity crash' narratives as bearish for silver; silver acts as a high-beta recovery asset once initial margin liquidations finish.",
   "calibration": {
     "AGQ": {
-      "width_multiplier": 1.2,
-      "llm_shift_cap": 0.6
+      "width_multiplier": 1.3,
+      "llm_shift_cap": 0.45
     }
   },
   "changelog": [
@@ -200,6 +200,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap to allow for stronger conviction in mean-reversion signals. Shifted focus from 72-hour trend-following to 12-hour exhaustion detection to stop the model from predicting further drops after the market has already bottomed."
+    },
+    {
+      "version": 19,
+      "date": "2026-11-11T06:00-05:00",
+      "accuracy_before": {
+        "AGQ": 0.3
+      },
+      "measure": "direction_rate",
+      "note": "Diagnosed severe persistent short bias caused by misinterpreting liquidation panics and quiet weekend sessions as bearish; added silver miners/inverse ETF tracking, adjusted queries toward physical COT/squeeze metrics, and reduced llm_shift_cap to prevent excessive bearish directional drift after sell-offs."
     }
   ]
 }

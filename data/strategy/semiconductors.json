@@ -1,24 +1,24 @@
 {
   "group": "semiconductors",
-  "version": 18,
+  "version": 19,
   "seed_hash": "3d29b6c4bf",
   "news_queries": [
-    "semiconductor supply chain capacity orders",
-    "AI hardware infrastructure demand capex",
-    "high beta tech short squeeze premarket",
-    "SOX index momentum reversal oversold",
-    "semiconductor earnings beat guidance momentum"
+    "semiconductor chip earnings outlook revenue",
+    "AI hyperscaler capex server spending",
+    "premarket semiconductor rally drop moving",
+    "Nvidia AMD TSMC chip export demand",
+    "SOX semiconductor index premarket movers"
   ],
   "news_tickers": [
     "NVDA",
     "TSM",
     "AMD",
     "AVGO",
-    "QCOM",
     "MU",
+    "QCOM",
     "AMAT",
     "LRCX",
-    "MRVL",
+    "INTC",
     "ARM"
   ],
   "market_indicators": [
@@ -30,26 +30,26 @@
     "^VXN",
     "2330.TW",
     "8035.T",
-    "^TNX",
-    "DX-Y.NYB",
+    "ASML",
     "SOXL",
-    "SOXS"
+    "^TNX",
+    "DX-Y.NYB"
   ],
   "news_focus": [
-    "Prioritize immediate hardware supply chain demand metrics and forward-looking earnings over lagging or stale single-company guidance warnings.",
-    "Aggressively enforce mean-reversion rules after severe multi-day drawdowns (>10% in SOXL); negative headlines are frequently fully priced in and precede aggressive counter-rallies.",
-    "Distinguish between cyclical legacy drag and secular AI infrastructure buildout (NVDA, TSM, AMD, AVGO)."
+    "Anchor the directional bias to immediate upcoming regular session catalysts and premarket price action rather than multi-day narrative overhangs.",
+    "Distinguish between initial shock waves (e.g., severe guidance misses/macro liquidations) which trend for 24-48h, and multi-day stagnant headlines which should be ignored.",
+    "Monitor mega-cap AI hardware capex signals (NVDA, TSM, AMD) as primary sector drivers over secondary equipment or consumer-PC legacy headwind reports."
   ],
-  "news_rules": "Strictly discard multi-day stale negative news: if SOXL has dropped sharply over the trailing 48-72h, stop predicting further continuation on old corporate headlines. Treat persistent bearish sentiment in the presence of stabilizing or positive overnight futures (NQ=F) as exhaustion panic, signaling an imminent mean-reversion bounce.",
-  "sentiment_rules": "Enforce strict momentum-exhaustion rules for 3x leverage: If ^VIX or ^VXN spikes significantly while SOXL plunges, switch immediately to bullish mean-reversion unless active intraday cash selling breaks premarket lows. Prioritize immediate 12-hour momentum of NQ=F and pre-market SMH over trailing 72-hour historical trend. Never predict a negative session solely on trailing multi-day sentiment if NQ=F is positive going into the open.",
+  "news_rules": "Do not default to blind mean-reversion purely because an asset dropped significantly over 48-72h; liquidations frequently cascade. Instead, demand tangible immediate positive news catalysts or firm positive overnight moves in key bellwethers before flipping bullish. Discard repeated stale guidance headlines once price has already adjusted.",
+  "sentiment_rules": "Prioritize the immediate 12-hour directional delta of NQ=F, SMH, and premarket SOXL over trailing 72-hour drawdown statistics. If NQ=F and SMH 12-hour trends are positive, do not predict negative SOXL performance on backward-looking sentiment. Conversely, if 12h momentum remains negative and VIX is expanding, assume trend continuation rather than an immediate mean-reversion bottom.",
   "calibration": {
     "SOXL": {
       "width_multiplier": 1.5,
-      "llm_shift_cap": 0.7
+      "llm_shift_cap": 0.5
     },
     "SOXS": {
       "width_multiplier": 1.4,
-      "llm_shift_cap": 0.7
+      "llm_shift_cap": 0.5
     }
   },
   "changelog": [
@@ -203,6 +203,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap to 0.7 for both SOXL and SOXS to allow the predictor to more decisively capture sharp mean-reversion bounces following extreme multi-day sell-offs rather than remaining too timidly aligned with stale bearish momentum."
+    },
+    {
+      "version": 19,
+      "date": "2026-11-11T06:00-05:00",
+      "accuracy_before": {
+        "SOXL": 0.2
+      },
+      "measure": "direction_rate",
+      "note": "Replaced dogmatic mean-reversion rules with a dynamic 12-hour momentum framework tied directly to NQ=F and immediate pre-market/cash SMH momentum, preventing premature bottom-fishing during cascades and stubborn bear calls at turning points."
     }
   ]
 }
