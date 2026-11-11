@@ -1,14 +1,14 @@
 {
   "group": "bitcoin",
-  "version": 17,
+  "version": 18,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
     "bitcoin ETF inflows outflows daily",
     "bitcoin short liquidation volume funding rates",
     "bitcoin exchange reserves net inflow",
-    "bitcoin open interest futures",
+    "bitcoin support resistance levels key",
     "crypto market sentiment fear and greed macro",
-    "bitcoin macro risk on off equity selloff correlation"
+    "bitcoin macro equity correlation risk on off"
   ],
   "news_tickers": [
     "IBIT",
@@ -35,17 +35,17 @@
     "GC=F"
   ],
   "news_focus": [
-    "prioritize real\u2011time funding rates and short\u2011liquidation volume as primary directional triggers",
-    "treat spot ETF outflows as lagging and only bearish if price breaks key support after absorption",
-    "monitor exchange reserve net inflows and open\u2011interest changes for institutional accumulation signals",
-    "evaluate macro equity sell\u2011offs (NQ=F) for correlation but give weight to crypto\u2011specific momentum"
+    "prioritize real-time funding rates, liquidation spikes, and order book depth as primary short-term directional triggers",
+    "treat multi-day ETF outflow reports as lagging indicators that are often fully priced in when price stabilizes near support",
+    "evaluate price action at key technical support levels to fade extreme fear headlines and catch mean-reversion bounces",
+    "monitor exchange reserve net flows and open interest changes to detect institutional accumulation versus retail capitulation"
   ],
-  "news_rules": "Give immediate weight to funding\u2011rate spikes and liquidation data; if price holds support despite heavy outflows, consider the news priced in and look for a mean\u2011reversion bounce. De\u2011emphasize multi\u2011day ETF flow reports unless they coincide with support breaks.",
-  "sentiment_rules": "Do not follow extreme fear readings when 12\u2011hour price action shows higher lows or stabilization; respect short\u2011term momentum from liquidation exhaustion and funding\u2011rate reversals over broad macro fear.",
+  "news_rules": "Do not chase lagging ETF outflow narratives if spot prices successfully defend key technical support zones; treat heavy outflows combined with resilient price action as a contrarian bullish mean-reversion setup. Weigh short-term liquidation exhaustion heavily over broad macro fear.",
+  "sentiment_rules": "Ignore extreme fear readings and headline-driven panics when 12-hour momentum shows stabilization, higher lows, or absorption of bad news. Respect short-term liquidation exhaustion and funding-rate reversals over broad macro panic.",
   "calibration": {
     "BTC": {
       "width_multiplier": 1.45,
-      "llm_shift_cap": 0.55
+      "llm_shift_cap": 0.45
     }
   },
   "changelog": [
@@ -190,6 +190,15 @@
       },
       "measure": "direction_rate",
       "note": "Added funding\u2011rate and liquidation queries, included BITO ticker, emphasized real\u2011time market pressure in news_focus/rules, and raised llm_shift_cap to capture stronger directional shifts."
+    },
+    {
+      "version": 18,
+      "date": "2026-11-11T18:00-05:00",
+      "accuracy_before": {
+        "BTC": 0.4
+      },
+      "measure": "direction_rate",
+      "note": "Lowered llm_shift_cap to reduce over-reactive directional shifts driven by lagging ETF outflow and extreme fear news, and updated news focus to prioritize support-level stabilization and contrarian mean-reversion."
     }
   ]
 }
