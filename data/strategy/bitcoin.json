@@ -1,14 +1,14 @@
 {
   "group": "bitcoin",
-  "version": 18,
+  "version": 19,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
     "bitcoin ETF inflows outflows daily",
     "bitcoin short liquidation volume funding rates",
-    "bitcoin exchange reserves net inflow",
     "bitcoin support resistance levels key",
     "crypto market sentiment fear and greed macro",
-    "bitcoin macro equity correlation risk on off"
+    "bitcoin exchange reserves net inflow",
+    "bitcoin whale transactions exchange deposits"
   ],
   "news_tickers": [
     "IBIT",
@@ -45,7 +45,7 @@
   "calibration": {
     "BTC": {
       "width_multiplier": 1.45,
-      "llm_shift_cap": 0.45
+      "llm_shift_cap": 0.35
     }
   },
   "changelog": [
@@ -199,6 +199,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered llm_shift_cap to reduce over-reactive directional shifts driven by lagging ETF outflow and extreme fear news, and updated news focus to prioritize support-level stabilization and contrarian mean-reversion."
+    },
+    {
+      "version": 19,
+      "date": "2026-11-12T18:00-05:00",
+      "accuracy_before": {
+        "BTC": 0.45
+      },
+      "measure": "direction_rate",
+      "note": "Lowered the llm_shift_cap from 0.45 to 0.35 to rein in overconfident directional misses during volatile liquidation events, and added whale transaction queries to better capture sudden accumulation shifts."
     }
   ]
 }
