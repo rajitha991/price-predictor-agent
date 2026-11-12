@@ -1,6 +1,6 @@
 {
   "group": "natural_gas",
-  "version": 26,
+  "version": 27,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "natural gas weather forecast GFS ECMWF HDD 15 day",
@@ -8,7 +8,7 @@
     "EIA natural gas storage report estimate preview",
     "Lower 48 dry gas production freeze off Bcf",
     "US LNG feedgas flows Sabine Pass Freeport",
-    "natural gas COT managed money short covering"
+    "natural gas short squeeze open interest positioning"
   ],
   "news_tickers": [
     "EQT",
@@ -28,17 +28,17 @@
     "^VIX"
   ],
   "news_focus": [
-    "Completely ignore Middle East geopolitical news unless it directly impacts US LNG export terminal operations; Henry Hub is domestically stranded and does not rally on oil or Persian Gulf headlines.",
-    "Track GFS and ECMWF run-to-run 15-day HDD changes exclusively: natural gas price direction over 12 hours is overwhelmingly dictated by weather model runs updated between 00z, 06z, 12z, and 18z.",
-    "Distinguish weekend freeze/thaw risks from generic shoulder-season noise: in early November, seasonal transition naturally incites short covering off support.",
-    "Monitor physical Lower 48 production and LNG feedgas volumes rather than producer quarterly earnings or M&A announcements."
+    "Focus heavily on run-to-run GFS and ECMWF weather model changes for heating degree days (HDDs) over the 15-day horizon.",
+    "Track physical Lower 48 production volumes and LNG feedgas demand to spot supply contractions immediately.",
+    "Monitor short-covering dynamics and open interest when natural gas tests major psychological whole numbers.",
+    "Ignore irrelevant macroeconomic and Middle East oil headlines that do not directly shift US domestic Henry Hub fundamentals."
   ],
-  "news_rules": "DO NOT predict bearish breakdowns when prompt gas is trading flat over weekends with zero fresh bearish weather prints. Lack of news is not a bearish catalyst. If prompt futures test major whole numbers ($2.90, $3.00) without breaking down, default to a mean-reversion bounce rather than anticipating a delayed selloff.",
-  "sentiment_rules": "Strictly prevent calling continuations after sharp multi-day moves. In BOIL, consecutive down slots compress volatility and trigger explosive short squeezes. If 12h momentum shows prices stabilizing or inverse ETF KOLD stalling, flip directional call to bullish or neutral; do not extrapolate 72h weakness into another negative 12h forecast.",
+  "news_rules": "DO NOT predict bearish continuations when prompt gas is stabilizing over weekends or testing major support levels without fresh negative weather catalysts. Lack of bearish news is not a sell signal; prioritize immediate weather shifts and short squeeze vulnerability.",
+  "sentiment_rules": "Strictly prevent calling continuous downside after multi-day selloffs. In leveraged ETFs like BOIL, compressed volatility following sharp drops frequently triggers explosive short squeezes. If 12h momentum flattens or inverse KOLD stalls, immediately flip the directional bias to bullish or neutral.",
   "calibration": {
     "BOIL": {
       "width_multiplier": 1.9,
-      "llm_shift_cap": 0.45
+      "llm_shift_cap": 0.55
     }
   },
   "changelog": [
@@ -261,6 +261,15 @@
       },
       "measure": "direction_rate",
       "note": "Replaced lagging equity tickers with prompt drivers and European gas proxies, added explicit rules forbidding Middle East oil geopolitical attribution to domestic Henry Hub, and stopped predicting continuation crashes when prompt futures hold support at round levels."
+    },
+    {
+      "version": 27,
+      "date": "2026-11-12T06:00-05:00",
+      "accuracy_before": {
+        "BOIL": 0.3
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to 0.55 to allow the model to fully capitalize on explosive short-squeeze dynamics in BOIL and adjusted news focus to better capture positioning and weather run changes."
     }
   ]
 }

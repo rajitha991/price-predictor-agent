@@ -1,6 +1,6 @@
 {
   "group": "silver",
-  "version": 19,
+  "version": 20,
   "seed_hash": "d4efc01e46",
   "news_queries": [
     "silver price Comex positioning COT",
@@ -34,7 +34,7 @@
   ],
   "news_focus": [
     "Strictly treat negative liquidation and panic news as a high-conviction bullish contrarian indicator: silver rebounds sharply once forced selling headlines hit maximum intensity.",
-    "Never predict negative direction during weekend/flat consolidation periods (e.g. 11-01, 11-08); silver structurally drifts upward into the Asian/London open unless DXY is surging >0.5%.",
+    "Never predict negative direction during weekend/flat consolidation periods; silver structurally drifts upward into the Asian/London open unless DXY is surging >0.5%.",
     "Prioritize Gold (GC=F) direction and Treasury Yields (^TNX) over Copper (HG=F): if gold is holding or rising, silver is in monetary mode and copper weakness is noise.",
     "Look for extreme sentiment washouts: when news reports 'severe market crash' or 'forced liquidations', the price is almost universally hitting a local bottom within the 12-hour window."
   ],
@@ -43,7 +43,7 @@
   "calibration": {
     "AGQ": {
       "width_multiplier": 1.3,
-      "llm_shift_cap": 0.45
+      "llm_shift_cap": 0.6
     }
   },
   "changelog": [
@@ -209,6 +209,15 @@
       },
       "measure": "direction_rate",
       "note": "Diagnosed severe persistent short bias caused by misinterpreting liquidation panics and quiet weekend sessions as bearish; added silver miners/inverse ETF tracking, adjusted queries toward physical COT/squeeze metrics, and reduced llm_shift_cap to prevent excessive bearish directional drift after sell-offs."
+    },
+    {
+      "version": 20,
+      "date": "2026-11-12T06:00-05:00",
+      "accuracy_before": {
+        "AGQ": 0.3
+      },
+      "measure": "direction_rate",
+      "note": "Raised llm_shift_cap to 0.6 to allow the model to fully capitalize on strong contrarian bounce signals rather than making overly timid directional calls."
     }
   ]
 }

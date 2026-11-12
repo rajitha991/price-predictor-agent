@@ -1,13 +1,13 @@
 {
   "group": "semiconductors",
-  "version": 19,
+  "version": 20,
   "seed_hash": "3d29b6c4bf",
   "news_queries": [
-    "semiconductor chip earnings outlook revenue",
-    "AI hyperscaler capex server spending",
-    "premarket semiconductor rally drop moving",
-    "Nvidia AMD TSMC chip export demand",
-    "SOX semiconductor index premarket movers"
+    "semiconductor earnings guidance outlook chip demand",
+    "Nvidia TSMC premarket stock price catalyst",
+    "AI hardware server spending capex news",
+    "SOX semiconductor index overnight movers",
+    "chip export controls trade policy update"
   ],
   "news_tickers": [
     "NVDA",
@@ -17,9 +17,9 @@
     "MU",
     "QCOM",
     "AMAT",
-    "LRCX",
     "INTC",
-    "ARM"
+    "ARM",
+    "MRVL"
   ],
   "market_indicators": [
     "NQ=F",
@@ -30,26 +30,25 @@
     "^VXN",
     "2330.TW",
     "8035.T",
-    "ASML",
     "SOXL",
     "^TNX",
     "DX-Y.NYB"
   ],
   "news_focus": [
-    "Anchor the directional bias to immediate upcoming regular session catalysts and premarket price action rather than multi-day narrative overhangs.",
-    "Distinguish between initial shock waves (e.g., severe guidance misses/macro liquidations) which trend for 24-48h, and multi-day stagnant headlines which should be ignored.",
-    "Monitor mega-cap AI hardware capex signals (NVDA, TSM, AMD) as primary sector drivers over secondary equipment or consumer-PC legacy headwind reports."
+    "Prioritize immediate, actionable earnings guidance and premarket price validation over lagging multi-day narrative debates regarding AI valuation.",
+    "Avoid treating lingering macro sell-off headlines as perpetual downside catalysts once extreme oversold conditions or strong overnight index reversals occur.",
+    "Focus heavily on primary bellwethers (NVDA, TSM, AMD) for true sector momentum rather than secondary or lagging legacy names."
   ],
-  "news_rules": "Do not default to blind mean-reversion purely because an asset dropped significantly over 48-72h; liquidations frequently cascade. Instead, demand tangible immediate positive news catalysts or firm positive overnight moves in key bellwethers before flipping bullish. Discard repeated stale guidance headlines once price has already adjusted.",
-  "sentiment_rules": "Prioritize the immediate 12-hour directional delta of NQ=F, SMH, and premarket SOXL over trailing 72-hour drawdown statistics. If NQ=F and SMH 12-hour trends are positive, do not predict negative SOXL performance on backward-looking sentiment. Conversely, if 12h momentum remains negative and VIX is expanding, assume trend continuation rather than an immediate mean-reversion bottom.",
+  "news_rules": "Do not allow stale multi-day panic headlines to override clear, positive overnight futures and Asian bellwether rebounds. When leveraged ETFs like SOXL experience extreme multi-day drawdowns, rigorously screen for mean-reversion exhaustion signals rather than blindly extrapolating past declines.",
+  "sentiment_rules": "Anchor short-term directional decisions strictly to the 12-hour delta of NQ=F, SMH, and Asian counterparts (2330.TW, 8035.T) rather than backward-looking 72-hour drawdown statistics. If overnight futures and volatility indices (^VIX, ^VXN) sharply reverse downward, immediately respect the mean-reversion setup instead of predicting trend continuation.",
   "calibration": {
     "SOXL": {
       "width_multiplier": 1.5,
-      "llm_shift_cap": 0.5
+      "llm_shift_cap": 0.6
     },
     "SOXS": {
       "width_multiplier": 1.4,
-      "llm_shift_cap": 0.5
+      "llm_shift_cap": 0.6
     }
   },
   "changelog": [
@@ -212,6 +211,15 @@
       },
       "measure": "direction_rate",
       "note": "Replaced dogmatic mean-reversion rules with a dynamic 12-hour momentum framework tied directly to NQ=F and immediate pre-market/cash SMH momentum, preventing premature bottom-fishing during cascades and stubborn bear calls at turning points."
+    },
+    {
+      "version": 20,
+      "date": "2026-11-12T06:00-05:00",
+      "accuracy_before": {
+        "SOXL": 0.25
+      },
+      "measure": "direction_rate",
+      "note": "Adjusted sentiment rules to prevent excessive reliance on backward-looking 72-hour drawdowns, ensuring the model respects sharp overnight mean-reversion bounces and volatility compression. Slightly increased llm_shift_cap to allow more decisive directional flips when clear premarket catalysts emerge."
     }
   ]
 }
