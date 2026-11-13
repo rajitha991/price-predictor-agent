@@ -1,6 +1,6 @@
 {
   "group": "semiconductors",
-  "version": 20,
+  "version": 21,
   "seed_hash": "3d29b6c4bf",
   "news_queries": [
     "semiconductor earnings guidance outlook chip demand",
@@ -44,7 +44,7 @@
   "calibration": {
     "SOXL": {
       "width_multiplier": 1.5,
-      "llm_shift_cap": 0.6
+      "llm_shift_cap": 0.75
     },
     "SOXS": {
       "width_multiplier": 1.4,
@@ -220,6 +220,15 @@
       },
       "measure": "direction_rate",
       "note": "Adjusted sentiment rules to prevent excessive reliance on backward-looking 72-hour drawdowns, ensuring the model respects sharp overnight mean-reversion bounces and volatility compression. Slightly increased llm_shift_cap to allow more decisive directional flips when clear premarket catalysts emerge."
+    },
+    {
+      "version": 21,
+      "date": "2026-11-13T06:00-05:00",
+      "accuracy_before": {
+        "SOXL": 0.25
+      },
+      "measure": "direction_rate",
+      "note": "Raised the llm_shift_cap for SOXL to 0.75 to prevent directional calls from being too timid during sharp mean-reversion bounces and high-beta momentum surges."
     }
   ]
 }

@@ -1,21 +1,23 @@
 {
   "group": "natural_gas",
-  "version": 27,
+  "version": 28,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "natural gas weather forecast GFS ECMWF HDD 15 day",
     "Henry Hub prompt cash natural gas price daily",
-    "EIA natural gas storage report estimate preview",
-    "Lower 48 dry gas production freeze off Bcf",
-    "US LNG feedgas flows Sabine Pass Freeport",
-    "natural gas short squeeze open interest positioning"
+    "EIA natural gas storage report estimate",
+    "US dry gas production Bcf daily",
+    "LNG feedgas flows Sabine Pass Freeport",
+    "natural gas short interest open interest"
   ],
   "news_tickers": [
     "EQT",
     "LNG",
     "AR",
     "CHK",
-    "RRC"
+    "RRC",
+    "SWN",
+    "CTRA"
   ],
   "market_indicators": [
     "NG=F",
@@ -25,20 +27,21 @@
     "TTF=F",
     "CL=F",
     "DX-Y.NYB",
-    "^VIX"
+    "^VIX",
+    "US10Y"
   ],
   "news_focus": [
-    "Focus heavily on run-to-run GFS and ECMWF weather model changes for heating degree days (HDDs) over the 15-day horizon.",
-    "Track physical Lower 48 production volumes and LNG feedgas demand to spot supply contractions immediately.",
-    "Monitor short-covering dynamics and open interest when natural gas tests major psychological whole numbers.",
-    "Ignore irrelevant macroeconomic and Middle East oil headlines that do not directly shift US domestic Henry Hub fundamentals."
+    "Prioritize GFS/ECMWF weather model divergence over the 15-day horizon; if models disagree, assume volatility and avoid aggressive directional bets.",
+    "Track daily production and LNG feedgas flows as the primary 'hard' data points; ignore general energy sector news that lacks specific volume or price impact.",
+    "Identify 'oversold' conditions by checking if BOIL has dropped for 3+ consecutive sessions; in these cases, prioritize mean-reversion signals over fundamental bearishness.",
+    "Monitor the spread between Henry Hub and TTF; a widening spread often indicates export demand pressure that supports US prices."
   ],
-  "news_rules": "DO NOT predict bearish continuations when prompt gas is stabilizing over weekends or testing major support levels without fresh negative weather catalysts. Lack of bearish news is not a sell signal; prioritize immediate weather shifts and short squeeze vulnerability.",
-  "sentiment_rules": "Strictly prevent calling continuous downside after multi-day selloffs. In leveraged ETFs like BOIL, compressed volatility following sharp drops frequently triggers explosive short squeezes. If 12h momentum flattens or inverse KOLD stalls, immediately flip the directional bias to bullish or neutral.",
+  "news_rules": "Stop over-weighting 'bearish fundamentals' (storage/surplus) when the price is already in a multi-day downtrend; these are often priced in. If the market is testing support, prioritize potential short-squeeze catalysts over bearish storage data.",
+  "sentiment_rules": "If BOIL has declined for 3+ days, the default bias must be neutral or bullish unless a fresh, major negative weather catalyst appears. Do not predict further downside after a significant selloff; look for exhaustion patterns in KOLD and momentum shifts in NG=F.",
   "calibration": {
     "BOIL": {
       "width_multiplier": 1.9,
-      "llm_shift_cap": 0.55
+      "llm_shift_cap": 0.75
     }
   },
   "changelog": [
@@ -270,6 +273,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap to 0.55 to allow the model to fully capitalize on explosive short-squeeze dynamics in BOIL and adjusted news focus to better capture positioning and weather run changes."
+    },
+    {
+      "version": 28,
+      "date": "2026-11-13T06:00-05:00",
+      "accuracy_before": {
+        "BOIL": 0.3
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to allow the model to more aggressively flip to bullish when momentum shifts occur, and added explicit rules to prevent 'bearish bias' after multi-day selloffs where fundamentals are already priced in."
     }
   ]
 }

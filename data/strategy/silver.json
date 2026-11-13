@@ -1,49 +1,50 @@
 {
   "group": "silver",
-  "version": 20,
+  "version": 21,
   "seed_hash": "d4efc01e46",
   "news_queries": [
-    "silver price Comex positioning COT",
-    "silver short squeeze physical premiums",
-    "gold silver ratio breakout",
-    "silver ETF holdings SLV flows",
-    "dollar index Treasury yields metals",
-    "precious metals overnight liquidations"
+    "silver futures overnight price action",
+    "silver market sentiment liquidation exhaustion",
+    "gold silver ratio trend",
+    "US Treasury yields 10y impact on silver",
+    "silver ETF SLV net inflows outflows",
+    "precious metals market volatility VIX"
   ],
   "news_tickers": [
     "AGQ",
     "SLV",
     "PAAS",
-    "WPM",
     "HL",
     "CDE",
     "FSM",
-    "EXK"
+    "WPM",
+    "SILJ"
   ],
   "market_indicators": [
     "SI=F",
     "GC=F",
-    "HG=F",
     "DX-Y.NYB",
     "^TNX",
     "^VIX",
     "ES=F",
     "SLV",
     "SIL",
-    "ZSL"
+    "ZSL",
+    "US10Y",
+    "DXY"
   ],
   "news_focus": [
-    "Strictly treat negative liquidation and panic news as a high-conviction bullish contrarian indicator: silver rebounds sharply once forced selling headlines hit maximum intensity.",
-    "Never predict negative direction during weekend/flat consolidation periods; silver structurally drifts upward into the Asian/London open unless DXY is surging >0.5%.",
-    "Prioritize Gold (GC=F) direction and Treasury Yields (^TNX) over Copper (HG=F): if gold is holding or rising, silver is in monetary mode and copper weakness is noise.",
-    "Look for extreme sentiment washouts: when news reports 'severe market crash' or 'forced liquidations', the price is almost universally hitting a local bottom within the 12-hour window."
+    "Prioritize immediate 12-hour momentum over long-term structural narratives; silver is highly sensitive to 12-hour DXY and Treasury yield shifts.",
+    "Treat 'liquidation' headlines as a contrarian signal only if SI=F has dropped >3% in the previous 24 hours; otherwise, assume trend continuation.",
+    "Ignore 'geopolitical tension' narratives unless they are accompanied by a measurable move in Gold (GC=F) or a drop in DXY.",
+    "Focus on the Gold-Silver ratio: if Gold is rising and Silver is lagging, expect a catch-up move in Silver (bullish)."
   ],
-  "news_rules": "Do not chase downside momentum in AGQ. When headlines read 'severe correction', 'crashing', or 'heavy liquidation', immediately flip the stance to bullish mean-reversion. During quiet news cycles or weekend sessions with flat 24h price action, the default posture must be slightly positive, not negative, reflecting structural supply squeeze dynamics.",
-  "sentiment_rules": "Spiking ^VIX accompanied by a silver drawdown of >2% in 24h must be scored positive (+0.4 to +0.8) for the forward 12-hour slot as liquidation exhaustion reliably triggers a sharp bounce. Discount 'risk-off equity crash' narratives as bearish for silver; silver acts as a high-beta recovery asset once initial margin liquidations finish.",
+  "news_rules": "Do not over-index on 'safe haven' narratives during equity sell-offs; silver often trades as an industrial metal first during margin calls. If the 12-hour price action is flat, default to the direction of the last 72-hour trend rather than attempting to predict a reversal. If SI=F is down >2% in 12 hours, do not predict a bounce unless there is a specific catalyst (e.g., central bank intervention or massive yield drop).",
+  "sentiment_rules": "If VIX is rising, assume silver will face selling pressure unless Gold is simultaneously rallying. Do not predict a mean-reversion bounce solely because a price drop 'looks excessive'; require a confirmed stabilization in SI=F or a reversal in DXY/Yields before flipping to bullish.",
   "calibration": {
     "AGQ": {
-      "width_multiplier": 1.3,
-      "llm_shift_cap": 0.6
+      "width_multiplier": 1.2,
+      "llm_shift_cap": 0.4
     }
   },
   "changelog": [
@@ -218,6 +219,15 @@
       },
       "measure": "direction_rate",
       "note": "Raised llm_shift_cap to 0.6 to allow the model to fully capitalize on strong contrarian bounce signals rather than making overly timid directional calls."
+    },
+    {
+      "version": 21,
+      "date": "2026-11-13T06:00-05:00",
+      "accuracy_before": {
+        "AGQ": 0.25
+      },
+      "measure": "direction_rate",
+      "note": "Reduced llm_shift_cap to prevent over-reaction to news noise and added stricter rules to avoid 'catching falling knives' by requiring confirmed stabilization in SI=F before predicting reversals."
     }
   ]
 }
