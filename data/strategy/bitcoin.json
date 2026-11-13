@@ -1,6 +1,6 @@
 {
   "group": "bitcoin",
-  "version": 19,
+  "version": 20,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
     "bitcoin ETF inflows outflows daily",
@@ -45,7 +45,7 @@
   "calibration": {
     "BTC": {
       "width_multiplier": 1.45,
-      "llm_shift_cap": 0.35
+      "llm_shift_cap": 0.3
     }
   },
   "changelog": [
@@ -208,6 +208,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered the llm_shift_cap from 0.45 to 0.35 to rein in overconfident directional misses during volatile liquidation events, and added whale transaction queries to better capture sudden accumulation shifts."
+    },
+    {
+      "version": 20,
+      "date": "2026-11-13T18:00-05:00",
+      "accuracy_before": {
+        "BTC": 0.5
+      },
+      "measure": "direction_rate",
+      "note": "Lowered llm_shift_cap slightly to reduce over-reliance on volatile headline-driven sentiment swings that repeatedly misjudged short-term directional turns."
     }
   ]
 }
