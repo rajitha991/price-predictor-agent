@@ -1,13 +1,13 @@
 {
   "group": "semiconductors",
-  "version": 21,
+  "version": 22,
   "seed_hash": "3d29b6c4bf",
   "news_queries": [
-    "semiconductor earnings guidance outlook chip demand",
-    "Nvidia TSMC premarket stock price catalyst",
-    "AI hardware server spending capex news",
+    "semiconductor export controls policy update",
+    "Nvidia TSMC stock price catalyst news",
+    "AI hardware server spending capex earnings",
     "SOX semiconductor index overnight movers",
-    "chip export controls trade policy update"
+    "Applied Materials earnings guidance outlook"
   ],
   "news_tickers": [
     "NVDA",
@@ -15,11 +15,9 @@
     "AMD",
     "AVGO",
     "MU",
-    "QCOM",
     "AMAT",
     "INTC",
-    "ARM",
-    "MRVL"
+    "ARM"
   ],
   "market_indicators": [
     "NQ=F",
@@ -35,20 +33,20 @@
     "DX-Y.NYB"
   ],
   "news_focus": [
-    "Prioritize immediate, actionable earnings guidance and premarket price validation over lagging multi-day narrative debates regarding AI valuation.",
-    "Avoid treating lingering macro sell-off headlines as perpetual downside catalysts once extreme oversold conditions or strong overnight index reversals occur.",
-    "Focus heavily on primary bellwethers (NVDA, TSM, AMD) for true sector momentum rather than secondary or lagging legacy names."
+    "Prioritize immediate regulatory updates, export controls, and forward-looking earnings over stale narrative debates.",
+    "Distinguish between genuine trend continuations and overextended mean-reversion bounces in high-beta leveraged products like SOXL.",
+    "Focus heavily on primary bellwethers (NVDA, TSM, AMAT) for true sector momentum."
   ],
-  "news_rules": "Do not allow stale multi-day panic headlines to override clear, positive overnight futures and Asian bellwether rebounds. When leveraged ETFs like SOXL experience extreme multi-day drawdowns, rigorously screen for mean-reversion exhaustion signals rather than blindly extrapolating past declines.",
-  "sentiment_rules": "Anchor short-term directional decisions strictly to the 12-hour delta of NQ=F, SMH, and Asian counterparts (2330.TW, 8035.T) rather than backward-looking 72-hour drawdown statistics. If overnight futures and volatility indices (^VIX, ^VXN) sharply reverse downward, immediately respect the mean-reversion setup instead of predicting trend continuation.",
+  "news_rules": "Do not over-index on mean-reversion assumptions following severe multi-day sell-offs; respect active regulatory and governance headwinds (such as trade curbs and leadership changes) that can drive sustained downside. Avoid treating all sharp drops as temporary dips.",
+  "sentiment_rules": "Anchor short-term directional decisions strictly to the 12-hour delta of NQ=F, SMH, and Asian counterparts, while respecting macro volatility spikes (^VIX, ^VXN). When risk-off momentum accelerates, do not prematurely fight the trend with aggressive counter-trend bullish shifts.",
   "calibration": {
     "SOXL": {
       "width_multiplier": 1.5,
-      "llm_shift_cap": 0.75
+      "llm_shift_cap": 0.5
     },
     "SOXS": {
       "width_multiplier": 1.4,
-      "llm_shift_cap": 0.6
+      "llm_shift_cap": 0.5
     }
   },
   "changelog": [
@@ -229,6 +227,15 @@
       },
       "measure": "direction_rate",
       "note": "Raised the llm_shift_cap for SOXL to 0.75 to prevent directional calls from being too timid during sharp mean-reversion bounces and high-beta momentum surges."
+    },
+    {
+      "version": 22,
+      "date": "2026-11-16T06:00-05:00",
+      "accuracy_before": {
+        "SOXL": 0.3
+      },
+      "measure": "direction_rate",
+      "note": "Lowered llm_shift_cap from 0.75 to 0.5 to reduce overconfident directional misses during volatile trend transitions, and updated news rules to prevent premature bullish mean-reversion calls when regulatory or risk-off momentum is active."
     }
   ]
 }

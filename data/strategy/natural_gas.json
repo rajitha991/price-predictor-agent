@@ -1,6 +1,6 @@
 {
   "group": "natural_gas",
-  "version": 28,
+  "version": 29,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "natural gas weather forecast GFS ECMWF HDD 15 day",
@@ -8,7 +8,7 @@
     "EIA natural gas storage report estimate",
     "US dry gas production Bcf daily",
     "LNG feedgas flows Sabine Pass Freeport",
-    "natural gas short interest open interest"
+    "natural gas storage surplus deficit inventory"
   ],
   "news_tickers": [
     "EQT",
@@ -16,8 +16,8 @@
     "AR",
     "CHK",
     "RRC",
-    "SWN",
-    "CTRA"
+    "CTRA",
+    "Cheniere"
   ],
   "market_indicators": [
     "NG=F",
@@ -33,15 +33,15 @@
   "news_focus": [
     "Prioritize GFS/ECMWF weather model divergence over the 15-day horizon; if models disagree, assume volatility and avoid aggressive directional bets.",
     "Track daily production and LNG feedgas flows as the primary 'hard' data points; ignore general energy sector news that lacks specific volume or price impact.",
-    "Identify 'oversold' conditions by checking if BOIL has dropped for 3+ consecutive sessions; in these cases, prioritize mean-reversion signals over fundamental bearishness.",
+    "Closely monitor weekly EIA storage reports and prompt storage surprises, as unexpected builds or draws heavily dictate short-term sentiment in shoulder or winter months.",
     "Monitor the spread between Henry Hub and TTF; a widening spread often indicates export demand pressure that supports US prices."
   ],
-  "news_rules": "Stop over-weighting 'bearish fundamentals' (storage/surplus) when the price is already in a multi-day downtrend; these are often priced in. If the market is testing support, prioritize potential short-squeeze catalysts over bearish storage data.",
-  "sentiment_rules": "If BOIL has declined for 3+ days, the default bias must be neutral or bullish unless a fresh, major negative weather catalyst appears. Do not predict further downside after a significant selloff; look for exhaustion patterns in KOLD and momentum shifts in NG=F.",
+  "news_rules": "Do not dismiss bearish storage data or surplus reports when the market is in a structural downtrend; reconcile weather forecasts with actual inventory levels rather than assuming a contrarian bounce.",
+  "sentiment_rules": "Avoid forcing mean-reversion guesses ('oversold bounce') on leveraged ETFs like BOIL during active trend continuations; respect the prevailing 24h-72h price momentum unless a major fundamental weather or supply shift occurs.",
   "calibration": {
     "BOIL": {
       "width_multiplier": 1.9,
-      "llm_shift_cap": 0.75
+      "llm_shift_cap": 0.5
     }
   },
   "changelog": [
@@ -282,6 +282,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap to allow the model to more aggressively flip to bullish when momentum shifts occur, and added explicit rules to prevent 'bearish bias' after multi-day selloffs where fundamentals are already priced in."
+    },
+    {
+      "version": 29,
+      "date": "2026-11-16T06:00-05:00",
+      "accuracy_before": {
+        "BOIL": 0.5
+      },
+      "measure": "direction_rate",
+      "note": "Lowered llm_shift_cap to 0.5 to reduce over-aggressive directional overrides and added strict focus on EIA storage inventory surprises to prevent mistaking structural selloffs for mean-reversion bounces."
     }
   ]
 }

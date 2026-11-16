@@ -1,14 +1,13 @@
 {
   "group": "silver",
-  "version": 21,
+  "version": 22,
   "seed_hash": "d4efc01e46",
   "news_queries": [
-    "silver futures overnight price action",
-    "silver market sentiment liquidation exhaustion",
-    "gold silver ratio trend",
-    "US Treasury yields 10y impact on silver",
-    "silver ETF SLV net inflows outflows",
-    "precious metals market volatility VIX"
+    "silver futures trend SI=F",
+    "silver price liquidation exhaustion",
+    "gold silver ratio movement",
+    "US dollar index DX-Y.NYB silver impact",
+    "US 10-year treasury yield precious metals"
   ],
   "news_tickers": [
     "AGQ",
@@ -16,8 +15,6 @@
     "PAAS",
     "HL",
     "CDE",
-    "FSM",
-    "WPM",
     "SILJ"
   ],
   "market_indicators": [
@@ -29,22 +26,19 @@
     "ES=F",
     "SLV",
     "SIL",
-    "ZSL",
-    "US10Y",
-    "DXY"
+    "ZSL"
   ],
   "news_focus": [
-    "Prioritize immediate 12-hour momentum over long-term structural narratives; silver is highly sensitive to 12-hour DXY and Treasury yield shifts.",
-    "Treat 'liquidation' headlines as a contrarian signal only if SI=F has dropped >3% in the previous 24 hours; otherwise, assume trend continuation.",
-    "Ignore 'geopolitical tension' narratives unless they are accompanied by a measurable move in Gold (GC=F) or a drop in DXY.",
-    "Focus on the Gold-Silver ratio: if Gold is rising and Silver is lagging, expect a catch-up move in Silver (bullish)."
+    "Prioritize the prevailing 72-hour trend over premature contrarian mean-reversion guesses; do not attempt to catch falling knives during strong liquidations.",
+    "Follow the momentum of SI=F and GC=F strictly; if silver is dropping across 24 to 72 hours, default to continuation unless a hard technical level or yield reversal is confirmed.",
+    "Ignore 'liquidation exhaustion' narratives unless accompanied by a verified intraday reversal in SI=F and a drop in DXY or yields."
   ],
-  "news_rules": "Do not over-index on 'safe haven' narratives during equity sell-offs; silver often trades as an industrial metal first during margin calls. If the 12-hour price action is flat, default to the direction of the last 72-hour trend rather than attempting to predict a reversal. If SI=F is down >2% in 12 hours, do not predict a bounce unless there is a specific catalyst (e.g., central bank intervention or massive yield drop).",
-  "sentiment_rules": "If VIX is rising, assume silver will face selling pressure unless Gold is simultaneously rallying. Do not predict a mean-reversion bounce solely because a price drop 'looks excessive'; require a confirmed stabilization in SI=F or a reversal in DXY/Yields before flipping to bullish.",
+  "news_rules": "Avoid predicting bounces solely because a drop looks excessive or a VIX spike suggests exhaustion. If the 72-hour trend is downward and momentum is negative, maintain the bearish direction. Respect trend continuation rules over speculative bottoms.",
+  "sentiment_rules": "When the dollar and yields are rising alongside falling silver, treat sentiment as firmly risk-off and do not flip bullish without a confirmed price stabilization in SI=F.",
   "calibration": {
     "AGQ": {
       "width_multiplier": 1.2,
-      "llm_shift_cap": 0.4
+      "llm_shift_cap": 0.5
     }
   },
   "changelog": [
@@ -228,6 +222,15 @@
       },
       "measure": "direction_rate",
       "note": "Reduced llm_shift_cap to prevent over-reaction to news noise and added stricter rules to avoid 'catching falling knives' by requiring confirmed stabilization in SI=F before predicting reversals."
+    },
+    {
+      "version": 22,
+      "date": "2026-11-16T06:00-05:00",
+      "accuracy_before": {
+        "AGQ": 0.45
+      },
+      "measure": "direction_rate",
+      "note": "Adjusted strategy to eliminate premature contrarian mean-reversion calls that repeatedly failed during strong downward trends, emphasizing strict adherence to 72-hour momentum and confirmed price stabilization."
     }
   ]
 }

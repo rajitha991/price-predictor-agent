@@ -1,44 +1,71 @@
-[2026-11-15 23:00:33] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
-[2026-11-15 23:00:37] semiconductors: evidence {'headlines_google_news': 0, 'headlines_finnhub': 24, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 11, 'alpha_vantage_avg_sentiment': 0}
-[2026-11-15 23:00:38] AI call -> gemini-3.8-flash
-[2026-11-15 23:02:36] Gemini gemini-3.8-flash failed: 504 Deadline expired before operation could complete.
-[2026-11-15 23:02:36] AI call -> gemini-3.7-flash
-[2026-11-15 23:04:34] Gemini gemini-3.7-flash failed: 504 Deadline expired before operation could complete.
-[2026-11-15 23:04:34] AI call -> gemini-3.5-flash-lite
-[2026-11-15 23:04:35] gemini-3.5-flash-lite answered in 1s
+[2026-11-16 11:00:41] AGQ: scored 2026-11-13-PM range 38.71-43.71 actual 40.45 at Mon 05:59: direction right, score 63.0% (predicted -2.74%, actual -4.35%), range HIT
+[2026-11-16 11:00:41] AGQ: scored 2026-11-14-AM range 39.08-43.64 actual 40.45 at Mon 05:59: direction right, score 50.3% (predicted -2.04%, actual -4.06%), range HIT
+[2026-11-16 11:00:41] AGQ: scored 2026-11-14-PM range 39.08-43.64 actual 40.45 at Mon 05:59: direction right, score 50.3% (predicted -2.04%, actual -4.06%), range HIT
+[2026-11-16 11:00:41] AGQ: scored 2026-11-15-AM range 39.08-43.59 actual 40.45 at Mon 05:59: direction right, score 51.5% (predicted -2.09%, actual -4.06%), range HIT
+[2026-11-16 11:00:41] AGQ: scored 2026-11-15-PM range 39.08-43.59 actual 40.45 at Mon 05:59: direction right, score 51.5% (predicted -2.09%, actual -4.06%), range HIT
+[2026-11-16 11:00:41] BOIL: scored 2026-11-13-PM range 16.87-18.79 actual 17.66 at Mon 05:59: direction right, score 84.1% (predicted -3.99%, actual -4.75%), range HIT
+[2026-11-16 11:00:41] BOIL: scored 2026-11-14-AM range 17.45-19.53 actual 17.66 at Mon 05:59: direction right, score 7.0% (predicted -0.32%, actual -4.64%), range HIT
+[2026-11-16 11:00:41] BOIL: scored 2026-11-14-PM range 17.10-19.15 actual 17.66 at Mon 05:59: direction right, score 50.0% (predicted -2.32%, actual -4.64%), range HIT
+[2026-11-16 11:00:41] BOIL: scored 2026-11-15-AM range 17.27-19.33 actual 17.66 at Mon 05:59: direction right, score 29.1% (predicted -1.35%, actual -4.64%), range HIT
+[2026-11-16 11:00:41] BOIL: scored 2026-11-15-PM range 17.80-19.92 actual 17.66 at Mon 05:59: direction WRONG, score 0.0% (predicted +1.67%, actual -4.64%), range MISS
+[2026-11-16 11:00:41] BTC: scored 2026-11-13-PM range 29.28-31.16 actual 28.45 at Mon 05:12: direction right, score 16.7% (predicted -1.15%, actual -6.87%), range MISS
+[2026-11-16 11:00:41] BTC: scored 2026-11-14-AM range 29.10-30.97 actual 28.45 at Mon 05:12: direction right, score 15.1% (predicted -0.92%, actual -6.11%), range MISS
+[2026-11-16 11:00:41] BTC: scored 2026-11-14-PM range 29.07-31.13 actual 28.45 at Mon 05:12: direction right, score 11.9% (predicted -0.73%, actual -6.11%), range MISS
+[2026-11-16 11:00:41] BTC: scored 2026-11-15-AM range 29.36-31.45 actual 28.45 at Mon 05:12: direction WRONG, score 0.0% (predicted +0.30%, actual -6.11%), range MISS
+[2026-11-16 11:00:41] BTC: scored 2026-11-15-PM range 29.07-31.13 actual 28.45 at Mon 05:12: direction right, score 11.9% (predicted -0.73%, actual -6.11%), range MISS
+[2026-11-16 11:00:42] SOXL: scored 2026-11-13-PM range 46.33-58.39 actual 52.41 at Mon 05:59: direction right, score 89.8% (predicted -7.03%, actual -6.31%), range HIT
+[2026-11-16 11:00:42] SOXL: scored 2026-11-14-AM range 47.61-58.86 actual 52.41 at Mon 05:59: direction right, score 83.8% (predicted -4.92%, actual -5.87%), range HIT
+[2026-11-16 11:00:42] SOXL: scored 2026-11-14-PM range 51.56-62.52 actual 52.41 at Mon 05:59: direction WRONG, score 0.0% (predicted +1.98%, actual -5.87%), range HIT
+[2026-11-16 11:00:42] SOXL: scored 2026-11-15-AM range 48.70-58.96 actual 52.41 at Mon 05:59: direction right, score 63.9% (predicted -3.75%, actual -5.87%), range HIT
+[2026-11-16 11:00:42] SOXL: scored 2026-11-15-PM range 48.70-58.96 actual 52.41 at Mon 05:59: direction right, score 63.9% (predicted -3.75%, actual -5.87%), range HIT
+[2026-11-16 11:00:42] USO: scored 2026-11-13-PM range 139.57-148.96 actual 144.86 at Mon 05:59: direction right, score 61.9% (predicted -1.21%, actual -0.75%), range HIT
+[2026-11-16 11:00:42] USO: scored 2026-11-14-AM range 140.69-149.19 actual 144.86 at Mon 05:59: direction right, score 98.2% (predicted -0.75%, actual -0.76%), range HIT
+[2026-11-16 11:00:42] USO: scored 2026-11-14-PM range 140.24-149.68 actual 144.86 at Mon 05:59: direction right, score 98.2% (predicted -0.75%, actual -0.76%), range HIT
+[2026-11-16 11:00:42] USO: scored 2026-11-15-AM range 140.24-149.51 actual 144.86 at Mon 05:59: direction right, score 94.9% (predicted -0.80%, actual -0.76%), range HIT
+[2026-11-16 11:00:42] USO: scored 2026-11-15-PM range 140.24-149.51 actual 144.86 at Mon 05:59: direction right, score 94.9% (predicted -0.80%, actual -0.76%), range HIT
+[2026-11-16 11:00:44] AI call -> gemini-3.8-flash
+[2026-11-16 11:02:42] Gemini gemini-3.8-flash failed: 504 Deadline expired before operation could complete.
+[2026-11-16 11:02:42] AI call -> gemini-3.7-flash
+[2026-11-16 11:04:41] Gemini gemini-3.7-flash failed: 504 Deadline expired before operation could complete.
+[2026-11-16 11:04:41] AI call -> gemini-3.5-flash-lite
+[2026-11-16 11:04:43] gemini-3.5-flash-lite answered in 2s
+[2026-11-16 11:04:43] semiconductors: strategy -> v22: Lowered llm_shift_cap from 0.75 to 0.5 to reduce overconfident directional misses during volatile trend transitions, and updated news rules to prevent premature bullish mean-reversion calls when regulatory or risk-off momentum is active.
+[2026-11-16 11:04:43] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
+[2026-11-16 11:04:47] semiconductors: evidence {'headlines_google_news': 1, 'headlines_finnhub': 24, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 1, 'earnings_until_target': 0, 'market_indicators': 11, 'alpha_vantage_avg_sentiment': 0}
+[2026-11-16 11:04:47] AI call -> gemini-3.8-flash
+[2026-11-16 11:06:46] Gemini gemini-3.8-flash failed: 504 Deadline expired before operation could complete.
+[2026-11-16 11:06:46] AI call -> gemini-3.7-flash
+[2026-11-16 11:08:44] Gemini gemini-3.7-flash failed: 504 Deadline expired before operation could complete.
+[2026-11-16 11:08:44] AI call -> gemini-3.5-flash-lite
+[2026-11-16 11:08:45] gemini-3.5-flash-lite answered in 1s
+[2026-11-16 11:08:50] AI call -> gemini-3.8-flash
+[2026-11-16 11:08:51] Gemini gemini-3.8-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-11-16 11:08:56] AI call -> gemini-3.5-flash-lite
+[2026-11-16 11:08:58] gemini-3.5-flash-lite answered in 2s
+[2026-11-16 11:08:58] natural_gas: strategy -> v29: Lowered llm_shift_cap to 0.5 to reduce over-aggressive directional overrides and added strict focus on EIA storage inventory surprises to prevent mistaking structural selloffs for mean-reversion bounces.
 HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: US10Y"}}}
 $US10Y: No data found, symbol may be delisted
-[2026-11-15 23:04:39] natural_gas: evidence {'headlines_google_news': 0, 'headlines_finnhub': 13, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 8, 'alpha_vantage_avg_sentiment': 0}
-[2026-11-15 23:04:40] AI call -> gemini-3.8-flash
-[2026-11-15 23:06:28] gemini-3.8-flash answered in 108s
-[2026-11-15 23:06:31] crude_oil: evidence {'headlines_google_news': 0, 'headlines_finnhub': 14, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
-[2026-11-15 23:06:31] AI call -> gemini-3.8-flash
-[2026-11-15 23:06:32] Gemini gemini-3.8-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2026-11-15 23:06:37] AI call -> gemini-3.7-flash
-[2026-11-15 23:08:36] Gemini gemini-3.7-flash failed: 504 Deadline expired before operation could complete.
-[2026-11-15 23:08:36] AI call -> gemini-3.5-flash-lite
-[2026-11-15 23:08:37] gemini-3.5-flash-lite answered in 1s
-[2026-11-15 23:08:41] bitcoin: evidence {'headlines_google_news': 2, 'headlines_finnhub': 23, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 11, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
-[2026-11-15 23:08:42] AI call -> gemini-3.8-flash
-[2026-11-15 23:10:40] Gemini gemini-3.8-flash failed: 504 Deadline expired before operation could complete.
-[2026-11-15 23:10:40] AI call -> gemini-3.7-flash
-[2026-11-15 23:12:38] Gemini gemini-3.7-flash failed: 504 Deadline expired before operation could complete.
-[2026-11-15 23:12:38] AI call -> gemini-3.5-flash-lite
-[2026-11-15 23:12:39] gemini-3.5-flash-lite answered in 2s
-$DXY: possibly delisted; no price data found  (period=5d)
-[2026-11-15 23:12:43] silver: evidence {'headlines_google_news': 0, 'headlines_finnhub': 12, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 9, 'alpha_vantage_avg_sentiment': 0}
-[2026-11-15 23:12:44] AI call -> gemini-3.8-flash
-[2026-11-15 23:14:42] Gemini gemini-3.8-flash failed: 504 Deadline expired before operation could complete.
-[2026-11-15 23:14:42] AI call -> gemini-3.7-flash
-[2026-11-15 23:15:42] gemini-3.7-flash answered in 60s
-[2026-11-15 23:15:43] AI call -> gemini-3.7-flash
-[2026-11-15 23:15:46] Gemini gemini-3.7-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2026-11-15 23:15:49] AI call -> gemini-3.5-flash-lite
-[2026-11-15 23:15:51] gemini-3.5-flash-lite answered in 2s
-[2026-11-15 23:15:51] SOXL: 55.68 -> 48.70 - 58.96 (down, conf 0.65)
-[2026-11-15 23:15:51] BOIL: 18.52 -> 17.80 - 19.92 (up, conf 0.60)
-[2026-11-15 23:15:51] USO: 145.97 -> 140.24 - 149.51 (down, conf 0.60)
-[2026-11-15 23:15:51] BTC: 30.30 -> 29.07 - 31.13 (down, conf 0.65)
-[2026-11-15 23:15:51] AGQ: 42.16 -> 39.08 - 43.59 (down, conf 0.65)
-[2026-11-15 23:15:51] AI calls this run: 14, answered by: {'gemini-3.5-flash-lite': 4, 'gemini-3.8-flash': 1, 'gemini-3.7-flash': 1}, budget left 160s
-[2026-11-15 23:15:52] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com
+[2026-11-16 11:09:03] natural_gas: evidence {'headlines_google_news': 0, 'headlines_finnhub': 14, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 1, 'earnings_until_target': 0, 'market_indicators': 8, 'alpha_vantage_avg_sentiment': 0}
+[2026-11-16 11:09:03] AI call -> gemini-3.5-flash-lite
+[2026-11-16 11:09:04] gemini-3.5-flash-lite answered in 1s
+[2026-11-16 11:09:09] crude_oil: evidence {'headlines_google_news': 0, 'headlines_finnhub': 18, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 1, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
+[2026-11-16 11:09:09] AI call -> gemini-3.5-flash-lite
+[2026-11-16 11:09:11] gemini-3.5-flash-lite answered in 2s
+[2026-11-16 11:09:14] bitcoin: evidence {'headlines_google_news': 1, 'headlines_finnhub': 23, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 1, 'earnings_until_target': 0, 'market_indicators': 11, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
+[2026-11-16 11:09:15] AI call -> gemini-3.5-flash-lite
+[2026-11-16 11:09:16] gemini-3.5-flash-lite answered in 1s
+[2026-11-16 11:09:21] AI call -> gemini-3.5-flash-lite
+[2026-11-16 11:09:23] gemini-3.5-flash-lite answered in 2s
+[2026-11-16 11:09:23] silver: strategy -> v22: Adjusted strategy to eliminate premature contrarian mean-reversion calls that repeatedly failed during strong downward trends, emphasizing strict adherence to 72-hour momentum and confirmed price stabilization.
+[2026-11-16 11:09:26] silver: evidence {'headlines_google_news': 0, 'headlines_finnhub': 13, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 1, 'earnings_until_target': 0, 'market_indicators': 9, 'alpha_vantage_avg_sentiment': 0}
+[2026-11-16 11:09:27] AI call -> gemini-3.5-flash-lite
+[2026-11-16 11:09:28] gemini-3.5-flash-lite answered in 1s
+[2026-11-16 11:09:33] AI call -> gemini-3.5-flash-lite
+[2026-11-16 11:09:35] gemini-3.5-flash-lite answered in 2s
+[2026-11-16 11:09:35] SOXL: 52.55 -> 39.56 - 56.98 (down, conf 0.85)
+[2026-11-16 11:09:35] BOIL: 17.70 -> 15.28 - 18.39 (down, conf 0.80)
+[2026-11-16 11:09:35] USO: 144.86 -> 138.40 - 148.20 (down, conf 0.75)
+[2026-11-16 11:09:35] BTC: 28.45 -> 27.37 - 29.09 (down, conf 0.70)
+[2026-11-16 11:09:35] AGQ: 40.54 -> 36.65 - 41.77 (down, conf 0.85)
+[2026-11-16 11:09:35] AI calls this run: 14, answered by: {'gemini-3.5-flash-lite': 9}, budget left 545s
+[2026-11-16 11:09:36] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com
