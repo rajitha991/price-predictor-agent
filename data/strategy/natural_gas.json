@@ -1,6 +1,6 @@
 {
   "group": "natural_gas",
-  "version": 29,
+  "version": 30,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "natural gas weather forecast GFS ECMWF HDD 15 day",
@@ -37,11 +37,11 @@
     "Monitor the spread between Henry Hub and TTF; a widening spread often indicates export demand pressure that supports US prices."
   ],
   "news_rules": "Do not dismiss bearish storage data or surplus reports when the market is in a structural downtrend; reconcile weather forecasts with actual inventory levels rather than assuming a contrarian bounce.",
-  "sentiment_rules": "Avoid forcing mean-reversion guesses ('oversold bounce') on leveraged ETFs like BOIL during active trend continuations; respect the prevailing 24h-72h price momentum unless a major fundamental weather or supply shift occurs.",
+  "sentiment_rules": "Strictly follow prevailing 24h-72h price momentum on leveraged ETFs like BOIL rather than guessing oversold mean-reversion bounces; avoid catching falling knives during active trend continuations.",
   "calibration": {
     "BOIL": {
       "width_multiplier": 1.9,
-      "llm_shift_cap": 0.5
+      "llm_shift_cap": 0.3
     }
   },
   "changelog": [
@@ -291,6 +291,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered llm_shift_cap to 0.5 to reduce over-aggressive directional overrides and added strict focus on EIA storage inventory surprises to prevent mistaking structural selloffs for mean-reversion bounces."
+    },
+    {
+      "version": 30,
+      "date": "2026-11-17T06:00-05:00",
+      "accuracy_before": {
+        "BOIL": 0.55
+      },
+      "measure": "direction_rate",
+      "note": "Lowered the llm_shift_cap to 0.3 to reduce overconfident directional overrides when technical momentum and fundamental data are contradictory, and tightened sentiment rules to prevent falling into fake oversold bounce traps on BOIL."
     }
   ]
 }

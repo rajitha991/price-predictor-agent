@@ -1,13 +1,14 @@
 {
   "group": "semiconductors",
-  "version": 22,
+  "version": 23,
   "seed_hash": "3d29b6c4bf",
   "news_queries": [
-    "semiconductor export controls policy update",
-    "Nvidia TSMC stock price catalyst news",
-    "AI hardware server spending capex earnings",
+    "Nvidia leadership change governance impact",
+    "semiconductor export controls US China policy",
+    "AI server hardware capex spending cuts",
+    "Applied Materials earnings guidance outlook",
     "SOX semiconductor index overnight movers",
-    "Applied Materials earnings guidance outlook"
+    "TSMC revenue capacity utilization updates"
   ],
   "news_tickers": [
     "NVDA",
@@ -17,7 +18,8 @@
     "MU",
     "AMAT",
     "INTC",
-    "ARM"
+    "ARM",
+    "QCOM"
   ],
   "market_indicators": [
     "NQ=F",
@@ -33,20 +35,20 @@
     "DX-Y.NYB"
   ],
   "news_focus": [
-    "Prioritize immediate regulatory updates, export controls, and forward-looking earnings over stale narrative debates.",
+    "Prioritize active regulatory headwinds, export curbs, and company-specific governance/leadership shocks over stale narrative debates or optimistic dip-buying assumptions.",
     "Distinguish between genuine trend continuations and overextended mean-reversion bounces in high-beta leveraged products like SOXL.",
-    "Focus heavily on primary bellwethers (NVDA, TSM, AMAT) for true sector momentum."
+    "Focus heavily on primary bellwethers (NVDA, TSM, AMAT) for true sector momentum and sentiment shifts."
   ],
-  "news_rules": "Do not over-index on mean-reversion assumptions following severe multi-day sell-offs; respect active regulatory and governance headwinds (such as trade curbs and leadership changes) that can drive sustained downside. Avoid treating all sharp drops as temporary dips.",
-  "sentiment_rules": "Anchor short-term directional decisions strictly to the 12-hour delta of NQ=F, SMH, and Asian counterparts, while respecting macro volatility spikes (^VIX, ^VXN). When risk-off momentum accelerates, do not prematurely fight the trend with aggressive counter-trend bullish shifts.",
+  "news_rules": "Do not attempt to catch falling knives or over-index on mean-reversion following severe multi-day sell-offs when active regulatory, trade, or leadership headwinds are present. Respect persistent downside momentum rather than assuming quick technical bounces.",
+  "sentiment_rules": "Anchor directional decisions strictly to the immediate 12-hour delta of NQ=F, SMH, and Asian counterparts, while strictly respecting volatility spikes (^VIX, ^VXN). When risk-off momentum accelerates, do not prematurely fight the trend with counter-trend bullish shifts based on stale fundamental narratives.",
   "calibration": {
     "SOXL": {
       "width_multiplier": 1.5,
-      "llm_shift_cap": 0.5
+      "llm_shift_cap": 0.4
     },
     "SOXS": {
       "width_multiplier": 1.4,
-      "llm_shift_cap": 0.5
+      "llm_shift_cap": 0.4
     }
   },
   "changelog": [
@@ -236,6 +238,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered llm_shift_cap from 0.75 to 0.5 to reduce overconfident directional misses during volatile trend transitions, and updated news rules to prevent premature bullish mean-reversion calls when regulatory or risk-off momentum is active."
+    },
+    {
+      "version": 23,
+      "date": "2026-11-17T06:00-05:00",
+      "accuracy_before": {
+        "SOXL": 0.4
+      },
+      "measure": "direction_rate",
+      "note": "Lowered llm_shift_cap to 0.4 and updated news rules to strongly discourage premature mean-reversion buying during active regulatory and governance headwinds, addressing recurring losses from fighting strong downward momentum."
     }
   ]
 }
