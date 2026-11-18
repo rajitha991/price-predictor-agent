@@ -1,6 +1,6 @@
 {
   "group": "semiconductors",
-  "version": 23,
+  "version": 24,
   "seed_hash": "3d29b6c4bf",
   "news_queries": [
     "Nvidia leadership change governance impact",
@@ -44,11 +44,11 @@
   "calibration": {
     "SOXL": {
       "width_multiplier": 1.5,
-      "llm_shift_cap": 0.4
+      "llm_shift_cap": 0.3
     },
     "SOXS": {
       "width_multiplier": 1.4,
-      "llm_shift_cap": 0.4
+      "llm_shift_cap": 0.3
     }
   },
   "changelog": [
@@ -247,6 +247,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered llm_shift_cap to 0.4 and updated news rules to strongly discourage premature mean-reversion buying during active regulatory and governance headwinds, addressing recurring losses from fighting strong downward momentum."
+    },
+    {
+      "version": 24,
+      "date": "2026-11-18T06:00-05:00",
+      "accuracy_before": {
+        "SOXL": 0.45
+      },
+      "measure": "direction_rate",
+      "note": "Lowered llm_shift_cap slightly to 0.3 to reduce over-aggressive directional flips during choppy mean-reversion phases, ensuring greater alignment with underlying statistical momentum."
     }
   ]
 }

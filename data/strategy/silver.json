@@ -1,14 +1,14 @@
 {
   "group": "silver",
-  "version": 23,
+  "version": 24,
   "seed_hash": "d4efc01e46",
   "news_queries": [
-    "silver futures SI=F price action",
-    "gold silver ratio trend",
-    "US dollar index DXY impact on silver",
-    "10-year treasury yield precious metals correlation",
-    "silver market liquidation momentum",
-    "industrial demand silver vs investment demand"
+    "silver futures SI=F technical trend analysis",
+    "US dollar index DXY trend impact on commodities",
+    "10-year treasury yield impact on silver",
+    "silver industrial demand vs investment flows",
+    "gold silver ratio trend analysis",
+    "silver market sentiment and positioning"
   ],
   "news_tickers": [
     "AGQ",
@@ -30,19 +30,22 @@
     "SLV",
     "SIL",
     "ZSL",
-    "COPX"
+    "COPX",
+    "US10Y",
+    "DXY"
   ],
   "news_focus": [
-    "Prioritize trend-following over mean-reversion; the 72-hour trend in SI=F is the primary signal.",
-    "Treat 'liquidation exhaustion' as a trap unless SI=F shows a clear, sustained 12-hour reversal confirmed by a drop in DXY or yields.",
-    "If SI=F is down for 72 hours, assume continuation unless there is a specific, high-impact macro catalyst (e.g., Fed pivot, major geopolitical shock) that breaks the correlation with the dollar."
+    "Prioritize the 72-hour trend in SI=F above all else; do not attempt to call bottoms.",
+    "Ignore 'liquidation exhaustion' narratives entirely; they have been the primary cause of incorrect contrarian calls.",
+    "If SI=F is in a 72-hour downtrend, the default bias must be bearish unless there is a confirmed, high-impact macro catalyst (e.g., Fed pivot) that breaks the correlation with the dollar.",
+    "Treat silver as a high-beta industrial risk asset; it only acts as a safe haven if Gold (GC=F) is rallying significantly."
   ],
-  "news_rules": "Strictly forbid contrarian calls based on 'excessive' drops or VIX spikes. If the 72-hour trend is negative, the default position must be bearish. Only flip bullish if SI=F closes above its 12-hour moving average and DXY shows weakness.",
-  "sentiment_rules": "When DXY and yields are rising, sentiment is bearish for silver regardless of 'value' arguments. Ignore 'safe-haven' narratives for silver unless Gold (GC=F) is simultaneously rallying strongly; if Gold is flat or down, silver is purely an industrial risk asset.",
+  "news_rules": "Strictly forbid contrarian calls based on 'excessive' drops, VIX spikes, or 'oversold' conditions. If the 72-hour trend is negative, the default position must be bearish. Only flip bullish if SI=F closes above its 12-hour moving average AND DXY shows clear, sustained weakness.",
+  "sentiment_rules": "When DXY and yields are rising, sentiment is bearish for silver regardless of 'value' arguments. If Gold (GC=F) is flat or down, ignore all safe-haven narratives. If the 72-hour trend is negative, assume continuation of the trend.",
   "calibration": {
     "AGQ": {
       "width_multiplier": 1.4,
-      "llm_shift_cap": 0.3
+      "llm_shift_cap": 0.2
     }
   },
   "changelog": [
@@ -244,6 +247,15 @@
       },
       "measure": "direction_rate",
       "note": "Reduced llm_shift_cap to prevent the model from over-interpreting 'exhaustion' signals and added industrial metal indicators (COPX, FCX) to better gauge silver's industrial risk profile versus its safe-haven narrative."
+    },
+    {
+      "version": 24,
+      "date": "2026-11-18T06:00-05:00",
+      "accuracy_before": {
+        "AGQ": 0.5
+      },
+      "measure": "direction_rate",
+      "note": "Removed all instructions regarding 'liquidation exhaustion' as they were consistently causing false contrarian calls. Lowered llm_shift_cap to 0.2 to force the model to stick closer to the statistical trend baseline and prevent over-confident, incorrect reversals."
     }
   ]
 }

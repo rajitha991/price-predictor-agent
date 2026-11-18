@@ -1,11 +1,11 @@
 {
   "group": "natural_gas",
-  "version": 30,
+  "version": 31,
   "seed_hash": "cea4cadc36",
   "news_queries": [
-    "natural gas weather forecast GFS ECMWF HDD 15 day",
-    "Henry Hub prompt cash natural gas price daily",
-    "EIA natural gas storage report estimate",
+    "natural gas weather forecast GFS ECMWF 15 day",
+    "Henry Hub prompt cash natural gas price",
+    "EIA natural gas storage report",
     "US dry gas production Bcf daily",
     "LNG feedgas flows Sabine Pass Freeport",
     "natural gas storage surplus deficit inventory"
@@ -17,7 +17,8 @@
     "CHK",
     "RRC",
     "CTRA",
-    "Cheniere"
+    "SWN",
+    "COP"
   ],
   "market_indicators": [
     "NG=F",
@@ -28,7 +29,8 @@
     "CL=F",
     "DX-Y.NYB",
     "^VIX",
-    "US10Y"
+    "US10Y",
+    "XLE"
   ],
   "news_focus": [
     "Prioritize GFS/ECMWF weather model divergence over the 15-day horizon; if models disagree, assume volatility and avoid aggressive directional bets.",
@@ -36,20 +38,15 @@
     "Closely monitor weekly EIA storage reports and prompt storage surprises, as unexpected builds or draws heavily dictate short-term sentiment in shoulder or winter months.",
     "Monitor the spread between Henry Hub and TTF; a widening spread often indicates export demand pressure that supports US prices."
   ],
-  "news_rules": "Do not dismiss bearish storage data or surplus reports when the market is in a structural downtrend; reconcile weather forecasts with actual inventory levels rather than assuming a contrarian bounce.",
-  "sentiment_rules": "Strictly follow prevailing 24h-72h price momentum on leveraged ETFs like BOIL rather than guessing oversold mean-reversion bounces; avoid catching falling knives during active trend continuations.",
+  "news_rules": "Do not dismiss bearish storage data or surplus reports when the market is in a structural downtrend; reconcile weather forecasts with actual inventory levels rather than assuming a contrarian bounce. If weather forecasts are neutral, prioritize the 12-hour price action of NG=F over 72-hour momentum.",
+  "sentiment_rules": "Shift from momentum-following to mean-reversion when BOIL RSI (implied by 72h vs 12h moves) indicates extreme exhaustion. If the 12-hour move is diverging from the 72-hour trend, prioritize the 12-hour move as the leading indicator of a trend change.",
   "calibration": {
     "BOIL": {
       "width_multiplier": 1.9,
-      "llm_shift_cap": 0.3
+      "llm_shift_cap": 0.4
     }
   },
   "changelog": [
-    {
-      "version": 1,
-      "date": "2026-10-08T08:46-04:00",
-      "note": "created from config.yaml"
-    },
     {
       "version": 2,
       "date": "2026-10-08T09:05-04:00",
@@ -300,6 +297,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered the llm_shift_cap to 0.3 to reduce overconfident directional overrides when technical momentum and fundamental data are contradictory, and tightened sentiment rules to prevent falling into fake oversold bounce traps on BOIL."
+    },
+    {
+      "version": 31,
+      "date": "2026-11-18T06:00-05:00",
+      "accuracy_before": {
+        "BOIL": 0.5
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to allow for faster reaction to trend reversals and added a rule to prioritize 12-hour price action over 72-hour momentum to avoid getting trapped in stale trends."
     }
   ]
 }
