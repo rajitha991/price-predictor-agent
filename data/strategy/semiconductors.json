@@ -1,24 +1,25 @@
 {
   "group": "semiconductors",
-  "version": 24,
+  "version": 25,
   "seed_hash": "3d29b6c4bf",
   "news_queries": [
-    "Nvidia leadership change governance impact",
+    "Nvidia earnings capex Blackwell demand",
     "semiconductor export controls US China policy",
-    "AI server hardware capex spending cuts",
-    "Applied Materials earnings guidance outlook",
-    "SOX semiconductor index overnight movers",
-    "TSMC revenue capacity utilization updates"
+    "ASML lithography bookings guidance",
+    "TSMC revenue capacity utilization updates",
+    "SOX semiconductor index premarket movers",
+    "Applied Materials Lam Research equipment spending"
   ],
   "news_tickers": [
     "NVDA",
     "TSM",
+    "ASML",
     "AMD",
     "AVGO",
     "MU",
     "AMAT",
+    "LRCX",
     "INTC",
-    "ARM",
     "QCOM"
   ],
   "market_indicators": [
@@ -30,25 +31,26 @@
     "^VXN",
     "2330.TW",
     "8035.T",
+    "ASML",
     "SOXL",
     "^TNX",
     "DX-Y.NYB"
   ],
   "news_focus": [
-    "Prioritize active regulatory headwinds, export curbs, and company-specific governance/leadership shocks over stale narrative debates or optimistic dip-buying assumptions.",
-    "Distinguish between genuine trend continuations and overextended mean-reversion bounces in high-beta leveraged products like SOXL.",
-    "Focus heavily on primary bellwethers (NVDA, TSM, AMAT) for true sector momentum and sentiment shifts."
+    "Evaluate whether headline regulatory shocks (export controls, inquiries) are fresh breaking catalysts or lingering narratives approaching seller exhaustion.",
+    "Monitor equipment supplier bellwethers (ASML, AMAT, LRCX) and TSMC monthly updates as leading demand indicators over backward-looking governance noise.",
+    "Differentiate between intraday trend continuation and high-conviction pre-earnings or oversold short-covering squeezes in 3x leveraged instruments."
   ],
-  "news_rules": "Do not attempt to catch falling knives or over-index on mean-reversion following severe multi-day sell-offs when active regulatory, trade, or leadership headwinds are present. Respect persistent downside momentum rather than assuming quick technical bounces.",
-  "sentiment_rules": "Anchor directional decisions strictly to the immediate 12-hour delta of NQ=F, SMH, and Asian counterparts, while strictly respecting volatility spikes (^VIX, ^VXN). When risk-off momentum accelerates, do not prematurely fight the trend with counter-trend bullish shifts based on stale fundamental narratives.",
+  "news_rules": "Do not chase persistent multi-day regulatory/governance gloom into major support levels or ahead of tier-1 catalysts like NVDA earnings; extreme negative news sentiment often triggers violent +10% relief rallies in SOXL due to short covering. Verify whether positive earnings beats have already been priced into premarket prints before calling for session-long upward continuation.",
+  "sentiment_rules": "When SOXL drops >15% over 72 hours and sentiment hits extreme pessimism (news/sentiment scores <= -0.8), actively check for seller exhaustion and positive divergence in NQ=F or 2330.TW before predicting further downside. Conversely, after massive multi-day rallies (+10%+), avoid chasing late upside momentum if futures show stalling or bond yields (^TNX) tick up.",
   "calibration": {
     "SOXL": {
       "width_multiplier": 1.5,
-      "llm_shift_cap": 0.3
+      "llm_shift_cap": 0.35
     },
     "SOXS": {
       "width_multiplier": 1.4,
-      "llm_shift_cap": 0.3
+      "llm_shift_cap": 0.35
     }
   },
   "changelog": [
@@ -256,6 +258,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered llm_shift_cap slightly to 0.3 to reduce over-aggressive directional flips during choppy mean-reversion phases, ensuring greater alignment with underlying statistical momentum."
+    },
+    {
+      "version": 25,
+      "date": "2026-11-19T06:00-05:00",
+      "accuracy_before": {
+        "SOXL": 0.5
+      },
+      "measure": "direction_rate",
+      "note": "Added ASML to tracked tickers/queries and integrated 10-year yield dynamics alongside VXN to catch extreme short-covering squeezes. Updated focus and rules to treat severe multi-day sell-offs (e.g. >15% over 3 days) as violent relief-rally risks rather than chasing momentum at extreme sentiment exhaustion."
     }
   ]
 }
