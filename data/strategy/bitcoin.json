@@ -1,25 +1,25 @@
 {
   "group": "bitcoin",
-  "version": 20,
+  "version": 21,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
-    "bitcoin ETF inflows outflows daily",
-    "bitcoin short liquidation volume funding rates",
-    "bitcoin support resistance levels key",
-    "crypto market sentiment fear and greed macro",
-    "bitcoin exchange reserves net inflow",
-    "bitcoin whale transactions exchange deposits"
+    "bitcoin spot ETF flows institutional net",
+    "bitcoin funding rate liquidation heat map",
+    "bitcoin coinbase premium index spot demand",
+    "crypto market sentiment fear greed index",
+    "bitcoin miner reserves exchange flow",
+    "federal reserve rate expectations crypto impact"
   ],
   "news_tickers": [
     "IBIT",
     "FBTC",
-    "GBTC",
     "MSTR",
     "COIN",
-    "HOOD",
     "MARA",
     "RIOT",
-    "BITO"
+    "BITO",
+    "USDT-USD",
+    "USDC-USD"
   ],
   "market_indicators": [
     "BTC-USD",
@@ -27,25 +27,25 @@
     "ETH-USD",
     "IBIT",
     "MSTR",
+    "COIN",
     "NQ=F",
     "ES=F",
     "^VIX",
     "DX-Y.NYB",
-    "^TNX",
-    "GC=F"
+    "^TNX"
   ],
   "news_focus": [
-    "prioritize real-time funding rates, liquidation spikes, and order book depth as primary short-term directional triggers",
-    "treat multi-day ETF outflow reports as lagging indicators that are often fully priced in when price stabilizes near support",
-    "evaluate price action at key technical support levels to fade extreme fear headlines and catch mean-reversion bounces",
-    "monitor exchange reserve net flows and open interest changes to detect institutional accumulation versus retail capitulation"
+    "track Coinbase premium and institutional spot buying to verify if bounces have real spot backing or are merely weak derivative squeezes",
+    "do not anticipate mean-reversion bounces solely based on perceived support defense when multi-day outflows and macro yields are surging",
+    "distinguish genuine trend reversals (backed by ETF net inflows and volume expansion) from dead-cat bounces inside persistent downward trends",
+    "monitor US session opening gaps between spot BTC-USD weekend drift and US ETF pricing"
   ],
-  "news_rules": "Do not chase lagging ETF outflow narratives if spot prices successfully defend key technical support zones; treat heavy outflows combined with resilient price action as a contrarian bullish mean-reversion setup. Weigh short-term liquidation exhaustion heavily over broad macro fear.",
-  "sentiment_rules": "Ignore extreme fear readings and headline-driven panics when 12-hour momentum shows stabilization, higher lows, or absorption of bad news. Respect short-term liquidation exhaustion and funding-rate reversals over broad macro panic.",
+  "news_rules": "Avoid assuming support will hold simply because sentiment hits 'Extreme Fear'; falling knife regimes frequently break psychological levels until funding goes deeply negative. Only turn bullish when spot ETF inflows turn positive or BTC-USD leads equity futures higher with expanding volume.",
+  "sentiment_rules": "Respect the prevailing 24-72h momentum over brief 12h bounces unless accompanied by collapsing VIX and strong equity futures. Treat small intraday bounces during high-outflow regimes as exit liquidity rather than sustainable bottoms.",
   "calibration": {
     "BTC": {
-      "width_multiplier": 1.45,
-      "llm_shift_cap": 0.3
+      "width_multiplier": 1.5,
+      "llm_shift_cap": 0.25
     }
   },
   "changelog": [
@@ -217,6 +217,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered llm_shift_cap slightly to reduce over-reliance on volatile headline-driven sentiment swings that repeatedly misjudged short-term directional turns."
+    },
+    {
+      "version": 21,
+      "date": "2026-11-19T18:00-05:00",
+      "accuracy_before": {
+        "BTC": 0.55
+      },
+      "measure": "direction_rate",
+      "note": "Replaced the persistent contrarian 'mean-reversion/support bounce' bias with strict trend-following guidance during high-volume liquidation regimes, while incorporating stablecoin flows and Coinbase premium to track true spot demand over lagging headline sentiment."
     }
   ]
 }
