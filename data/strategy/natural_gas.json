@@ -1,6 +1,6 @@
 {
   "group": "natural_gas",
-  "version": 32,
+  "version": 33,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "natural gas weather forecast GFS ECMWF 15 day",
@@ -8,7 +8,7 @@
     "EIA natural gas storage report",
     "US dry gas production Bcf daily",
     "LNG feedgas flows Sabine Pass Freeport",
-    "natural gas storage surplus deficit inventory"
+    "natural gas market short squeeze indicators"
   ],
   "news_tickers": [
     "EQT",
@@ -18,7 +18,9 @@
     "RRC",
     "CTRA",
     "SWN",
-    "COP"
+    "COP",
+    "CVN",
+    "APA"
   ],
   "market_indicators": [
     "NG=F",
@@ -30,31 +32,25 @@
     "DX-Y.NYB",
     "^VIX",
     "US10Y",
-    "XLE"
+    "XLE",
+    "EOG",
+    "DVN"
   ],
   "news_focus": [
-    "Prioritize GFS/ECMWF weather model divergence over the 15-day horizon; if models disagree, assume volatility and avoid aggressive directional bets.",
-    "Track daily production and LNG feedgas flows as the primary 'hard' data points; ignore general energy sector news that lacks specific volume or price impact.",
-    "Closely monitor weekly EIA storage reports and prompt storage surprises, as unexpected builds or draws heavily dictate short-term sentiment in shoulder or winter months.",
-    "Monitor the spread between Henry Hub and TTF; a widening spread often indicates export demand pressure that supports US prices."
+    "Prioritize weather model divergence (GFS vs ECMWF) as the primary catalyst for 12-hour volatility; if models align on cold, prioritize bullish bias regardless of storage levels.",
+    "Treat 'short squeeze' signals as a distinct regime: when BOIL/NG=F shows high volatility and rising volume, ignore fundamental bearishness (storage builds) until the squeeze exhausts.",
+    "Monitor the 'basis' spread between Henry Hub and regional hubs; if the spread tightens, it indicates local supply gluts that override national bullish sentiment.",
+    "Focus on 12-hour momentum of NG=F over 72-hour trends; the 72-hour trend is often a lagging indicator that traps the model in 'mean reversion' when a breakout is occurring."
   ],
-  "news_rules": "Do not dismiss bearish storage data or surplus reports when the market is in a structural downtrend; reconcile weather forecasts with actual inventory levels rather than assuming a contrarian bounce. If weather forecasts are neutral, prioritize the 12-hour price action of NG=F over 72-hour momentum.",
-  "sentiment_rules": "Shift from momentum-following to mean-reversion when BOIL RSI (implied by 72h vs 12h moves) indicates extreme exhaustion. If the 12-hour move is diverging from the 72-hour trend, prioritize the 12-hour move as the leading indicator of a trend change. Increase responsiveness to short squeezes driven by rapid weather shifts.",
+  "news_rules": "Do not assume mean reversion during high-volatility weather events. If weather forecasts shift colder, prioritize that over storage data. If the 12-hour price action of NG=F is moving against the 72-hour trend, assume the 12-hour move is the new breakout and follow it.",
+  "sentiment_rules": "When BOIL RSI is extreme, look for a 'blow-off top' or 'capitulation bottom' rather than immediate mean reversion. If VIX is rising alongside NG=F, treat the move as a high-conviction trend rather than a noise-driven spike. Ignore stale 72-hour momentum if 12-hour price action shows a clear breakout.",
   "calibration": {
     "BOIL": {
       "width_multiplier": 1.9,
-      "llm_shift_cap": 0.5
+      "llm_shift_cap": 0.7
     }
   },
   "changelog": [
-    {
-      "version": 3,
-      "date": "2026-10-12T06:00-04:00",
-      "accuracy_before": {
-        "BOIL": 0.333
-      },
-      "note": "Expanded BOIL's width_multiplier from 1.0 to 1.4 to accommodate the extreme 2x daily volatility and frequent whipsaws seen in leveraged natural gas tracking. Tightened llm_shift_cap and added bearish sentiment safeguards to prevent chasing false momentum on European/geopolitical headlines when domestic storage or weather fundamentals diverge."
-    },
     {
       "version": 4,
       "date": "2026-10-12T18:00-04:00",
@@ -310,6 +306,15 @@
       },
       "measure": "direction_rate",
       "note": "Raised llm_shift_cap slightly to allow the model to overcome stale baseline trends when high-conviction short-squeeze dynamics and rapid weather shifts occur."
+    },
+    {
+      "version": 33,
+      "date": "2026-11-20T06:00-05:00",
+      "accuracy_before": {
+        "BOIL": 0.55
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to allow the model to follow strong 12-hour momentum breakouts more aggressively. Added specific market indicators (EOG, DVN) and shifted focus to prioritize 12-hour price action over lagging 72-hour trends to avoid 'mean-reversion traps' during short squeezes."
     }
   ]
 }

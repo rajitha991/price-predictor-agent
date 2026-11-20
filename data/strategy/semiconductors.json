@@ -1,6 +1,6 @@
 {
   "group": "semiconductors",
-  "version": 25,
+  "version": 26,
   "seed_hash": "3d29b6c4bf",
   "news_queries": [
     "Nvidia earnings capex Blackwell demand",
@@ -46,7 +46,7 @@
   "calibration": {
     "SOXL": {
       "width_multiplier": 1.5,
-      "llm_shift_cap": 0.35
+      "llm_shift_cap": 0.5
     },
     "SOXS": {
       "width_multiplier": 1.4,
@@ -267,6 +267,15 @@
       },
       "measure": "direction_rate",
       "note": "Added ASML to tracked tickers/queries and integrated 10-year yield dynamics alongside VXN to catch extreme short-covering squeezes. Updated focus and rules to treat severe multi-day sell-offs (e.g. >15% over 3 days) as violent relief-rally risks rather than chasing momentum at extreme sentiment exhaustion."
+    },
+    {
+      "version": 26,
+      "date": "2026-11-20T06:00-05:00",
+      "accuracy_before": {
+        "SOXL": 0.55
+      },
+      "measure": "direction_rate",
+      "note": "Raised llm_shift_cap for SOXL from 0.35 to 0.5 to prevent the model from being too timid to call large directional moves during extreme sentiment reversals and short-covering squeezes."
     }
   ]
 }
