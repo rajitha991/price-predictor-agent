@@ -1,34 +1,38 @@
-[2026-11-21 23:00:39] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
-[2026-11-21 23:00:42] semiconductors: evidence {'headlines_google_news': 8, 'headlines_finnhub': 23, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
-[2026-11-21 23:00:43] AI call -> gemini-3.8-flash
-[2026-11-21 23:01:59] gemini-3.8-flash answered in 76s
+[2026-11-22 11:00:36] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
+[2026-11-22 11:00:40] semiconductors: evidence {'headlines_google_news': 2, 'headlines_finnhub': 23, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 4, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
+[2026-11-22 11:00:41] AI call -> gemini-3.8-flash
+[2026-11-22 11:00:42] Gemini gemini-3.8-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-11-22 11:00:47] AI call -> gemini-3.7-flash
+[2026-11-22 11:01:11] Gemini gemini-3.7-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-11-22 11:01:11] AI call -> gemini-3.5-flash-lite
+[2026-11-22 11:01:17] gemini-3.5-flash-lite answered in 6s
+[2026-11-22 11:01:19] Google News 'natural gas market short squeeze indicators' failed (429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=natural+gas+market+short+squeeze+indicators+when%3A2.0d&hl=en-US&gl=US&ceid=US:en)
 HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: US10Y"}}}
 $US10Y: No data found, symbol may be delisted
-[2026-11-21 23:02:03] natural_gas: evidence {'headlines_google_news': 2, 'headlines_finnhub': 11, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 11, 'alpha_vantage_avg_sentiment': 0}
-[2026-11-21 23:02:03] AI call -> gemini-3.8-flash
-[2026-11-21 23:02:31] Gemini gemini-3.8-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2026-11-21 23:02:31] AI call -> gemini-3.7-flash
-[2026-11-21 23:02:32] Gemini gemini-3.7-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2026-11-21 23:02:37] AI call -> gemini-3.5-flash-lite
-[2026-11-21 23:02:38] gemini-3.5-flash-lite answered in 1s
-[2026-11-21 23:02:41] crude_oil: evidence {'headlines_google_news': 0, 'headlines_finnhub': 18, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
-[2026-11-21 23:02:43] AI call -> gemini-3.5-flash-lite
-[2026-11-21 23:02:44] gemini-3.5-flash-lite answered in 1s
-[2026-11-21 23:02:48] bitcoin: evidence {'headlines_google_news': 32, 'headlines_finnhub': 21, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 11, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
-[2026-11-21 23:02:49] AI call -> gemini-3.5-flash-lite
-[2026-11-21 23:02:51] gemini-3.5-flash-lite answered in 2s
+[2026-11-22 11:01:21] natural_gas: evidence {'headlines_google_news': 2, 'headlines_finnhub': 11, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 4, 'earnings_until_target': 0, 'market_indicators': 11, 'alpha_vantage_avg_sentiment': 0}
+[2026-11-22 11:01:21] AI call -> gemini-3.5-flash-lite
+[2026-11-22 11:01:25] gemini-3.5-flash-lite answered in 4s
+[2026-11-22 11:01:26] Google News 'Middle East oil physical supply outage verified' failed (429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=Middle+East+oil+physical+supply+outage+verified+when%3A2.0d&hl=en-US&gl=US&ceid=US:en)
+[2026-11-22 11:01:29] crude_oil: evidence {'headlines_google_news': 0, 'headlines_finnhub': 19, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 4, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
+[2026-11-22 11:01:29] AI call -> gemini-3.5-flash-lite
+[2026-11-22 11:01:30] gemini-3.5-flash-lite answered in 1s
+[2026-11-22 11:01:31] Google News 'bitcoin coinbase premium index spot demand' failed (429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=bitcoin+coinbase+premium+index+spot+demand+when%3A2.0d&hl=en-US&gl=US&ceid=US:en)
+[2026-11-22 11:01:34] bitcoin: evidence {'headlines_google_news': 3, 'headlines_finnhub': 22, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 4, 'earnings_until_target': 0, 'market_indicators': 11, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
+[2026-11-22 11:01:35] AI call -> gemini-3.5-flash-lite
+[2026-11-22 11:01:36] gemini-3.5-flash-lite answered in 2s
+[2026-11-22 11:01:38] Google News '10-year treasury yield impact on silver' failed (429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=10-year+treasury+yield+impact+on+silver+when%3A2.0d&hl=en-US&gl=US&ceid=US:en)
 $DXY: possibly delisted; no price data found  (period=5d)
-[2026-11-21 23:02:54] silver: evidence {'headlines_google_news': 23, 'headlines_finnhub': 12, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0}
-[2026-11-21 23:02:55] AI call -> gemini-3.5-flash-lite
-[2026-11-21 23:02:57] gemini-3.5-flash-lite answered in 2s
-[2026-11-21 23:03:01] AI call -> gemini-3.5-flash-lite
-[2026-11-21 23:03:02] Gemini gemini-3.5-flash-lite failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2026-11-21 23:03:07] AI call -> gemini-3.1-flash-lite
-[2026-11-21 23:03:10] gemini-3.1-flash-lite answered in 3s
-[2026-11-21 23:03:10] SOXL: 33.37 -> 30.60 - 39.00 (up, conf 0.65)
-[2026-11-21 23:03:10] BOIL: 20.19 -> 19.35 - 21.21 (up, conf 0.55)
-[2026-11-21 23:03:10] USO: 138.67 -> 133.64 - 141.31 (down, conf 0.70)
-[2026-11-21 23:03:10] BTC: 26.05 -> 24.96 - 26.80 (down, conf 0.75)
-[2026-11-21 23:03:10] AGQ: 29.80 -> 27.48 - 31.22 (down, conf 0.80)
-[2026-11-21 23:03:10] AI calls this run: 9, answered by: {'gemini-3.8-flash': 1, 'gemini-3.5-flash-lite': 4, 'gemini-3.1-flash-lite': 1}, budget left 927s
-[2026-11-21 23:03:11] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com
+[2026-11-22 11:01:40] silver: evidence {'headlines_google_news': 0, 'headlines_finnhub': 13, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 4, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0}
+[2026-11-22 11:01:41] AI call -> gemini-3.5-flash-lite
+[2026-11-22 11:01:42] Gemini gemini-3.5-flash-lite failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-11-22 11:01:47] AI call -> gemini-3.1-flash-lite
+[2026-11-22 11:01:48] gemini-3.1-flash-lite answered in 2s
+[2026-11-22 11:01:53] AI call -> gemini-3.1-flash-lite
+[2026-11-22 11:01:56] gemini-3.1-flash-lite answered in 3s
+[2026-11-22 11:01:56] SOXL: 33.37 -> 28.05 - 35.64 (down, conf 0.85)
+[2026-11-22 11:01:56] BOIL: 20.19 -> 19.45 - 21.30 (up, conf 0.55)
+[2026-11-22 11:01:56] USO: 138.67 -> 132.71 - 141.15 (down, conf 0.75)
+[2026-11-22 11:01:56] BTC: 26.05 -> 24.89 - 26.71 (down, conf 0.70)
+[2026-11-22 11:01:56] AGQ: 29.80 -> 27.23 - 31.33 (down, conf 0.80)
+[2026-11-22 11:01:56] AI calls this run: 9, answered by: {'gemini-3.5-flash-lite': 4, 'gemini-3.1-flash-lite': 2}, budget left 997s
+[2026-11-22 11:01:57] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com
