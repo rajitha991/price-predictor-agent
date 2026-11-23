@@ -1,6 +1,6 @@
 {
   "group": "natural_gas",
-  "version": 33,
+  "version": 34,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "natural gas weather forecast GFS ECMWF 15 day",
@@ -8,7 +8,7 @@
     "EIA natural gas storage report",
     "US dry gas production Bcf daily",
     "LNG feedgas flows Sabine Pass Freeport",
-    "natural gas market short squeeze indicators"
+    "natural gas pipeline maintenance outages"
   ],
   "news_tickers": [
     "EQT",
@@ -19,7 +19,6 @@
     "CTRA",
     "SWN",
     "COP",
-    "CVN",
     "APA"
   ],
   "market_indicators": [
@@ -32,33 +31,22 @@
     "DX-Y.NYB",
     "^VIX",
     "US10Y",
-    "XLE",
-    "EOG",
-    "DVN"
+    "XLE"
   ],
   "news_focus": [
-    "Prioritize weather model divergence (GFS vs ECMWF) as the primary catalyst for 12-hour volatility; if models align on cold, prioritize bullish bias regardless of storage levels.",
-    "Treat 'short squeeze' signals as a distinct regime: when BOIL/NG=F shows high volatility and rising volume, ignore fundamental bearishness (storage builds) until the squeeze exhausts.",
-    "Monitor the 'basis' spread between Henry Hub and regional hubs; if the spread tightens, it indicates local supply gluts that override national bullish sentiment.",
-    "Focus on 12-hour momentum of NG=F over 72-hour trends; the 72-hour trend is often a lagging indicator that traps the model in 'mean reversion' when a breakout is occurring."
+    "Focus heavily on 12-hour price velocity of NG=F and BOIL rather than attempting to counter-trend trade based on stale storage data.",
+    "When leveraged ETFs like BOIL experience massive divergences or exhaustion gaps, rely strictly on short-term technical breakout confirmation instead of forcing mean reversion.",
+    "Incorporate regional pipeline maintenance and domestic supply flow changes to catch sudden supply constraints before they appear in headline weather reports."
   ],
-  "news_rules": "Do not assume mean reversion during high-volatility weather events. If weather forecasts shift colder, prioritize that over storage data. If the 12-hour price action of NG=F is moving against the 72-hour trend, assume the 12-hour move is the new breakout and follow it.",
-  "sentiment_rules": "When BOIL RSI is extreme, look for a 'blow-off top' or 'capitulation bottom' rather than immediate mean reversion. If VIX is rising alongside NG=F, treat the move as a high-conviction trend rather than a noise-driven spike. Ignore stale 72-hour momentum if 12-hour price action shows a clear breakout.",
+  "news_rules": "Never fade a high-volume momentum breakout in BOIL based purely on fundamental storage surpluses if weather or flow catalysts are shifting rapidly. Respect the 12-hour price action over multi-day lag indicators.",
+  "sentiment_rules": "Treat extreme volatility in BOIL and NG=F as a sign of continuation rather than an immediate reversal signal, unless a clear exhaustion volume spike occurs at a major technical boundary.",
   "calibration": {
     "BOIL": {
       "width_multiplier": 1.9,
-      "llm_shift_cap": 0.7
+      "llm_shift_cap": 0.5
     }
   },
   "changelog": [
-    {
-      "version": 4,
-      "date": "2026-10-12T18:00-04:00",
-      "accuracy_before": {
-        "BOIL": 0.429
-      },
-      "note": "Corrected persistent false bullishness driven by European TTF and geopolitics by enforcing physical market isolation rules (LNG outages trap domestic gas and are bearish), lowered llm_shift_cap to 0.25 to prevent overreacting to international noise, and widened BOIL multiplier to 1.55 to cover levered gap moves."
-    },
     {
       "version": 5,
       "date": "2026-10-13T12:09-04:00",
@@ -315,6 +303,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap to allow the model to follow strong 12-hour momentum breakouts more aggressively. Added specific market indicators (EOG, DVN) and shifted focus to prioritize 12-hour price action over lagging 72-hour trends to avoid 'mean-reversion traps' during short squeezes."
+    },
+    {
+      "version": 34,
+      "date": "2026-11-23T06:00-05:00",
+      "accuracy_before": {
+        "BOIL": 0.45
+      },
+      "measure": "direction_rate",
+      "note": "Lowered the llm_shift_cap for BOIL to reduce overreaction to noisy sentiment swings and swapped out redundant market indicators to focus more tightly on core energy proxies."
     }
   ]
 }

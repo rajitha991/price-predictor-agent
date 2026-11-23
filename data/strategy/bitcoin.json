@@ -1,14 +1,14 @@
 {
   "group": "bitcoin",
-  "version": 21,
+  "version": 22,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
-    "bitcoin spot ETF flows institutional net",
-    "bitcoin funding rate liquidation heat map",
-    "bitcoin coinbase premium index spot demand",
-    "crypto market sentiment fear greed index",
-    "bitcoin miner reserves exchange flow",
-    "federal reserve rate expectations crypto impact"
+    "bitcoin spot ETF net flow daily",
+    "bitcoin funding rate vs price action",
+    "crypto liquidation heat map",
+    "bitcoin coinbase premium index",
+    "bitcoin miner capitulation vs accumulation",
+    "US 10-year yield crypto correlation"
   ],
   "news_tickers": [
     "IBIT",
@@ -18,12 +18,12 @@
     "MARA",
     "RIOT",
     "BITO",
-    "USDT-USD",
-    "USDC-USD"
+    "GLD",
+    "QQQ",
+    "TLT"
   ],
   "market_indicators": [
     "BTC-USD",
-    "BTC=F",
     "ETH-USD",
     "IBIT",
     "MSTR",
@@ -32,20 +32,22 @@
     "ES=F",
     "^VIX",
     "DX-Y.NYB",
-    "^TNX"
+    "^TNX",
+    "GC=F",
+    "CL=F"
   ],
   "news_focus": [
-    "track Coinbase premium and institutional spot buying to verify if bounces have real spot backing or are merely weak derivative squeezes",
-    "do not anticipate mean-reversion bounces solely based on perceived support defense when multi-day outflows and macro yields are surging",
-    "distinguish genuine trend reversals (backed by ETF net inflows and volume expansion) from dead-cat bounces inside persistent downward trends",
-    "monitor US session opening gaps between spot BTC-USD weekend drift and US ETF pricing"
+    "Prioritize real-time ETF flow data over sentiment indices like 'Fear & Greed' which are lagging indicators.",
+    "Identify if price moves are driven by spot buying (Coinbase Premium) or derivative liquidations (Funding Rates).",
+    "Watch for divergence between BTC-USD and equity futures (NQ=F/ES=F); if BTC rises while equities fall, it indicates idiosyncratic strength.",
+    "Ignore 'Extreme Fear' headlines as a bearish signal; in crypto, extreme fear is often a contrarian buy signal."
   ],
-  "news_rules": "Avoid assuming support will hold simply because sentiment hits 'Extreme Fear'; falling knife regimes frequently break psychological levels until funding goes deeply negative. Only turn bullish when spot ETF inflows turn positive or BTC-USD leads equity futures higher with expanding volume.",
-  "sentiment_rules": "Respect the prevailing 24-72h momentum over brief 12h bounces unless accompanied by collapsing VIX and strong equity futures. Treat small intraday bounces during high-outflow regimes as exit liquidity rather than sustainable bottoms.",
+  "news_rules": "Stop treating 'Extreme Fear' as a reason to stay bearish. When sentiment is at extremes, prioritize price action and volume over news headlines. If BTC-USD holds support despite negative news, assume the news is priced in and favor a mean-reversion long.",
+  "sentiment_rules": "Shift from a 'momentum-following' bias to a 'liquidation-exhaustion' bias. If the market has dropped for 3+ days, prioritize signs of exhaustion (lower volume on new lows) over the prevailing negative news narrative. Treat 'dead-cat bounces' as potential trend reversals if accompanied by positive ETF inflows.",
   "calibration": {
     "BTC": {
-      "width_multiplier": 1.5,
-      "llm_shift_cap": 0.25
+      "width_multiplier": 1.2,
+      "llm_shift_cap": 0.45
     }
   },
   "changelog": [
@@ -226,6 +228,15 @@
       },
       "measure": "direction_rate",
       "note": "Replaced the persistent contrarian 'mean-reversion/support bounce' bias with strict trend-following guidance during high-volume liquidation regimes, while incorporating stablecoin flows and Coinbase premium to track true spot demand over lagging headline sentiment."
+    },
+    {
+      "version": 22,
+      "date": "2026-11-23T06:00-05:00",
+      "accuracy_before": {
+        "BTC": 0.5
+      },
+      "measure": "direction_rate",
+      "note": "The model was consistently failing by over-weighting 'Extreme Fear' sentiment and negative news, leading to bearish predictions during market bottoms. I have updated the rules to treat extreme sentiment as a contrarian signal and increased the llm_shift_cap to allow the model to more aggressively pivot to long positions when price action diverges from negative news."
     }
   ]
 }
