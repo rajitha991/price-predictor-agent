@@ -1,6 +1,6 @@
 {
   "group": "natural_gas",
-  "version": 34,
+  "version": 35,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "natural gas weather forecast GFS ECMWF 15 day",
@@ -34,27 +34,19 @@
     "XLE"
   ],
   "news_focus": [
-    "Focus heavily on 12-hour price velocity of NG=F and BOIL rather than attempting to counter-trend trade based on stale storage data.",
-    "When leveraged ETFs like BOIL experience massive divergences or exhaustion gaps, rely strictly on short-term technical breakout confirmation instead of forcing mean reversion.",
-    "Incorporate regional pipeline maintenance and domestic supply flow changes to catch sudden supply constraints before they appear in headline weather reports."
+    "Prioritize 12-hour price velocity and momentum over all other indicators.",
+    "Ignore 'oversold' or 'overbought' labels; BOIL is a leveraged instrument that trends aggressively and does not respect traditional mean-reversion boundaries.",
+    "Focus on the delta between current price and the 12-hour moving average to confirm trend strength rather than exhaustion."
   ],
-  "news_rules": "Never fade a high-volume momentum breakout in BOIL based purely on fundamental storage surpluses if weather or flow catalysts are shifting rapidly. Respect the 12-hour price action over multi-day lag indicators.",
-  "sentiment_rules": "Treat extreme volatility in BOIL and NG=F as a sign of continuation rather than an immediate reversal signal, unless a clear exhaustion volume spike occurs at a major technical boundary.",
+  "news_rules": "Never attempt to catch a falling knife or fade a breakout based on 'oversold' sentiment. If the 12-hour momentum is negative, the prediction must be negative regardless of how far the price has dropped. Treat BOIL as a pure momentum play.",
+  "sentiment_rules": "Sentiment must follow price action, not precede it. If BOIL is down, sentiment is bearish. If BOIL is up, sentiment is bullish. Disregard 'risk-off' or 'geopolitical' narratives unless they are actively moving the price in the current 12-hour window.",
   "calibration": {
     "BOIL": {
-      "width_multiplier": 1.9,
-      "llm_shift_cap": 0.5
+      "width_multiplier": 1.5,
+      "llm_shift_cap": 0.8
     }
   },
   "changelog": [
-    {
-      "version": 5,
-      "date": "2026-10-13T12:09-04:00",
-      "accuracy_before": {
-        "BOIL": 0.636
-      },
-      "note": "Expanded weather and production queries to better capture Gulf hurricane disruptions and slightly widened the width_multiplier and shift cap to account for high leverage volatility during supply shocks."
-    },
     {
       "version": 6,
       "date": "2026-10-14T18:00-04:00",
@@ -312,6 +304,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered the llm_shift_cap for BOIL to reduce overreaction to noisy sentiment swings and swapped out redundant market indicators to focus more tightly on core energy proxies."
+    },
+    {
+      "version": 35,
+      "date": "2026-11-24T06:00-05:00",
+      "accuracy_before": {
+        "BOIL": 0.35
+      },
+      "measure": "direction_rate",
+      "note": "Removed all mean-reversion logic which caused multiple failed 'buy the dip' predictions. Increased llm_shift_cap to allow the model to fully commit to strong momentum trends, and mandated that sentiment must strictly align with recent price action rather than attempting to predict reversals."
     }
   ]
 }

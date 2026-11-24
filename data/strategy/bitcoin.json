@@ -1,10 +1,10 @@
 {
   "group": "bitcoin",
-  "version": 22,
+  "version": 23,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
-    "bitcoin spot ETF net flow daily",
-    "bitcoin funding rate vs price action",
+    "bitcoin ETF net flow vs price action",
+    "bitcoin funding rate long short ratio",
     "crypto liquidation heat map",
     "bitcoin coinbase premium index",
     "bitcoin miner capitulation vs accumulation",
@@ -47,7 +47,7 @@
   "calibration": {
     "BTC": {
       "width_multiplier": 1.2,
-      "llm_shift_cap": 0.45
+      "llm_shift_cap": 0.65
     }
   },
   "changelog": [
@@ -237,6 +237,15 @@
       },
       "measure": "direction_rate",
       "note": "The model was consistently failing by over-weighting 'Extreme Fear' sentiment and negative news, leading to bearish predictions during market bottoms. I have updated the rules to treat extreme sentiment as a contrarian signal and increased the llm_shift_cap to allow the model to more aggressively pivot to long positions when price action diverges from negative news."
+    },
+    {
+      "version": 23,
+      "date": "2026-11-24T06:00-05:00",
+      "accuracy_before": {
+        "BTC": 0.45
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to 0.65 to allow the model to more aggressively flip to a bullish stance when liquidation exhaustion signals appear, correcting the tendency to stay bearish during recovery phases."
     }
   ]
 }
