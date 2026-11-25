@@ -1,6 +1,6 @@
 {
   "group": "bitcoin",
-  "version": 23,
+  "version": 24,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
     "bitcoin ETF net flow vs price action",
@@ -8,7 +8,7 @@
     "crypto liquidation heat map",
     "bitcoin coinbase premium index",
     "bitcoin miner capitulation vs accumulation",
-    "US 10-year yield crypto correlation"
+    "BTC-USD support level bounce"
   ],
   "news_tickers": [
     "IBIT",
@@ -37,17 +37,17 @@
     "CL=F"
   ],
   "news_focus": [
-    "Prioritize real-time ETF flow data over sentiment indices like 'Fear & Greed' which are lagging indicators.",
-    "Identify if price moves are driven by spot buying (Coinbase Premium) or derivative liquidations (Funding Rates).",
-    "Watch for divergence between BTC-USD and equity futures (NQ=F/ES=F); if BTC rises while equities fall, it indicates idiosyncratic strength.",
-    "Ignore 'Extreme Fear' headlines as a bearish signal; in crypto, extreme fear is often a contrarian buy signal."
+    "Prioritize price action at support/resistance over news headlines.",
+    "If BTC-USD holds a key support level despite negative ETF flow news, prioritize the price action (bullish divergence).",
+    "Monitor the Coinbase Premium; if it turns positive while BTC is at support, it is a strong buy signal regardless of 'Extreme Fear' sentiment.",
+    "Differentiate between 'liquidation-driven' drops (fast, V-shaped recovery) and 'fundamental' drops (slow, grinding lower)."
   ],
-  "news_rules": "Stop treating 'Extreme Fear' as a reason to stay bearish. When sentiment is at extremes, prioritize price action and volume over news headlines. If BTC-USD holds support despite negative news, assume the news is priced in and favor a mean-reversion long.",
-  "sentiment_rules": "Shift from a 'momentum-following' bias to a 'liquidation-exhaustion' bias. If the market has dropped for 3+ days, prioritize signs of exhaustion (lower volume on new lows) over the prevailing negative news narrative. Treat 'dead-cat bounces' as potential trend reversals if accompanied by positive ETF inflows.",
+  "news_rules": "Stop treating 'Extreme Fear' as a bearish signal; it is a contrarian indicator. If news is overwhelmingly negative but price is not making new lows, assume the news is priced in and favor a mean-reversion long. Do not let 'ETF outflows' override price action at support.",
+  "sentiment_rules": "Adopt a 'liquidation-exhaustion' bias. If the market has dropped for 3+ days, prioritize signs of exhaustion (lower volume on new lows) over the prevailing negative news narrative. Treat 'dead-cat bounces' as potential trend reversals if accompanied by positive ETF inflows or a drop in VIX.",
   "calibration": {
     "BTC": {
       "width_multiplier": 1.2,
-      "llm_shift_cap": 0.65
+      "llm_shift_cap": 0.45
     }
   },
   "changelog": [
@@ -246,6 +246,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap to 0.65 to allow the model to more aggressively flip to a bullish stance when liquidation exhaustion signals appear, correcting the tendency to stay bearish during recovery phases."
+    },
+    {
+      "version": 24,
+      "date": "2026-11-25T18:00-05:00",
+      "accuracy_before": {
+        "BTC": 0.45
+      },
+      "measure": "direction_rate",
+      "note": "Reduced llm_shift_cap to prevent over-reacting to bearish sentiment and added a specific rule to prioritize price action over negative news when at support levels, correcting the 'bearish feedback loop' that caused repeated misses."
     }
   ]
 }

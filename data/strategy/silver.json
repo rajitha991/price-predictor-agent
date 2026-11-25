@@ -1,14 +1,14 @@
 {
   "group": "silver",
-  "version": 24,
+  "version": 25,
   "seed_hash": "d4efc01e46",
   "news_queries": [
-    "silver futures SI=F technical trend analysis",
-    "US dollar index DXY trend impact on commodities",
-    "10-year treasury yield impact on silver",
-    "silver industrial demand vs investment flows",
-    "gold silver ratio trend analysis",
-    "silver market sentiment and positioning"
+    "silver futures SI=F technical divergence",
+    "silver price short squeeze indicators",
+    "US dollar index DXY trend reversal",
+    "gold silver ratio mean reversion",
+    "silver market sentiment exhaustion",
+    "precious metals oversold conditions"
   ],
   "news_tickers": [
     "AGQ",
@@ -18,7 +18,9 @@
     "CDE",
     "SILJ",
     "FCX",
-    "SCCO"
+    "SCCO",
+    "GOLD",
+    "TLT"
   ],
   "market_indicators": [
     "SI=F",
@@ -28,24 +30,24 @@
     "^VIX",
     "ES=F",
     "SLV",
-    "SIL",
     "ZSL",
+    "TLT",
     "COPX",
     "US10Y",
     "DXY"
   ],
   "news_focus": [
-    "Prioritize the 72-hour trend in SI=F above all else; do not attempt to call bottoms.",
-    "Ignore 'liquidation exhaustion' narratives entirely; they have been the primary cause of incorrect contrarian calls.",
-    "If SI=F is in a 72-hour downtrend, the default bias must be bearish unless there is a confirmed, high-impact macro catalyst (e.g., Fed pivot) that breaks the correlation with the dollar.",
-    "Treat silver as a high-beta industrial risk asset; it only acts as a safe haven if Gold (GC=F) is rallying significantly."
+    "Prioritize 12-hour momentum and price divergence over the 72-hour trend.",
+    "Actively look for 'exhaustion' signals: if silver has dropped significantly over 72 hours but the 12-hour move is flat or positive, consider a mean-reversion (reversal) play.",
+    "Treat silver as a high-beta asset that is prone to violent short squeezes; do not assume a downtrend will continue indefinitely.",
+    "If Gold (GC=F) is showing strength while Silver is weak, prioritize the bullish signal for Silver as a potential catch-up trade."
   ],
-  "news_rules": "Strictly forbid contrarian calls based on 'excessive' drops, VIX spikes, or 'oversold' conditions. If the 72-hour trend is negative, the default position must be bearish. Only flip bullish if SI=F closes above its 12-hour moving average AND DXY shows clear, sustained weakness.",
-  "sentiment_rules": "When DXY and yields are rising, sentiment is bearish for silver regardless of 'value' arguments. If Gold (GC=F) is flat or down, ignore all safe-haven narratives. If the 72-hour trend is negative, assume continuation of the trend.",
+  "news_rules": "Remove the strict prohibition on contrarian calls. If the 72-hour trend is negative but the 12-hour price action shows a higher low or a failure to break new lows, pivot to a bullish bias. Only maintain a bearish bias if the 12-hour trend is also clearly negative and confirming the 72-hour trend.",
+  "sentiment_rules": "When DXY and yields are rising, sentiment is bearish, but look for 'divergence'\u2014if silver prices are rising despite rising yields, this is a strong bullish signal. If Gold (GC=F) is rallying, ignore the 'industrial risk' narrative and treat silver as a precious metal.",
   "calibration": {
     "AGQ": {
       "width_multiplier": 1.4,
-      "llm_shift_cap": 0.2
+      "llm_shift_cap": 0.4
     }
   },
   "changelog": [
@@ -256,6 +258,15 @@
       },
       "measure": "direction_rate",
       "note": "Removed all instructions regarding 'liquidation exhaustion' as they were consistently causing false contrarian calls. Lowered llm_shift_cap to 0.2 to force the model to stick closer to the statistical trend baseline and prevent over-confident, incorrect reversals."
+    },
+    {
+      "version": 25,
+      "date": "2026-11-25T18:00-05:00",
+      "accuracy_before": {
+        "AGQ": 0.55
+      },
+      "measure": "direction_rate",
+      "note": "Removed the rigid 'follow the 72-hour trend' rule which caused the model to miss sharp reversals and short squeezes. Added instructions to prioritize 12-hour price divergence and mean-reversion signals to prevent getting trapped in one-sided bearish bias."
     }
   ]
 }
