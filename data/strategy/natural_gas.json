@@ -1,11 +1,11 @@
 {
   "group": "natural_gas",
-  "version": 36,
+  "version": 37,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "natural gas weather forecast GFS ECMWF 15 day",
     "Henry Hub prompt cash natural gas price",
-    "EIA natural gas storage report",
+    "EIA natural gas storage report injection withdrawal",
     "US dry gas production Bcf daily",
     "LNG feedgas flows Sabine Pass Freeport",
     "natural gas pipeline maintenance outages"
@@ -34,27 +34,19 @@
     "XLE"
   ],
   "news_focus": [
-    "Prioritize 12-hour price velocity and momentum over all other indicators.",
-    "Strictly follow the prevailing 12-hour momentum; do not attempt to fade strong multi-day breakouts or counter steep liquidations based on perceived exhaustion.",
+    "Prioritize immediate 12-hour price velocity, momentum, and weather model shifts over all other indicators.",
+    "Strictly follow the prevailing 12-hour momentum; avoid trying to second-guess steep trends or high-beta reversals in leveraged products like BOIL.",
     "Focus on the delta between current price and the 12-hour moving average to confirm trend strength rather than turning against explosive moves."
   ],
-  "news_rules": "Never attempt to catch a falling knife or fade a breakout based on 'oversold' or 'overbought' sentiment. If the 12-hour momentum is negative, the prediction must be negative regardless of how far the price has dropped. Treat BOIL as a pure momentum play.",
+  "news_rules": "Never attempt to catch a falling knife or fade a breakout based on 'oversold' or 'overbought' sentiment. If the 12-hour momentum is negative, the prediction must be negative regardless of how far the price has dropped. Treat BOIL as a pure high-beta momentum play that requires following the immediate trend rather than fighting massive intraday swings.",
   "sentiment_rules": "Sentiment must strictly follow price action, not precede it. Eliminate all attempts at mean-reversion calling when momentum is high. If BOIL is down, sentiment is bearish. If BOIL is up, sentiment is bullish.",
   "calibration": {
     "BOIL": {
       "width_multiplier": 1.5,
-      "llm_shift_cap": 0.5
+      "llm_shift_cap": 0.3
     }
   },
   "changelog": [
-    {
-      "version": 7,
-      "date": "2026-10-15T18:00-04:00",
-      "accuracy_before": {
-        "BOIL": 0.75
-      },
-      "note": "Replaced hurricane search with contract rollover focus and cautioned against over-weighting European TTF/geopolitical rallies which repeatedly caused false bullish predictions; reduced llm_shift_cap to limit excessive directional bias during shoulder season."
-    },
     {
       "version": 8,
       "date": "2026-10-16T18:00-04:00",
@@ -314,6 +306,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered llm_shift_cap to reduce over-aggressive directional flips and reinforced strict adherence to 12-hour momentum rules to prevent disastrous contrarian calls during strong trend days."
+    },
+    {
+      "version": 37,
+      "date": "2026-11-27T18:00-05:00",
+      "accuracy_before": {
+        "BOIL": 0.25
+      },
+      "measure": "direction_rate",
+      "note": "Lowered llm_shift_cap for BOIL from 0.5 to 0.3 to reduce over-reliance on erratic sentiment swings that frequently misjudged high-beta reversals, and tightened instructions to strictly track immediate 12-hour velocity without second-guessing high-beta momentum trends."
     }
   ]
 }
