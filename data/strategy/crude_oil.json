@@ -1,14 +1,14 @@
 {
   "group": "crude_oil",
-  "version": 21,
+  "version": 22,
   "seed_hash": "51a25b344f",
   "news_queries": [
     "crude oil prompt time spread backwardation",
     "OPEC tanker loadings exports tracking volume",
-    "WTI crude oil prompt spread crack",
-    "Middle East oil physical supply outage verified",
-    "crude oil technical oversold bounce support",
-    "EIA crude inventory report forecast actual"
+    "WTI crude inventory API EIA actual forecast",
+    "Middle East oil terminal physical damage verified",
+    "refinery margins crack spread gasoline diesel",
+    "crude oil inventory draw build actual"
   ],
   "news_tickers": [
     "USO",
@@ -20,7 +20,7 @@
     "COP",
     "VLO",
     "MPC",
-    "FRO"
+    "HAL"
   ],
   "market_indicators": [
     "CL=F",
@@ -37,17 +37,16 @@
     "GC=F"
   ],
   "news_focus": [
-    "Strictly classify any Middle East geopolitical headline (strikes, tanker incidents, rhetoric) as an immediate FADE/DOWN signal unless accompanied by confirmed, shut-in export barrels or physical terminal damage.",
-    "Cross-reference geopolitical headlines with prompt calendar spreads and refined cracks (RB=F, HO=F): if spreads do not steepen sharply, treat any upward impulse as a trap and forecast DOWN.",
-    "During weekend and overnight sessions, systematically favor DOWN when crude has traded flat to up over prior 48 hours without new physical supply loss.",
-    "Identify multi-day capitulation sell-offs (>5% drop over 48-72h) only predicting UP when selling momentum clearly decelerates and crack spreads begin outperforming crude."
+    "Strictly monitor actual physical inventory reports (API/EIA) and verified supply disruptions rather than automatically fading all geopolitical headlines, as repeated heavy short-biases led to missing sharp upward inventory/demand-driven breakouts.",
+    "Cross-reference prompt calendar spreads: if backwardation steepens, immediately override default bearish rules and forecast UP.",
+    "Pay closer attention to multi-day momentum shifts: when crude shows resilient buying after a pullback rather than continuing to bleed, stop assuming every bounce is a dead-cat fade."
   ],
-  "news_rules": "Never call UP purely on recurring Middle East tensions, war risks, or threats to shipping lanes. If crude is trading in the top half of a recent range or post-spike, default to DOWN. Only call UP if verified physical supply halts are announced or if crude has dropped >5% in 72h and displays technical bottoming with prompt spreads tightening.",
-  "sentiment_rules": "If 12h CL=F momentum is positive or flat while 72h is negative or extended, fade the bounce and predict DOWN. If VIX is surging alongside equity declines, interpret oil gains as short-lived risk premiums destined to bleed; predict DOWN. Prioritize product crack spreads: if RB=F and HO=F underperform CL=F over 12h/24h windows, forecast direction as DOWN.",
+  "news_rules": "Do not default exclusively to DOWN on geopolitical risk premiums if backwardation is steepening or inventory draws are confirmed. If inventory data or prompt spreads show genuine tightening, follow the physical balance rather than purely fading headlines.",
+  "sentiment_rules": "Avoid rigid counter-trend fading when 12h and 24h momentum turns aggressively positive alongside firming product cracks (RB=F, HO=F). Balance risk-off macro signals with underlying energy complex momentum.",
   "calibration": {
     "USO": {
       "width_multiplier": 1.15,
-      "llm_shift_cap": 0.45
+      "llm_shift_cap": 0.35
     }
   },
   "changelog": [
@@ -233,6 +232,15 @@
       },
       "measure": "direction_rate",
       "note": "Replaced lagging equity indicators with front-month calendar spreads and freight tracking to eliminate false geopolitical upside calls; tightened rules to ban buying recurring Middle East headline spikes unless backed by concrete physical outages."
+    },
+    {
+      "version": 22,
+      "date": "2026-11-30T06:00-05:00",
+      "accuracy_before": {
+        "USO": 0.45
+      },
+      "measure": "direction_rate",
+      "note": "Reduced llm_shift_cap to limit over-aggressive bearish overriding during bullish momentum shifts, and updated news queries to focus more accurately on inventory reports and verified physical bottlenecks."
     }
   ]
 }
