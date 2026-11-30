@@ -1,14 +1,14 @@
 {
   "group": "bitcoin",
-  "version": 25,
+  "version": 26,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
-    "bitcoin ETF net flow vs price action",
-    "bitcoin funding rate long short ratio",
-    "crypto liquidation heat map",
-    "bitcoin coinbase premium index",
     "bitcoin spot volume US session",
-    "BTC-USD support level bounce"
+    "bitcoin Coinbase premium positive flip",
+    "bitcoin exchange reserve outflow",
+    "bitcoin futures liquidation volume",
+    "bitcoin institutional accumulation",
+    "bitcoin support level hold"
   ],
   "news_tickers": [
     "IBIT",
@@ -17,10 +17,7 @@
     "COIN",
     "MARA",
     "RIOT",
-    "BITO",
-    "GLD",
-    "QQQ",
-    "TLT"
+    "BITO"
   ],
   "market_indicators": [
     "BTC-USD",
@@ -33,21 +30,20 @@
     "^VIX",
     "DX-Y.NYB",
     "^TNX",
-    "GC=F",
-    "CL=F"
+    "GC=F"
   ],
   "news_focus": [
-    "Prioritize immediate price action and volume at support/resistance over stale ETF flow headlines.",
-    "Treat persistent negative ETF outflow news as a lagging, priced-in indicator when price holds key support.",
-    "Monitor US session spot volume and Coinbase Premium; a flip to positive during fear phases signals institutional accumulation.",
-    "Differentiate between liquidations (fast V-reversals) and structural distribution."
+    "Strictly ignore lagging ETF outflow headlines when price fails to make lower lows at major support levels.",
+    "Focus on spot volume absorption and Coinbase Premium flips as primary indicators of institutional dip-buying.",
+    "Distinguish between aggressive structural distribution and temporary cascade liquidations during high-fear phases.",
+    "Prioritize immediate 12-hour price action stabilization over multi-day macro narrative doom."
   ],
-  "news_rules": "Do not allow lagging ETF outflow data to override live price stabilization at major supports. When sentiment is 'Extreme Fear' and price refuses to make lower lows, aggressively favor mean-reversion longs as the bad news is fully priced in.",
-  "sentiment_rules": "Adopt a strict liquidation-exhaustion framework. After multi-day sell-offs, prioritize volume drying up on new lows over prevailing macro fear. Treat sharp VIX reversals as primary catalysts for 12-hour directional flips.",
+  "news_rules": "Never allow headline-driven panic regarding ETF outflows to dictate a short position when price action exhibits structural resilience and holds key supports. Treat extreme fear paired with non-confirming lower lows as an immediate signal for mean-reversion upside.",
+  "sentiment_rules": "Deploy a strict liquidation-exhaustion protocol. Following multi-day sell-offs, discount prevailing macro fear if volatility (VIX) rolls over and volume dries up on new lows. Favor contrarian long positioning when sentiment reaches maximum pessimism but price refuses to break down further.",
   "calibration": {
     "BTC": {
       "width_multiplier": 1.2,
-      "llm_shift_cap": 0.55
+      "llm_shift_cap": 0.65
     }
   },
   "changelog": [
@@ -264,6 +260,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap to 0.55 to prevent overly timid forecasts during strong contrarian reversal setups, and updated news queries to focus more on spot volume and US session behavior rather than stale outflow narratives."
+    },
+    {
+      "version": 26,
+      "date": "2026-11-30T17:42-05:00",
+      "accuracy_before": {
+        "BTC": 0.45
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to allow the model to act decisively on contrarian signals during extreme fear phases, and refined news queries to focus on spot demand and premium flips rather than repetitive ETF outflow narratives."
     }
   ]
 }
