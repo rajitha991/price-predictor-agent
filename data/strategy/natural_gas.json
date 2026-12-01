@@ -1,6 +1,6 @@
 {
   "group": "natural_gas",
-  "version": 38,
+  "version": 39,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "natural gas weather forecast GFS ECMWF 15 day",
@@ -43,19 +43,10 @@
   "calibration": {
     "BOIL": {
       "width_multiplier": 1.5,
-      "llm_shift_cap": 0.4
+      "llm_shift_cap": 0.2
     }
   },
   "changelog": [
-    {
-      "version": 9,
-      "date": "2026-10-19T06:00-04:00",
-      "accuracy_before": {
-        "BOIL": 0.3
-      },
-      "measure": "direction_rate",
-      "note": "Added NOAA outlooks and Waha cash pricing to news queries, added KMI and SWN while removing irrelevant international gas bleed, and inserted explicit rules to stop chasing shoulder-season trend exhaustion and prevent geopolitical TTF noise from biasing Henry Hub sentiment."
-    },
     {
       "version": 10,
       "date": "2026-10-20T06:00-04:00",
@@ -316,6 +307,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap slightly to allow the model to fully commit to strong momentum signals without being capped, while reinforcing strict adherence to 12-hour trend direction."
+    },
+    {
+      "version": 39,
+      "date": "2026-12-01T06:00-05:00",
+      "accuracy_before": {
+        "BOIL": 0.4
+      },
+      "measure": "direction_rate",
+      "note": "Lowered the llm_shift_cap for BOIL to 0.2 to reduce over-reliance on noisy sentiment shifts that frequently contradicted clear statistical momentum and contributed to directional misses."
     }
   ]
 }
