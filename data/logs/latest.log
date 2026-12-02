@@ -1,49 +1,52 @@
-[2026-12-02 11:00:43] AGQ: scored 2026-12-01-PM range 28.89-33.70 actual 32.94 at Wed 05:55: direction WRONG, score 0.0% (predicted -2.23%, actual +3.23%), range HIT
-[2026-12-02 11:00:43] BOIL: scored 2026-12-01-PM range 16.52-18.19 actual 17.37 at Wed 05:55: direction right, score 40.0% (predicted +0.12%, actual +0.29%), range HIT
-[2026-12-02 11:00:43] BTC: scored 2026-12-01-PM range 25.36-26.73 actual 26.38 at Wed 05:01: direction WRONG, score 0.0% (predicted -1.14%, actual +0.15%), range HIT
-[2026-12-02 11:00:43] SOXL: scored 2026-12-01-PM range 42.10-49.80 actual 41.04 at Wed 05:59: direction WRONG, score 0.0% (predicted +4.50%, actual -6.34%), range MISS
-[2026-12-02 11:00:44] USO: scored 2026-12-01-PM range 141.45-147.90 actual 145.96 at Wed 05:55: direction right, score 43.1% (predicted +0.70%, actual +1.62%), range HIT
-[2026-12-02 11:00:45] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
-[2026-12-02 11:00:48] semiconductors: evidence {'headlines_google_news': 11, 'headlines_finnhub': 20, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 1, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
-[2026-12-02 11:00:49] AI call -> gemini-3.8-flash
-[2026-12-02 11:00:53] Gemini gemini-3.8-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2026-12-02 11:00:55] AI call -> gemini-3.7-flash
-[2026-12-02 11:00:56] Gemini gemini-3.7-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2026-12-02 11:01:01] AI call -> gemini-3.5-flash-lite
-[2026-12-02 11:01:02] Gemini gemini-3.5-flash-lite failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2026-12-02 11:01:07] AI call -> gemini-3.1-flash-lite
-[2026-12-02 11:01:09] Gemini gemini-3.1-flash-lite failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2026-12-02 11:01:13] AI call -> gemini-flash-latest
-[2026-12-02 11:01:13] Gemini gemini-flash-latest unavailable: 404 models/gemini-flash-latest is not found for API version v1, or is not supported for generateContent. Call ModelService.ListModels to see the
-[2026-12-02 11:01:13] AI call -> groq:openai/gpt-oss-120b
-[2026-12-02 11:01:16] groq:openai/gpt-oss-120b answered in 3s
-[2026-12-02 11:01:16] AI call -> groq:openai/gpt-oss-120b
-[2026-12-02 11:01:16] Google News 'natural gas weather forecast GFS ECMWF 15 day' failed (429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=natural+gas+weather+forecast+GFS+ECMWF+15+day+when%3A1d&hl=en-US&gl=US&ceid=US:en)
-[2026-12-02 11:01:17] Google News 'Henry Hub prompt cash natural gas price' failed (429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=Henry+Hub+prompt+cash+natural+gas+price+when%3A1d&hl=en-US&gl=US&ceid=US:en)
-[2026-12-02 11:01:17] Google News 'EIA natural gas storage report injection withdrawal' failed (429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=EIA+natural+gas+storage+report+injection+withdrawal+when%3A1d&hl=en-US&gl=US&ceid=US:en)
+[2026-12-02 23:00:40] AGQ: scored 2026-12-02-AM range 30.52-35.06 actual 34.20 at Wed 17:55: direction WRONG, score 0.0% (predicted -0.70%, actual +3.83%), range HIT
+[2026-12-02 23:00:40] BOIL: scored 2026-12-02-AM range 16.17-18.59 actual 17.31 at Wed 17:34: direction right, score 50.0% (predicted -0.17%, actual -0.35%), range HIT
+[2026-12-02 23:00:40] BTC: scored 2026-12-02-AM range 25.82-27.08 actual 26.14 at Wed 17:32: direction WRONG, score 0.0% (predicted +0.23%, actual -0.91%), range HIT
+[2026-12-02 23:00:40] SOXL: scored 2026-12-02-AM range 33.79-46.60 actual 41.55 at Wed 17:59: direction WRONG, score 0.0% (predicted -2.98%, actual +1.59%), range HIT
+[2026-12-02 23:00:40] USO: scored 2026-12-02-AM range 140.90-151.57 actual 145.80 at Wed 17:35: direction WRONG, score 0.0% (predicted +0.12%, actual -0.11%), range HIT
+[2026-12-02 23:00:42] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
+$^VXN: possibly delisted; no price data found  (period=5d)
+[2026-12-02 23:00:48] semiconductors: evidence {'headlines_google_news': 15, 'headlines_finnhub': 22, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 2, 'earnings_until_target': 0, 'market_indicators': 11, 'alpha_vantage_avg_sentiment': 0}
+[2026-12-02 23:00:48] AI call -> gemini-3.8-flash
+[2026-12-02 23:00:51] Gemini gemini-3.8-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-12-02 23:00:54] AI call -> gemini-3.7-flash
+[2026-12-02 23:01:03] Gemini gemini-3.7-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-12-02 23:01:03] AI call -> gemini-3.5-flash-lite
+[2026-12-02 23:01:04] gemini-3.5-flash-lite answered in 1s
+[2026-12-02 23:01:09] AI call -> gemini-3.5-flash-lite
+[2026-12-02 23:01:10] gemini-3.5-flash-lite answered in 2s
+[2026-12-02 23:01:10] natural_gas: strategy -> v40: Increased llm_shift_cap for BOIL from 0.2 to 0.35 to allow the model to fully capture high-beta directional moves when clear momentum signals are present, preventing timid forecasts from missing sharp reversals.
+[2026-12-02 23:01:12] Google News 'US dry gas production Bcf daily' failed (429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=US+dry+gas+production+Bcf+daily+when%3A1d&hl=en-US&gl=US&ceid=US:en)
 HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: US10Y"}}}
 $US10Y: No data found, symbol may be delisted
-[2026-12-02 11:01:20] natural_gas: evidence {'headlines_google_news': 0, 'headlines_finnhub': 11, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 1, 'earnings_until_target': 0, 'market_indicators': 9, 'alpha_vantage_avg_sentiment': 0}
-[2026-12-02 11:01:20] AI call -> groq:openai/gpt-oss-120b
-[2026-12-02 11:01:22] groq:openai/gpt-oss-120b answered in 2s
-[2026-12-02 11:01:22] AI call -> groq:openai/gpt-oss-120b
-[2026-12-02 11:01:22] Google News 'crude oil prompt time spread backwardation' failed (429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=crude+oil+prompt+time+spread+backwardation+when%3A1d&hl=en-US&gl=US&ceid=US:en)
-[2026-12-02 11:01:23] Google News 'crude oil inventory draw build actual' failed (429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=crude+oil+inventory+draw+build+actual+when%3A1d&hl=en-US&gl=US&ceid=US:en)
-[2026-12-02 11:01:25] crude_oil: evidence {'headlines_google_news': 2, 'headlines_finnhub': 17, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 1, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
-[2026-12-02 11:01:25] AI call -> groq:openai/gpt-oss-120b
-[2026-12-02 11:01:28] groq:openai/gpt-oss-120b answered in 3s
-[2026-12-02 11:01:31] bitcoin: evidence {'headlines_google_news': 18, 'headlines_finnhub': 16, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 1, 'earnings_until_target': 0, 'market_indicators': 11, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
-[2026-12-02 11:01:31] AI call -> groq:openai/gpt-oss-120b
-[2026-12-02 11:01:32] Google News 'silver market sentiment exhaustion' failed (429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=silver+market+sentiment+exhaustion+when%3A1d&hl=en-US&gl=US&ceid=US:en)
+[2026-12-02 23:01:15] natural_gas: evidence {'headlines_google_news': 6, 'headlines_finnhub': 12, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 2, 'earnings_until_target': 0, 'market_indicators': 9, 'alpha_vantage_avg_sentiment': 0}
+[2026-12-02 23:01:15] AI call -> gemini-3.5-flash-lite
+[2026-12-02 23:01:17] gemini-3.5-flash-lite answered in 2s
+[2026-12-02 23:01:21] AI call -> gemini-3.5-flash-lite
+[2026-12-02 23:01:23] gemini-3.5-flash-lite answered in 2s
+[2026-12-02 23:01:23] crude_oil: strategy -> v24: Raised llm_shift_cap slightly to allow the model to follow strong directional momentum breakouts instead of staying overly anchored to statistical bands, and updated news focus to prevent persistent short biases during resilient multi-day rallies.
+[2026-12-02 23:01:25] Google News 'Middle East oil terminal physical damage verified' failed (429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=Middle+East+oil+terminal+physical+damage+verified+when%3A1d&hl=en-US&gl=US&ceid=US:en)
+[2026-12-02 23:01:26] crude_oil: evidence {'headlines_google_news': 13, 'headlines_finnhub': 23, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 2, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
+[2026-12-02 23:01:27] AI call -> gemini-3.5-flash-lite
+[2026-12-02 23:01:30] gemini-3.5-flash-lite answered in 3s
+[2026-12-02 23:01:33] AI call -> gemini-3.5-flash-lite
+[2026-12-02 23:01:35] gemini-3.5-flash-lite answered in 1s
+[2026-12-02 23:01:35] bitcoin: strategy -> v28: Reduced llm_shift_cap slightly to prevent overreacting to false contrarian signals, while tightening focus on intraday spot volume absorption vs headline ETF flows.
+[2026-12-02 23:01:35] Google News 'bitcoin spot volume US session' failed (429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=bitcoin+spot+volume+US+session+when%3A1d&hl=en-US&gl=US&ceid=US:en)
+[2026-12-02 23:01:36] Google News 'bitcoin Coinbase premium positive flip' failed (429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=bitcoin+Coinbase+premium+positive+flip+when%3A1d&hl=en-US&gl=US&ceid=US:en)
+[2026-12-02 23:01:38] bitcoin: evidence {'headlines_google_news': 18, 'headlines_finnhub': 20, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 2, 'earnings_until_target': 0, 'market_indicators': 11, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
+[2026-12-02 23:01:39] AI call -> gemini-3.5-flash-lite
+[2026-12-02 23:01:41] gemini-3.5-flash-lite answered in 1s
+[2026-12-02 23:01:41] Google News 'silver futures SI=F technical divergence' failed (429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=silver+futures+SI%3DF+technical+divergence+when%3A1d&hl=en-US&gl=US&ceid=US:en)
 $DXY: possibly delisted; no price data found  (period=5d)
-[2026-12-02 11:01:34] silver: evidence {'headlines_google_news': 8, 'headlines_finnhub': 11, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 1, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0}
-[2026-12-02 11:01:34] AI call -> groq:openai/gpt-oss-120b
-[2026-12-02 11:01:35] AI call -> groq:openai/gpt-oss-120b
-[2026-12-02 11:01:35] AI prediction step failed (groq: 429 429 {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m4drk7sye259ps1bc69h0vx5` service tier `o) - every ETF uses its statistical band only
-[2026-12-02 11:01:35] SOXL: 40.90 -> 33.79 - 46.60 (down, conf 0.50)
-[2026-12-02 11:01:35] BOIL: 17.37 -> 16.17 - 18.59 (down, conf 0.50)
-[2026-12-02 11:01:35] USO: 145.96 -> 140.90 - 151.57 (up, conf 0.50)
-[2026-12-02 11:01:35] BTC: 26.38 -> 25.82 - 27.08 (up, conf 0.50)
-[2026-12-02 11:01:35] AGQ: 32.94 -> 30.52 - 35.06 (down, conf 0.50)
-[2026-12-02 11:01:35] AI calls this run: 13, answered by: {'groq:openai/gpt-oss-120b': 3}, budget left 1027s
-[2026-12-02 11:01:36] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com
+[2026-12-02 23:01:44] silver: evidence {'headlines_google_news': 16, 'headlines_finnhub': 11, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 2, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0}
+[2026-12-02 23:01:45] AI call -> gemini-3.5-flash-lite
+[2026-12-02 23:01:47] gemini-3.5-flash-lite answered in 2s
+[2026-12-02 23:01:51] AI call -> gemini-3.5-flash-lite
+[2026-12-02 23:01:53] gemini-3.5-flash-lite answered in 1s
+[2026-12-02 23:01:53] SOXL: 41.59 -> 36.67 - 45.13 (down, conf 0.60)
+[2026-12-02 23:01:53] BOIL: 17.31 -> 16.26 - 17.83 (down, conf 0.55)
+[2026-12-02 23:01:53] USO: 145.56 -> 142.39 - 150.52 (up, conf 0.65)
+[2026-12-02 23:01:53] BTC: 26.14 -> 25.24 - 26.71 (down, conf 0.55)
+[2026-12-02 23:01:53] AGQ: 34.05 -> 32.39 - 36.38 (up, conf 0.70)
+[2026-12-02 23:01:53] AI calls this run: 11, answered by: {'gemini-3.5-flash-lite': 9}, budget left 1006s
+[2026-12-02 23:01:57] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com

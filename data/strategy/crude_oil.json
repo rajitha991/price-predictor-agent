@@ -1,14 +1,14 @@
 {
   "group": "crude_oil",
-  "version": 23,
+  "version": 24,
   "seed_hash": "51a25b344f",
   "news_queries": [
-    "crude oil prompt time spread backwardation",
+    "crude oil inventory draw build actual API EIA",
     "OPEC tanker loadings exports tracking volume",
-    "WTI crude inventory API EIA actual forecast",
-    "Middle East oil terminal physical damage verified",
     "refinery margins crack spread gasoline diesel",
-    "crude oil inventory draw build actual"
+    "Middle East oil terminal physical damage verified",
+    "crude oil prompt time spread backwardation",
+    "US shale oil production rig count change"
   ],
   "news_tickers": [
     "USO",
@@ -37,16 +37,16 @@
     "GC=F"
   ],
   "news_focus": [
-    "Strictly monitor actual physical inventory reports (API/EIA) and verified supply disruptions rather than automatically fading all geopolitical headlines, as repeated heavy short-biases led to missing sharp upward inventory/demand-driven breakouts.",
-    "Cross-reference prompt calendar spreads: if backwardation steepens, immediately override default bearish rules and forecast UP.",
-    "Pay closer attention to multi-day momentum shifts: when crude shows resilient buying after a pullback rather than continuing to bleed, stop assuming every bounce is a dead-cat fade."
+    "Avoid persistent bearish biases during strong multi-day momentum recoveries; when crude consistently holds higher lows after pullbacks, recognize constructive buying rather than assuming every bounce is a dead-cat fade.",
+    "Closely monitor prompt calendar spreads and inventory data: genuine backwardation steepening or confirmed physical draws must override reflexive down-weighting of geopolitical premiums.",
+    "Differentiate between speculative headline noise and structural fundamental tightening by rigorously evaluating product crack behavior alongside physical inventory reports."
   ],
-  "news_rules": "Do not default exclusively to DOWN on geopolitical risk premiums if backwardation is steepening or inventory draws are confirmed. If inventory data or prompt spreads show genuine tightening, follow the physical balance rather than purely fading headlines.",
-  "sentiment_rules": "Avoid rigid counter-trend fading when 12h and 24h momentum turns aggressively positive alongside firming product cracks (RB=F, HO=F). Balance risk-off macro signals with underlying energy complex momentum.",
+  "news_rules": "Do not default to a bearish stance simply due to unconfirmed geopolitical risk premiums if prompt spreads are backwardated and underlying inventory metrics show tightening. Follow verified physical balances and multi-day trend resilience rather than mechanically fading every minor rally.",
+  "sentiment_rules": "Avoid rigid counter-trend fading when 12h and 24h momentum turns aggressively positive and product crack spreads confirm physical demand. Balance macro risk-off signals with the actual momentum and strength of the energy complex.",
   "calibration": {
     "USO": {
       "width_multiplier": 1.15,
-      "llm_shift_cap": 0.25
+      "llm_shift_cap": 0.35
     }
   },
   "changelog": [
@@ -250,6 +250,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered the llm_shift_cap for USO to reduce over-aggressive directional swings following false bearish signals during resilient upward momentum."
+    },
+    {
+      "version": 24,
+      "date": "2026-12-02T18:00-05:00",
+      "accuracy_before": {
+        "USO": 0.35
+      },
+      "measure": "direction_rate",
+      "note": "Raised llm_shift_cap slightly to allow the model to follow strong directional momentum breakouts instead of staying overly anchored to statistical bands, and updated news focus to prevent persistent short biases during resilient multi-day rallies."
     }
   ]
 }

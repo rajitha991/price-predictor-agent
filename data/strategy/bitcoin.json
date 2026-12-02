@@ -1,6 +1,6 @@
 {
   "group": "bitcoin",
-  "version": 27,
+  "version": 28,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
     "bitcoin spot volume US session",
@@ -43,7 +43,7 @@
   "calibration": {
     "BTC": {
       "width_multiplier": 1.2,
-      "llm_shift_cap": 0.5
+      "llm_shift_cap": 0.4
     }
   },
   "changelog": [
@@ -278,6 +278,15 @@
       },
       "measure": "direction_rate",
       "note": "Refined news queries to target net ETF flows and immediate spot volume absorption, and lowered the llm_shift_cap to prevent overreacting to misleading extreme fear narratives that kept missing contrarian upward bounces."
+    },
+    {
+      "version": 28,
+      "date": "2026-12-02T18:00-05:00",
+      "accuracy_before": {
+        "BTC": 0.4
+      },
+      "measure": "direction_rate",
+      "note": "Reduced llm_shift_cap slightly to prevent overreacting to false contrarian signals, while tightening focus on intraday spot volume absorption vs headline ETF flows."
     }
   ]
 }
