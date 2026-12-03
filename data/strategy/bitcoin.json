@@ -1,14 +1,14 @@
 {
   "group": "bitcoin",
-  "version": 28,
+  "version": 29,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
-    "bitcoin spot volume US session",
-    "bitcoin ETF net inflows outflows",
-    "bitcoin Coinbase premium positive flip",
-    "bitcoin liquidation volume exchange reserve",
-    "bitcoin institutional dip buying support",
-    "bitcoin 12 hour price stabilization"
+    "bitcoin spot ETF flows massive liquidation",
+    "bitcoin flash crash support level broken",
+    "bitcoin quantum computing NSA warning impact",
+    "bitcoin whale selling exchange deposit",
+    "bitcoin 12 hour volume capitulation bounce",
+    "bitcoin macro risk off equity correlation"
   ],
   "news_tickers": [
     "IBIT",
@@ -33,17 +33,17 @@
     "GC=F"
   ],
   "news_focus": [
-    "Recognize that heavy historical ETF outflow headlines are often lagging indicators and get fully priced in, leading to sharp contrarian bounces when price holds key supports.",
-    "Prioritize immediate spot volume absorption and Coinbase Premium shifts over multi-day macro doom narratives.",
-    "Distinguish between persistent structural distribution and temporary liquidation flushes during extreme fear phases.",
-    "Focus on 12-hour price stabilization and rejection of lower lows as primary triggers for mean-reversion upside."
+    "Recognize that when massive structural breaks occur (such as sharp 10%+ sell-offs driven by macro shocks or sudden security/whale capitulation), contrarian bottom-fishing must be deferred until clear volume absorption and confirmed multi-session stabilization emerge.",
+    "Distinguish between shallow consolidations near support and high-velocity waterfalls where lagging indicators mistakenly signal exhaustion too early.",
+    "Closely monitor ES=F, NQ=F, and ^VIX for broader equity contagion that can override crypto-specific mean-reversion attempts.",
+    "Prioritize immediate order flow and spot volume over stale 'extreme fear' contrarian assumptions during active capitulation phases."
   ],
-  "news_rules": "Never allow lagging ETF outflow headlines to dictate a short position when price action demonstrates structural resilience at major supports. Treat extreme fear paired with non-confirming lower lows as an immediate signal for mean-reversion upside rather than continuation.",
-  "sentiment_rules": "Deploy a strict liquidation-exhaustion protocol. Following severe sell-offs, heavily discount prevailing macro fear if volatility (VIX) rolls over and volume dries up on new lows. Favor contrarian long positioning when sentiment reaches maximum pessimism but price refuses to break down further.",
+  "news_rules": "Do not attempt to catch falling knives or call premature mean-reversion bounces when Bitcoin experiences high-velocity momentum breaks below major technical levels accompanied by surging volatility (VIX). Wait for confirmed volume dry-up and price stabilization across two consecutive windows before flipping bullish.",
+  "sentiment_rules": "Exercise caution with the liquidation-exhaustion protocol during intense market-wide risk-off events. If volatility (VIX) expands aggressively and equities drop in tandem, prevailing extreme fear is a continuation signal rather than a contrarian buy trigger. Require actual price acceptance above resistance rather than just low sentiment scores.",
   "calibration": {
     "BTC": {
       "width_multiplier": 1.2,
-      "llm_shift_cap": 0.4
+      "llm_shift_cap": 0.5
     }
   },
   "changelog": [
@@ -287,6 +287,15 @@
       },
       "measure": "direction_rate",
       "note": "Reduced llm_shift_cap slightly to prevent overreacting to false contrarian signals, while tightening focus on intraday spot volume absorption vs headline ETF flows."
+    },
+    {
+      "version": 29,
+      "date": "2026-12-03T18:00-05:00",
+      "accuracy_before": {
+        "BTC": 0.45
+      },
+      "measure": "direction_rate",
+      "note": "Adjusted news queries and strictness rules to prevent premature contrarian bottom-calling during high-velocity waterfalls, increasing the llm_shift_cap slightly to empower decisive trend-following when momentum accelerates."
     }
   ]
 }
