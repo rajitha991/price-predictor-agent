@@ -1,6 +1,6 @@
 {
   "group": "crude_oil",
-  "version": 25,
+  "version": 26,
   "seed_hash": "51a25b344f",
   "news_queries": [
     "crude oil inventory draw build actual API EIA",
@@ -37,16 +37,16 @@
     "GC=F"
   ],
   "news_focus": [
-    "Avoid persistent bearish biases during strong multi-day momentum recoveries; when crude consistently holds higher lows after pullbacks, recognize constructive buying rather than assuming every bounce is a dead-cat fade.",
+    "Stop blindly treating every geopolitical headline or supply risk as a fade signal when the market demonstrates multi-day trend resilience and constructive higher lows.",
     "Closely monitor prompt calendar spreads and inventory data: genuine backwardation steepening or confirmed physical draws must override reflexive down-weighting of geopolitical premiums.",
     "Differentiate between speculative headline noise and structural fundamental tightening by rigorously evaluating product crack behavior alongside physical inventory reports."
   ],
   "news_rules": "Do not default to a bearish stance simply due to unconfirmed geopolitical risk premiums if prompt spreads are backwardated and underlying inventory metrics show tightening. Follow verified physical balances and multi-day trend resilience rather than mechanically fading every minor rally.",
-  "sentiment_rules": "Avoid rigid counter-trend fading when 12h and 24h momentum turns aggressively positive and product crack spreads confirm physical demand. Balance macro risk-off signals with the actual momentum and strength of the energy complex.",
+  "sentiment_rules": "Avoid rigid counter-trend fading when 12h and 24h momentum turns aggressively positive and product crack spreads confirm physical demand. Balance macro risk-off signals with the actual momentum and strength of the energy complex, recognizing when a sustained uptrend has overpowered potential fade setups.",
   "calibration": {
     "USO": {
       "width_multiplier": 1.15,
-      "llm_shift_cap": 0.45
+      "llm_shift_cap": 0.35
     }
   },
   "changelog": [
@@ -268,6 +268,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap for USO to 0.45 to prevent correct directional insights from being too timid to flip the final forecast, and emphasized aligning with multi-day trend resilience rather than reflexively fading bounces."
+    },
+    {
+      "version": 26,
+      "date": "2026-12-04T18:00-05:00",
+      "accuracy_before": {
+        "USO": 0.35
+      },
+      "measure": "direction_rate",
+      "note": "Lowered the llm_shift_cap slightly to reduce over-reactive directional shifts and adjusted sentiment/news rules to prevent mechanical fading of strong multi-day momentum recoveries."
     }
   ]
 }

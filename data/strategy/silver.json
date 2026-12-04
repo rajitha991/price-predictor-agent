@@ -1,14 +1,14 @@
 {
   "group": "silver",
-  "version": 25,
+  "version": 26,
   "seed_hash": "d4efc01e46",
   "news_queries": [
-    "silver futures SI=F technical divergence",
-    "silver price short squeeze indicators",
-    "US dollar index DXY trend reversal",
-    "gold silver ratio mean reversion",
-    "silver market sentiment exhaustion",
-    "precious metals oversold conditions"
+    "silver futures SI=F price action analysis",
+    "silver market volatility VIX correlation",
+    "gold silver ratio trend analysis",
+    "US dollar index DXY impact on silver",
+    "silver ETF AGQ momentum reversal",
+    "precious metals institutional sentiment"
   ],
   "news_tickers": [
     "AGQ",
@@ -18,9 +18,9 @@
     "CDE",
     "SILJ",
     "FCX",
-    "SCCO",
     "GOLD",
-    "TLT"
+    "TLT",
+    "USO"
   ],
   "market_indicators": [
     "SI=F",
@@ -30,24 +30,24 @@
     "^VIX",
     "ES=F",
     "SLV",
-    "ZSL",
-    "TLT",
     "COPX",
     "US10Y",
-    "DXY"
+    "DXY",
+    "BTC-USD",
+    "ZB=F"
   ],
   "news_focus": [
-    "Prioritize 12-hour momentum and price divergence over the 72-hour trend.",
-    "Actively look for 'exhaustion' signals: if silver has dropped significantly over 72 hours but the 12-hour move is flat or positive, consider a mean-reversion (reversal) play.",
-    "Treat silver as a high-beta asset that is prone to violent short squeezes; do not assume a downtrend will continue indefinitely.",
-    "If Gold (GC=F) is showing strength while Silver is weak, prioritize the bullish signal for Silver as a potential catch-up trade."
+    "Prioritize 12-hour momentum over 72-hour trends; AGQ is highly sensitive to immediate volatility.",
+    "Identify 'exhaustion' signals: if silver has moved >3% in 12 hours, assume mean reversion unless volume confirms a breakout.",
+    "Treat AGQ as a high-beta instrument; it amplifies silver moves, so ignore minor news noise and focus on macro-driven volatility (DXY, Yields).",
+    "If Gold (GC=F) and Silver (SI=F) diverge, trust the Silver move as the lead indicator for AGQ."
   ],
-  "news_rules": "Remove the strict prohibition on contrarian calls. If the 72-hour trend is negative but the 12-hour price action shows a higher low or a failure to break new lows, pivot to a bullish bias. Only maintain a bearish bias if the 12-hour trend is also clearly negative and confirming the 72-hour trend.",
-  "sentiment_rules": "When DXY and yields are rising, sentiment is bearish, but look for 'divergence'\u2014if silver prices are rising despite rising yields, this is a strong bullish signal. If Gold (GC=F) is rallying, ignore the 'industrial risk' narrative and treat silver as a precious metal.",
+  "news_rules": "Strictly avoid 'trend-following' if the 12-hour move is already extended. If the 12-hour move is >2%, look for signs of exhaustion. Only maintain a directional bias if the 12-hour price action is supported by a clear trend in DXY or 10Y yields.",
+  "sentiment_rules": "When VIX is rising, assume high-beta assets like AGQ will suffer regardless of 'precious metal' status. If silver rises while DXY rises, this is a 'breakout' signal\u2014prioritize this over standard inverse-correlation rules.",
   "calibration": {
     "AGQ": {
-      "width_multiplier": 1.4,
-      "llm_shift_cap": 0.4
+      "width_multiplier": 1.6,
+      "llm_shift_cap": 0.6
     }
   },
   "changelog": [
@@ -267,6 +267,15 @@
       },
       "measure": "direction_rate",
       "note": "Removed the rigid 'follow the 72-hour trend' rule which caused the model to miss sharp reversals and short squeezes. Added instructions to prioritize 12-hour price divergence and mean-reversion signals to prevent getting trapped in one-sided bearish bias."
+    },
+    {
+      "version": 26,
+      "date": "2026-12-04T18:00-05:00",
+      "accuracy_before": {
+        "AGQ": 0.5
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to allow the model to make more decisive, contrarian calls when momentum is exhausted, and added BTC-USD and ZB=F to market_indicators to better capture risk-on/risk-off sentiment and treasury-driven volatility."
     }
   ]
 }

@@ -1,14 +1,14 @@
 {
   "group": "bitcoin",
-  "version": 29,
+  "version": 30,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
-    "bitcoin spot ETF flows massive liquidation",
-    "bitcoin flash crash support level broken",
-    "bitcoin quantum computing NSA warning impact",
-    "bitcoin whale selling exchange deposit",
-    "bitcoin 12 hour volume capitulation bounce",
-    "bitcoin macro risk off equity correlation"
+    "bitcoin price momentum trend analysis",
+    "bitcoin institutional selling pressure",
+    "bitcoin ETF net flow data",
+    "crypto market capitulation signs",
+    "bitcoin technical support breakdown",
+    "bitcoin macro correlation risk-off"
   ],
   "news_tickers": [
     "IBIT",
@@ -17,7 +17,10 @@
     "COIN",
     "MARA",
     "RIOT",
-    "BITO"
+    "BITO",
+    "GLD",
+    "TLT",
+    "QQQ"
   ],
   "market_indicators": [
     "BTC-USD",
@@ -30,20 +33,21 @@
     "^VIX",
     "DX-Y.NYB",
     "^TNX",
-    "GC=F"
+    "GC=F",
+    "CL=F"
   ],
   "news_focus": [
-    "Recognize that when massive structural breaks occur (such as sharp 10%+ sell-offs driven by macro shocks or sudden security/whale capitulation), contrarian bottom-fishing must be deferred until clear volume absorption and confirmed multi-session stabilization emerge.",
-    "Distinguish between shallow consolidations near support and high-velocity waterfalls where lagging indicators mistakenly signal exhaustion too early.",
-    "Closely monitor ES=F, NQ=F, and ^VIX for broader equity contagion that can override crypto-specific mean-reversion attempts.",
-    "Prioritize immediate order flow and spot volume over stale 'extreme fear' contrarian assumptions during active capitulation phases."
+    "Prioritize trend-following over contrarian mean-reversion. If the 12-hour momentum is negative and key support levels are breached, assume continuation of the trend rather than a bounce.",
+    "Treat 'Extreme Fear' as a confirmation of bearish momentum during a downtrend, not a signal to buy. Only consider contrarian positions after a confirmed 24-hour consolidation period with declining volume.",
+    "Monitor the correlation between BTC and NQ=F/ES=F. If equities are dropping, Bitcoin is likely to follow; do not attempt to decouple them unless there is specific, high-impact crypto-native news.",
+    "Focus on 'order flow' and 'liquidation cascades' rather than 'value' or 'oversold' indicators."
   ],
-  "news_rules": "Do not attempt to catch falling knives or call premature mean-reversion bounces when Bitcoin experiences high-velocity momentum breaks below major technical levels accompanied by surging volatility (VIX). Wait for confirmed volume dry-up and price stabilization across two consecutive windows before flipping bullish.",
-  "sentiment_rules": "Exercise caution with the liquidation-exhaustion protocol during intense market-wide risk-off events. If volatility (VIX) expands aggressively and equities drop in tandem, prevailing extreme fear is a continuation signal rather than a contrarian buy trigger. Require actual price acceptance above resistance rather than just low sentiment scores.",
+  "news_rules": "Strictly prohibit calling for a bounce based solely on 'Extreme Fear' or 'oversold' RSI/sentiment readings. If the price is in a clear downtrend (lower lows, lower highs), the default bias must be bearish until a higher low is established. Ignore 'priced in' narratives unless there is a clear, verifiable catalyst for a reversal.",
+  "sentiment_rules": "Sentiment analysis must be secondary to price action. If sentiment is 'Extreme Fear' but price is falling, interpret this as 'capitulation' (bearish) rather than 'exhaustion' (bullish). Only flip to bullish if price action shows a clear break of a short-term downtrend line or a sustained period of volume-backed accumulation.",
   "calibration": {
     "BTC": {
       "width_multiplier": 1.2,
-      "llm_shift_cap": 0.5
+      "llm_shift_cap": 0.3
     }
   },
   "changelog": [
@@ -296,6 +300,15 @@
       },
       "measure": "direction_rate",
       "note": "Adjusted news queries and strictness rules to prevent premature contrarian bottom-calling during high-velocity waterfalls, increasing the llm_shift_cap slightly to empower decisive trend-following when momentum accelerates."
+    },
+    {
+      "version": 30,
+      "date": "2026-12-04T18:00-05:00",
+      "accuracy_before": {
+        "BTC": 0.5
+      },
+      "measure": "direction_rate",
+      "note": "Reduced llm_shift_cap to prevent over-aggressive contrarian calls and updated news_focus/rules to explicitly mandate trend-following during downtrends, treating 'Extreme Fear' as a bearish confirmation rather than a buy signal."
     }
   ]
 }
