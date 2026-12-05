@@ -1,30 +1,31 @@
-[2026-12-05 11:00:32] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
-[2026-12-05 11:00:36] semiconductors: evidence {'headlines_google_news': 9, 'headlines_finnhub': 16, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
-[2026-12-05 11:00:37] AI call -> gemini-3.8-flash
-[2026-12-05 11:00:41] gemini-3.8-flash answered in 4s
+[2026-12-05 23:00:42] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
+[2026-12-05 23:00:46] semiconductors: evidence {'headlines_google_news': 10, 'headlines_finnhub': 24, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
+[2026-12-05 23:00:46] AI call -> gemini-3.8-flash
+[2026-12-05 23:00:47] Gemini gemini-3.8-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-12-05 23:00:52] AI call -> gemini-3.7-flash
+[2026-12-05 23:01:20] gemini-3.7-flash answered in 28s
+[2026-12-05 23:01:21] Google News 'EIA natural gas storage report injection withdrawal' failed (429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=EIA+natural+gas+storage+report+injection+withdrawal+when%3A1d&hl=en-US&gl=US&ceid=US:en)
 HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: US10Y"}}}
 $US10Y: No data found, symbol may be delisted
-[2026-12-05 11:00:44] natural_gas: evidence {'headlines_google_news': 1, 'headlines_finnhub': 11, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 9, 'alpha_vantage_avg_sentiment': 0}
-[2026-12-05 11:00:44] AI call -> gemini-3.8-flash
-[2026-12-05 11:00:49] gemini-3.8-flash answered in 5s
-[2026-12-05 11:00:52] crude_oil: evidence {'headlines_google_news': 3, 'headlines_finnhub': 9, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
-[2026-12-05 11:00:52] AI call -> gemini-3.8-flash
-[2026-12-05 11:00:58] gemini-3.8-flash answered in 6s
-[2026-12-05 11:01:02] bitcoin: evidence {'headlines_google_news': 39, 'headlines_finnhub': 16, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
-[2026-12-05 11:01:02] AI call -> gemini-3.8-flash
-[2026-12-05 11:01:07] gemini-3.8-flash answered in 5s
+[2026-12-05 23:01:23] natural_gas: evidence {'headlines_google_news': 5, 'headlines_finnhub': 11, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 9, 'alpha_vantage_avg_sentiment': 0}
+[2026-12-05 23:01:23] AI call -> gemini-3.7-flash
+[2026-12-05 23:02:27] gemini-3.7-flash answered in 64s
+[2026-12-05 23:02:30] crude_oil: evidence {'headlines_google_news': 6, 'headlines_finnhub': 17, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
+[2026-12-05 23:02:30] AI call -> gemini-3.8-flash
+[2026-12-05 23:03:41] gemini-3.8-flash answered in 71s
+[2026-12-05 23:03:44] bitcoin: evidence {'headlines_google_news': 40, 'headlines_finnhub': 21, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
+[2026-12-05 23:03:44] AI call -> gemini-3.8-flash
+[2026-12-05 23:04:30] gemini-3.8-flash answered in 46s
 $DXY: possibly delisted; no price data found  (period=5d)
-[2026-12-05 11:01:09] silver: evidence {'headlines_google_news': 9, 'headlines_finnhub': 9, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0}
-[2026-12-05 11:01:09] AI call -> gemini-3.8-flash
-[2026-12-05 11:01:11] Gemini gemini-3.8-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2026-12-05 11:01:15] AI call -> gemini-3.7-flash
-[2026-12-05 11:01:21] gemini-3.7-flash answered in 6s
-[2026-12-05 11:01:22] AI call -> gemini-3.7-flash
-[2026-12-05 11:01:27] gemini-3.7-flash answered in 5s
-[2026-12-05 11:01:27] SOXL: 36.10 -> 30.39 - 38.83 (down, conf 0.72)
-[2026-12-05 11:01:27] BOIL: 17.68 -> 16.91 - 18.37 (down, conf 0.52)
-[2026-12-05 11:01:27] USO: 138.37 -> 134.35 - 141.58 (down, conf 0.55)
-[2026-12-05 11:01:27] BTC: 19.71 -> 18.78 - 20.21 (down, conf 0.88)
-[2026-12-05 11:01:27] AGQ: 36.57 -> 34.08 - 40.30 (up, conf 0.56)
-[2026-12-05 11:01:27] AI calls this run: 7, answered by: {'gemini-3.8-flash': 4, 'gemini-3.7-flash': 2}, budget left 1023s
-[2026-12-05 11:01:29] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com
+[2026-12-05 23:04:33] silver: evidence {'headlines_google_news': 13, 'headlines_finnhub': 11, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0}
+[2026-12-05 23:04:33] AI call -> gemini-3.8-flash
+[2026-12-05 23:05:59] gemini-3.8-flash answered in 86s
+[2026-12-05 23:06:00] AI call -> gemini-3.8-flash
+[2026-12-05 23:06:17] gemini-3.8-flash answered in 17s
+[2026-12-05 23:06:17] SOXL: 36.10 -> 31.00 - 39.61 (down, conf 0.65)
+[2026-12-05 23:06:17] BOIL: 17.68 -> 16.68 - 18.21 (down, conf 0.58)
+[2026-12-05 23:06:17] USO: 138.37 -> 134.87 - 144.33 (up, conf 0.72)
+[2026-12-05 23:06:17] BTC: 19.71 -> 18.83 - 20.16 (down, conf 0.85)
+[2026-12-05 23:06:17] AGQ: 36.57 -> 33.84 - 40.34 (up, conf 0.55)
+[2026-12-05 23:06:17] AI calls this run: 7, answered by: {'gemini-3.7-flash': 2, 'gemini-3.8-flash': 4}, budget left 743s
+[2026-12-05 23:06:18] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com
