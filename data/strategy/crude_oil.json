@@ -1,14 +1,14 @@
 {
   "group": "crude_oil",
-  "version": 26,
+  "version": 27,
   "seed_hash": "51a25b344f",
   "news_queries": [
-    "crude oil inventory draw build actual API EIA",
-    "OPEC tanker loadings exports tracking volume",
-    "refinery margins crack spread gasoline diesel",
-    "Middle East oil terminal physical damage verified",
-    "crude oil prompt time spread backwardation",
-    "US shale oil production rig count change"
+    "crude oil inventory draw build API EIA actual",
+    "OPEC+ production quota policy news",
+    "WTI crude prompt calendar spread backwardation",
+    "US refinery utilization rates crack spread",
+    "Middle East oil supply disruption verified",
+    "crude oil net speculative positioning CFTC"
   ],
   "news_tickers": [
     "USO",
@@ -37,16 +37,16 @@
     "GC=F"
   ],
   "news_focus": [
-    "Stop blindly treating every geopolitical headline or supply risk as a fade signal when the market demonstrates multi-day trend resilience and constructive higher lows.",
-    "Closely monitor prompt calendar spreads and inventory data: genuine backwardation steepening or confirmed physical draws must override reflexive down-weighting of geopolitical premiums.",
-    "Differentiate between speculative headline noise and structural fundamental tightening by rigorously evaluating product crack behavior alongside physical inventory reports."
+    "Prioritize price action and momentum over geopolitical headlines; do not fade rallies simply because headlines lack 'verified' physical damage.",
+    "If the market is in a sustained uptrend, geopolitical noise should be treated as a catalyst for further upside, not a contrarian sell signal.",
+    "Focus on the prompt calendar spread (CL=F) and inventory data as the primary structural indicators; if the curve is in backwardation, the bias must be bullish regardless of headline noise."
   ],
-  "news_rules": "Do not default to a bearish stance simply due to unconfirmed geopolitical risk premiums if prompt spreads are backwardated and underlying inventory metrics show tightening. Follow verified physical balances and multi-day trend resilience rather than mechanically fading every minor rally.",
-  "sentiment_rules": "Avoid rigid counter-trend fading when 12h and 24h momentum turns aggressively positive and product crack spreads confirm physical demand. Balance macro risk-off signals with the actual momentum and strength of the energy complex, recognizing when a sustained uptrend has overpowered potential fade setups.",
+  "news_rules": "Stop assuming geopolitical headlines are 'noise' to be faded. If the market is rallying on geopolitical tension, respect the trend. Only fade if there is clear evidence of a supply glut (e.g., massive inventory builds) or a breakdown in the prompt spread structure (flipping to contango).",
+  "sentiment_rules": "Avoid rigid counter-trend fading. If 12h and 24h momentum are positive, do not fight the trend. Prioritize the direction of the prompt spread and recent price momentum over the 'validity' of geopolitical news. If the market ignores a bearish headline, the market is bullish.",
   "calibration": {
     "USO": {
       "width_multiplier": 1.15,
-      "llm_shift_cap": 0.35
+      "llm_shift_cap": 0.55
     }
   },
   "changelog": [
@@ -277,6 +277,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered the llm_shift_cap slightly to reduce over-reactive directional shifts and adjusted sentiment/news rules to prevent mechanical fading of strong multi-day momentum recoveries."
+    },
+    {
+      "version": 27,
+      "date": "2026-12-07T06:00-05:00",
+      "accuracy_before": {
+        "USO": 0.35
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to allow the model to more aggressively follow momentum and reduced the 'geopolitical fade' bias which caused consistent misses during rallies. The strategy now prioritizes price action and prompt spreads over the subjective assessment of geopolitical news validity."
     }
   ]
 }

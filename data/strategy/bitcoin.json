@@ -1,14 +1,14 @@
 {
   "group": "bitcoin",
-  "version": 30,
+  "version": 31,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
-    "bitcoin price momentum trend analysis",
-    "bitcoin institutional selling pressure",
-    "bitcoin ETF net flow data",
-    "crypto market capitulation signs",
-    "bitcoin technical support breakdown",
-    "bitcoin macro correlation risk-off"
+    "bitcoin liquidation cascade volume analysis",
+    "bitcoin spot ETF net flow daily data",
+    "crypto market funding rates and open interest",
+    "bitcoin technical support breakdown levels",
+    "bitcoin correlation with Nasdaq 100 futures",
+    "crypto market forced selling pressure"
   ],
   "news_tickers": [
     "IBIT",
@@ -37,25 +37,20 @@
     "CL=F"
   ],
   "news_focus": [
-    "Prioritize trend-following over contrarian mean-reversion. If the 12-hour momentum is negative and key support levels are breached, assume continuation of the trend rather than a bounce.",
-    "Treat 'Extreme Fear' as a confirmation of bearish momentum during a downtrend, not a signal to buy. Only consider contrarian positions after a confirmed 24-hour consolidation period with declining volume.",
-    "Monitor the correlation between BTC and NQ=F/ES=F. If equities are dropping, Bitcoin is likely to follow; do not attempt to decouple them unless there is specific, high-impact crypto-native news.",
-    "Focus on 'order flow' and 'liquidation cascades' rather than 'value' or 'oversold' indicators."
+    "Prioritize trend-following exclusively. If the 12-hour momentum is negative, assume continuation. Do not attempt to call a bottom until a higher low is confirmed by at least 24 hours of price action.",
+    "Ignore 'Extreme Fear' sentiment readings as a buy signal. In a downtrend, 'Extreme Fear' is a confirmation of capitulation and bearish momentum, not a contrarian indicator.",
+    "Monitor funding rates and open interest. If open interest is falling while price drops, it confirms a liquidation cascade (bearish).",
+    "Focus on the correlation between BTC and NQ=F. If equities are weak, Bitcoin is high-beta and will likely accelerate the decline."
   ],
-  "news_rules": "Strictly prohibit calling for a bounce based solely on 'Extreme Fear' or 'oversold' RSI/sentiment readings. If the price is in a clear downtrend (lower lows, lower highs), the default bias must be bearish until a higher low is established. Ignore 'priced in' narratives unless there is a clear, verifiable catalyst for a reversal.",
-  "sentiment_rules": "Sentiment analysis must be secondary to price action. If sentiment is 'Extreme Fear' but price is falling, interpret this as 'capitulation' (bearish) rather than 'exhaustion' (bullish). Only flip to bullish if price action shows a clear break of a short-term downtrend line or a sustained period of volume-backed accumulation.",
+  "news_rules": "Strictly prohibit calling for a bounce based on 'oversold' RSI, 'Extreme Fear' sentiment, or 'value' narratives. If the price is in a downtrend, the default bias must be bearish. Only flip to bullish if there is a clear, volume-backed break of a downtrend line or a sustained period of consolidation.",
+  "sentiment_rules": "Sentiment analysis must be used only to gauge the intensity of the current trend, not to predict reversals. If sentiment is 'Extreme Fear' and price is falling, interpret this as 'capitulation' (bearish). Do not use sentiment to justify a contrarian position.",
   "calibration": {
     "BTC": {
       "width_multiplier": 1.2,
-      "llm_shift_cap": 0.3
+      "llm_shift_cap": 0.5
     }
   },
   "changelog": [
-    {
-      "version": 1,
-      "date": "2026-10-08T08:46-04:00",
-      "note": "created from config.yaml"
-    },
     {
       "version": 2,
       "date": "2026-10-08T09:05-04:00",
@@ -309,6 +304,15 @@
       },
       "measure": "direction_rate",
       "note": "Reduced llm_shift_cap to prevent over-aggressive contrarian calls and updated news_focus/rules to explicitly mandate trend-following during downtrends, treating 'Extreme Fear' as a bearish confirmation rather than a buy signal."
+    },
+    {
+      "version": 31,
+      "date": "2026-12-07T06:00-05:00",
+      "accuracy_before": {
+        "BTC": 0.35
+      },
+      "measure": "direction_rate",
+      "note": "The previous strategy failed by repeatedly attempting to call 'liquidation exhaustion' and 'mean-reversion' during strong downtrends, leading to consistent losses. I have removed all contrarian bias and mandated a strict trend-following approach, treating 'Extreme Fear' as a bearish confirmation rather than a buy signal."
     }
   ]
 }
