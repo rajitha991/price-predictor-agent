@@ -1,26 +1,26 @@
 {
   "group": "crude_oil",
-  "version": 27,
+  "version": 28,
   "seed_hash": "51a25b344f",
   "news_queries": [
-    "crude oil inventory draw build API EIA actual",
-    "OPEC+ production quota policy news",
-    "WTI crude prompt calendar spread backwardation",
-    "US refinery utilization rates crack spread",
-    "Middle East oil supply disruption verified",
-    "crude oil net speculative positioning CFTC"
+    "EIA weekly crude oil inventory report",
+    "CFTC Commitment of Traders crude oil positions",
+    "US oil rig count weekly report",
+    "US macro data schedule CPI Nonfarm payrolls",
+    "WTI prompt vs 2nd month calendar spread",
+    "Verified supply disruption reports (port closures, tanker attacks)"
   ],
   "news_tickers": [
     "USO",
-    "BNO",
-    "XLE",
     "XOM",
     "CVX",
-    "OXY",
     "COP",
-    "VLO",
+    "OXY",
     "MPC",
-    "HAL"
+    "VLO",
+    "HAL",
+    "SLB",
+    "BNO"
   ],
   "market_indicators": [
     "CL=F",
@@ -37,16 +37,17 @@
     "GC=F"
   ],
   "news_focus": [
-    "Prioritize price action and momentum over geopolitical headlines; do not fade rallies simply because headlines lack 'verified' physical damage.",
-    "If the market is in a sustained uptrend, geopolitical noise should be treated as a catalyst for further upside, not a contrarian sell signal.",
-    "Focus on the prompt calendar spread (CL=F) and inventory data as the primary structural indicators; if the curve is in backwardation, the bias must be bullish regardless of headline noise."
+    "Prioritize prompt calendar spread structure and real inventory draws/builds as the primary directional drivers; treat verified supply\u2011disruption events as bullish catalysts, not noise.",
+    "If the prompt spread remains in backwardation, bias bullish regardless of headline tone. When spread flips to contango, consider bearish bias.",
+    "Weight macro releases (CPI, payrolls) and CFTC positioning higher than generic geopolitical chatter.",
+    "Avoid fading rallies solely on unverified geopolitical headlines; only fade when structural data (inventory build, contango) signals oversupply."
   ],
-  "news_rules": "Stop assuming geopolitical headlines are 'noise' to be faded. If the market is rallying on geopolitical tension, respect the trend. Only fade if there is clear evidence of a supply glut (e.g., massive inventory builds) or a breakdown in the prompt spread structure (flipping to contango).",
-  "sentiment_rules": "Avoid rigid counter-trend fading. If 12h and 24h momentum are positive, do not fight the trend. Prioritize the direction of the prompt spread and recent price momentum over the 'validity' of geopolitical news. If the market ignores a bearish headline, the market is bullish.",
+  "news_rules": "Do not let unverified geopolitical headlines dominate the view. Use inventory data, prompt spread, and confirmed supply\u2011disruption reports to set bias. Fade only when structural oversupply signals (large inventory build, contango) outweigh any bullish news.",
+  "sentiment_rules": "Let 12\u2011h/24\u2011h momentum of CL=F and the prompt spread dictate direction. Incorporate macro data releases and CFTC net long/short positions as sentiment modifiers. If momentum aligns with a backwardated spread, stay long; if momentum stalls and spread flattens, consider short.",
   "calibration": {
     "USO": {
       "width_multiplier": 1.15,
-      "llm_shift_cap": 0.55
+      "llm_shift_cap": 0.65
     }
   },
   "changelog": [
@@ -286,6 +287,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap to allow the model to more aggressively follow momentum and reduced the 'geopolitical fade' bias which caused consistent misses during rallies. The strategy now prioritizes price action and prompt spreads over the subjective assessment of geopolitical news validity."
+    },
+    {
+      "version": 28,
+      "date": "2026-12-08T06:00-05:00",
+      "accuracy_before": {
+        "USO": 0.3
+      },
+      "measure": "direction_rate",
+      "note": "Added inventory, CFTC, rig count and macro data queries; expanded oil\u2011major tickers; emphasized prompt spread and verified supply disruptions; raised llm_shift_cap to reflect prior timid but correct analysis."
     }
   ]
 }
