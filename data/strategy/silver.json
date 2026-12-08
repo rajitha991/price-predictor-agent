@@ -1,24 +1,24 @@
 {
   "group": "silver",
-  "version": 27,
+  "version": 28,
   "seed_hash": "d4efc01e46",
   "news_queries": [
-    "silver futures SI=F technical analysis 12-hour",
-    "silver market sentiment vs gold silver ratio",
-    "DXY US dollar index impact on silver price",
-    "AGQ ETF volatility and leverage decay",
-    "precious metals institutional flows",
-    "silver market exhaustion signals"
+    "silver futures SI price action intraday",
+    "silver COMEX margin requirements liquidation",
+    "DXY dollar index 10Y real yield gold silver",
+    "silver gold ratio industrial demand copper",
+    "precious metals overnight squeeze reversal",
+    "silver ETF SLV options gamma positioning"
   ],
   "news_tickers": [
-    "AGQ",
     "SLV",
+    "AGQ",
     "PAAS",
     "HL",
     "CDE",
     "SILJ",
-    "FCX",
-    "GOLD"
+    "AG",
+    "FSM"
   ],
   "market_indicators": [
     "SI=F",
@@ -26,26 +26,24 @@
     "DX-Y.NYB",
     "^TNX",
     "^VIX",
+    "HG=F",
     "ES=F",
     "SLV",
-    "COPX",
-    "US10Y",
     "BTC-USD",
-    "ZB=F",
-    "XAUUSD=X"
+    "TIP"
   ],
   "news_focus": [
-    "Prioritize 12-hour momentum over 72-hour trends; AGQ is highly sensitive to immediate volatility.",
-    "Identify 'exhaustion' signals: if silver has moved >2.5% in 12 hours, assume mean reversion unless volume confirms a breakout.",
-    "Treat AGQ as a high-beta instrument; it amplifies silver moves. Ignore minor news noise; focus exclusively on the 12-hour delta of SI=F and DXY.",
-    "If Gold (GC=F) and Silver (SI=F) diverge, trust the Silver move as the lead indicator for AGQ. If both diverge from DXY, prioritize the DXY trend."
+    "AGQ represents 2x daily silver; prioritize immediate intraday mean-reversion following sharp moves (>3% in SI=F or >6% in AGQ) rather than chasing momentum.",
+    "Distinguish safe-haven flows from industrial/liquidity selloffs: when VIX spikes alongside a falling copper (HG=F) or crypto crash, silver behaves as a high-beta risk asset and drops, not as a safe haven.",
+    "Check real yields (TIP, ^TNX) and DXY: a surging dollar or yields reliably overrides generic safe-haven or geopolitical news narratives.",
+    "Differentiate weekend/overnight gaps: do not assume Friday strength persists into Monday if liquidity/risk sentiment deteriorated over the weekend."
   ],
-  "news_rules": "Strictly avoid 'trend-following' if the 12-hour move is >2.5%. If the 12-hour move is >2.5%, look for signs of exhaustion (e.g., RSI-like behavior in price action). Only maintain a directional bias if the 12-hour price action is supported by a clear trend in DXY or 10Y yields. If VIX is rising, assume AGQ will underperform regardless of silver's direction.",
-  "sentiment_rules": "When VIX is rising, assume high-beta assets like AGQ will suffer regardless of 'precious metal' status. If silver rises while DXY rises, this is a 'breakout' signal\u2014prioritize this over standard inverse-correlation rules. If the 12-hour move is >3%, force a mean-reversion bias unless news explicitly mentions a 'short squeeze' or 'macro breakout'.",
+  "news_rules": "Beware of chasing momentum after large directional runs; if SI=F has already moved >3% over the prior 12-24 hours without institutional volume confirmation, default to a mean-reverting fade. Disregard general geopolitical headlines unless backed by actual moves in US real yields or DXY. Never rely on gold strength to justify a long AGQ position when industrial metals (HG=F) and risk assets are tumbling.",
+  "sentiment_rules": "If VIX spikes >5% and equities/crypto are plunging, silver is treated as a liquidity source, forcing AGQ downward regardless of gold or headlines. When silver drops >4% in 12 hours into oversold extremes without fundamental macro deterioration, anticipate sharp snapback bounces. Limit directional conviction to -0.2 to +0.2 unless SI=F and DXY cleanly align.",
   "calibration": {
     "AGQ": {
       "width_multiplier": 1.4,
-      "llm_shift_cap": 0.4
+      "llm_shift_cap": 0.25
     }
   },
   "changelog": [
@@ -283,6 +281,15 @@
       },
       "measure": "direction_rate",
       "note": "Reduced llm_shift_cap to prevent over-reaction to noisy sentiment and tightened the exhaustion threshold to 2.5% to better capture mean-reversion opportunities in this high-beta ETF."
+    },
+    {
+      "version": 28,
+      "date": "2026-12-08T18:00-05:00",
+      "accuracy_before": {
+        "AGQ": 0.4
+      },
+      "measure": "direction_rate",
+      "note": "Replaced copper/crypto indicators (added HG=F, TIP; removed unhelpful bonds) to capture silver's industrial and liquidity beta, lowered the llm_shift_cap from 0.4 to 0.25 to curb aggressive whipsaw trend-chasing, and enforced strict mean-reversion rules after outsized 12-hour moves."
     }
   ]
 }

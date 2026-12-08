@@ -1,25 +1,21 @@
 {
   "group": "bitcoin",
-  "version": 31,
+  "version": 32,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
-    "bitcoin liquidation cascade volume analysis",
-    "bitcoin spot ETF net flow daily data",
-    "crypto market funding rates and open interest",
-    "bitcoin technical support breakdown levels",
-    "bitcoin correlation with Nasdaq 100 futures",
-    "crypto market forced selling pressure"
+    "bitcoin spot price real time recovery",
+    "bitcoin spot ETF net inflow outflow",
+    "crypto short squeeze funding rate",
+    "bitcoin coinbase premium index",
+    "bitcoin CME futures premium gap",
+    "bitcoin liquidation exhaustion oversold bounce"
   ],
   "news_tickers": [
     "IBIT",
     "FBTC",
     "MSTR",
     "COIN",
-    "MARA",
-    "RIOT",
     "BITO",
-    "GLD",
-    "TLT",
     "QQQ"
   ],
   "market_indicators": [
@@ -32,30 +28,23 @@
     "ES=F",
     "^VIX",
     "DX-Y.NYB",
-    "^TNX",
-    "GC=F",
-    "CL=F"
+    "^TNX"
   ],
   "news_focus": [
-    "Prioritize trend-following exclusively. If the 12-hour momentum is negative, assume continuation. Do not attempt to call a bottom until a higher low is confirmed by at least 24 hours of price action.",
-    "Ignore 'Extreme Fear' sentiment readings as a buy signal. In a downtrend, 'Extreme Fear' is a confirmation of capitulation and bearish momentum, not a contrarian indicator.",
-    "Monitor funding rates and open interest. If open interest is falling while price drops, it confirms a liquidation cascade (bearish).",
-    "Focus on the correlation between BTC and NQ=F. If equities are weak, Bitcoin is high-beta and will likely accelerate the decline."
+    "BTC ETF strictly tracks the 24/7 spot BTC price. The primary driver of the next session open is the real-time spot BTC move since the last ETF closing price, NOT lagging headlines or multi-day narratives.",
+    "Distinguish between initial liquidation waterfalls and technical relief/short-squeeze rebounds. Sharp multi-day selloffs routinely trigger aggressive +3% to +7% relief bounces.",
+    "Differentiate weekend/after-hours holding periods from standard weekday 12-hour slots: when spot BTC rebounds over the weekend or overnight, the ETF must gap upward to converge with BTC-USD.",
+    "Ignore stale fear headlines or security panic if real-time BTC-USD has already stopped declining and begun rebounding."
   ],
-  "news_rules": "Strictly prohibit calling for a bounce based on 'oversold' RSI, 'Extreme Fear' sentiment, or 'value' narratives. If the price is in a downtrend, the default bias must be bearish. Only flip to bullish if there is a clear, volume-backed break of a downtrend line or a sustained period of consolidation.",
-  "sentiment_rules": "Sentiment analysis must be used only to gauge the intensity of the current trend, not to predict reversals. If sentiment is 'Extreme Fear' and price is falling, interpret this as 'capitulation' (bearish). Do not use sentiment to justify a contrarian position.",
+  "news_rules": "Always ground direction in the current real-time BTC-USD price relative to the ETF's last recorded price. Never predict negative ETF moves when BTC-USD spot is already trading significantly higher than the ETF's implied close. Terminate permanent bearish trend-following biases during deep capitulation crashes where violent short-squeeze bounces occur.",
+  "sentiment_rules": "Do not treat 'Extreme Fear' as an indefinite continuation signal. Once a capitulation event has printed huge volume and spot BTC-USD stabilizes or ticks up over 12 hours, treat extreme negative sentiment as high-probability squeeze/bounce fuel.",
   "calibration": {
     "BTC": {
-      "width_multiplier": 1.2,
-      "llm_shift_cap": 0.5
+      "width_multiplier": 1.3,
+      "llm_shift_cap": 0.35
     }
   },
   "changelog": [
-    {
-      "version": 2,
-      "date": "2026-10-08T09:05-04:00",
-      "note": "re-seeded because config.yaml changed"
-    },
     {
       "version": 3,
       "date": "2026-10-12T09:35-04:00",
@@ -313,6 +302,15 @@
       },
       "measure": "direction_rate",
       "note": "The previous strategy failed by repeatedly attempting to call 'liquidation exhaustion' and 'mean-reversion' during strong downtrends, leading to consistent losses. I have removed all contrarian bias and mandated a strict trend-following approach, treating 'Extreme Fear' as a bearish confirmation rather than a buy signal."
+    },
+    {
+      "version": 32,
+      "date": "2026-12-08T18:00-05:00",
+      "accuracy_before": {
+        "BTC": 0.3
+      },
+      "measure": "direction_rate",
+      "note": "Replaced dogmatic trend-following rules that caused persistent misses on sharp relief bounces during capitulation bottoms; re-anchored direction strictly to real-time BTC-USD spot convergence versus the ETF closing price and reduced llm_shift_cap to limit misleading LLM overconfidence."
     }
   ]
 }
