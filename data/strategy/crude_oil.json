@@ -1,26 +1,26 @@
 {
   "group": "crude_oil",
-  "version": 28,
+  "version": 29,
   "seed_hash": "51a25b344f",
   "news_queries": [
     "EIA weekly crude oil inventory report",
-    "CFTC Commitment of Traders crude oil positions",
-    "US oil rig count weekly report",
-    "US macro data schedule CPI Nonfarm payrolls",
+    "OPEC+ production quota meeting output decision",
     "WTI prompt vs 2nd month calendar spread",
-    "Verified supply disruption reports (port closures, tanker attacks)"
+    "US crude oil production and rig count data",
+    "Middle East tanker attacks physical supply disruption",
+    "US macro data CPI Nonfarm payrolls employment"
   ],
   "news_tickers": [
     "USO",
     "XOM",
     "CVX",
-    "COP",
     "OXY",
     "MPC",
     "VLO",
     "HAL",
     "SLB",
-    "BNO"
+    "BNO",
+    "PXD"
   ],
   "market_indicators": [
     "CL=F",
@@ -37,17 +37,17 @@
     "GC=F"
   ],
   "news_focus": [
-    "Prioritize prompt calendar spread structure and real inventory draws/builds as the primary directional drivers; treat verified supply\u2011disruption events as bullish catalysts, not noise.",
-    "If the prompt spread remains in backwardation, bias bullish regardless of headline tone. When spread flips to contango, consider bearish bias.",
-    "Weight macro releases (CPI, payrolls) and CFTC positioning higher than generic geopolitical chatter.",
-    "Avoid fading rallies solely on unverified geopolitical headlines; only fade when structural data (inventory build, contango) signals oversupply."
+    "Prioritize prompt calendar spread structure, actual EIA inventory prints, and OPEC+ policy shifts over generic geopolitical noise.",
+    "When the market ignores bearish inventory builds due to strong multi-day momentum or escalating supply threats, do not blindly fade the rally.",
+    "Weight physical supply constraints and prompt backwardation strictly as bullish drivers; treat contango and confirmed inventory gluts as bearish.",
+    "Avoid over-relying on fade rules for geopolitical headlines when market momentum and physical tightness clearly support an ongoing trend."
   ],
-  "news_rules": "Do not let unverified geopolitical headlines dominate the view. Use inventory data, prompt spread, and confirmed supply\u2011disruption reports to set bias. Fade only when structural oversupply signals (large inventory build, contango) outweigh any bullish news.",
-  "sentiment_rules": "Let 12\u2011h/24\u2011h momentum of CL=F and the prompt spread dictate direction. Incorporate macro data releases and CFTC net long/short positions as sentiment modifiers. If momentum aligns with a backwardated spread, stay long; if momentum stalls and spread flattens, consider short.",
+  "news_rules": "Do not treat all geopolitical news as automatic fade signals; differentiate between empty rhetoric and verified disruptions to supply infrastructure. Anchor directional bias firmly on actual inventory data, OPEC decisions, and prompt spreads rather than rigid contrarian rules.",
+  "sentiment_rules": "Respect established 12h/24h momentum in CL=F and refined product cracks. If momentum is strong and prices are trending despite bearish inventory reports, do not fight the tape with an oversized counter-trend prediction.",
   "calibration": {
     "USO": {
       "width_multiplier": 1.15,
-      "llm_shift_cap": 0.65
+      "llm_shift_cap": 0.5
     }
   },
   "changelog": [
@@ -296,6 +296,15 @@
       },
       "measure": "direction_rate",
       "note": "Added inventory, CFTC, rig count and macro data queries; expanded oil\u2011major tickers; emphasized prompt spread and verified supply disruptions; raised llm_shift_cap to reflect prior timid but correct analysis."
+    },
+    {
+      "version": 29,
+      "date": "2026-12-09T06:00-05:00",
+      "accuracy_before": {
+        "USO": 0.3
+      },
+      "measure": "direction_rate",
+      "note": "Reduced llm_shift_cap to 0.5 to prevent overconfident directional shifts following misleading contrarian geopolitical rules, and refined news queries to better capture OPEC+ decisions and actual inventory reactions."
     }
   ]
 }
