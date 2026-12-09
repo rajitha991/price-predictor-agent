@@ -1,58 +1,50 @@
 {
   "group": "bitcoin",
-  "version": 32,
+  "version": 33,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
-    "bitcoin spot price real time recovery",
-    "bitcoin spot ETF net inflow outflow",
-    "crypto short squeeze funding rate",
-    "bitcoin coinbase premium index",
-    "bitcoin CME futures premium gap",
-    "bitcoin liquidation exhaustion oversold bounce"
+    "bitcoin spot price 12 hour move bounce",
+    "bitcoin futures premium CME open interest",
+    "bitcoin funding rate short squeeze liquidation",
+    "bitcoin ETF net flows daily inflow",
+    "bitcoin coinbase premium gap",
+    "bitcoin technical rebound support level"
   ],
   "news_tickers": [
     "IBIT",
     "FBTC",
+    "BITO",
     "MSTR",
     "COIN",
-    "BITO",
-    "QQQ"
+    "MARA"
   ],
   "market_indicators": [
     "BTC-USD",
     "ETH-USD",
+    "BTC=F",
     "IBIT",
+    "BITO",
     "MSTR",
     "COIN",
     "NQ=F",
     "ES=F",
-    "^VIX",
-    "DX-Y.NYB",
-    "^TNX"
+    "^VIX"
   ],
   "news_focus": [
-    "BTC ETF strictly tracks the 24/7 spot BTC price. The primary driver of the next session open is the real-time spot BTC move since the last ETF closing price, NOT lagging headlines or multi-day narratives.",
-    "Distinguish between initial liquidation waterfalls and technical relief/short-squeeze rebounds. Sharp multi-day selloffs routinely trigger aggressive +3% to +7% relief bounces.",
-    "Differentiate weekend/after-hours holding periods from standard weekday 12-hour slots: when spot BTC rebounds over the weekend or overnight, the ETF must gap upward to converge with BTC-USD.",
-    "Ignore stale fear headlines or security panic if real-time BTC-USD has already stopped declining and begun rebounding."
+    "Spot BTC trades 24/7. The single dominant determinant of BTC ETF price change is the 12-hour and 24-hour percentage return of BTC-USD and BTC=F since the last ETF print.",
+    "Never use macro fear headlines (e.g. quantum threats, encryption scare, regulatory fear, Extreme Fear index) to predict a downward move if BTC-USD has already stabilized or printed positive gains in the last 12-24 hours.",
+    "During weekend or after-hours sessions, when the ETF market is closed but spot BTC experiences a relief bounce (+2% to +7%), the ETF MUST gap up to close the discount to spot.",
+    "Distinguish active intraday liquidation waterfalls (falling spot + surging volume) from post-capitulation short-squeezes (spot ticking green while sentiment is 'Extreme Fear')."
   ],
-  "news_rules": "Always ground direction in the current real-time BTC-USD price relative to the ETF's last recorded price. Never predict negative ETF moves when BTC-USD spot is already trading significantly higher than the ETF's implied close. Terminate permanent bearish trend-following biases during deep capitulation crashes where violent short-squeeze bounces occur.",
-  "sentiment_rules": "Do not treat 'Extreme Fear' as an indefinite continuation signal. Once a capitulation event has printed huge volume and spot BTC-USD stabilizes or ticks up over 12 hours, treat extreme negative sentiment as high-probability squeeze/bounce fuel.",
+  "news_rules": "Direction must strictly follow the delta between current spot BTC-USD and the ETF's last closing price. If BTC-USD is up over the prior 12 hours, the prediction MUST be positive regardless of news headlines or institutional outflow reports. Prohibit forecasting continuation drops during active technical bounces.",
+  "sentiment_rules": "Treat 'Extreme Fear' (<15) as an asymmetric contrarian signal when BTC-USD short-term momentum turns positive; short squeezes during deep fear are violent and rapid. Never use low sentiment scores to justify negative price predictions when spot indicators are green.",
   "calibration": {
     "BTC": {
       "width_multiplier": 1.3,
-      "llm_shift_cap": 0.35
+      "llm_shift_cap": 0.45
     }
   },
   "changelog": [
-    {
-      "version": 3,
-      "date": "2026-10-12T09:35-04:00",
-      "accuracy_before": {
-        "BTC": 0.667
-      },
-      "note": "Added ^VIX and crypto ETF tickers (IBIT, FBTC) to market indicators and news queries to better capture sudden volatility and institutional flow shifts during liquidation events. Slightly raised the width_multiplier to account for sharp off-hours Bitcoin volatility."
-    },
     {
       "version": 4,
       "date": "2026-10-12T18:00-04:00",
@@ -311,6 +303,15 @@
       },
       "measure": "direction_rate",
       "note": "Replaced dogmatic trend-following rules that caused persistent misses on sharp relief bounces during capitulation bottoms; re-anchored direction strictly to real-time BTC-USD spot convergence versus the ETF closing price and reduced llm_shift_cap to limit misleading LLM overconfidence."
+    },
+    {
+      "version": 33,
+      "date": "2026-12-09T18:00-05:00",
+      "accuracy_before": {
+        "BTC": 0.35
+      },
+      "measure": "direction_rate",
+      "note": "Replaced lagging equity and macro sentiment tickers with direct leading crypto derivatives indicators (CME BTC futures, BITO, MicroStrategy) and added strict rules mandating that immediate 12h/24h spot BTC-USD movement completely overrides qualitative fear or capitulation narratives."
     }
   ]
 }
