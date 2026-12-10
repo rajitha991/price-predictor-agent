@@ -1,14 +1,14 @@
 {
   "group": "silver",
-  "version": 29,
+  "version": 30,
   "seed_hash": "d4efc01e46",
   "news_queries": [
-    "silver futures SI price technical reversal intraday",
-    "silver COMEX vault physical delivery backwardation",
-    "silver price target squeeze exhaustion pullback",
-    "US dollar yields gold silver rotation intraday",
-    "Shanghai silver premium arbitrage COMEX",
-    "SLV ETF call options skew gamma pin"
+    "silver futures SI price action technical reversal",
+    "silver London fix COMEX trading volume flows",
+    "dollar index Treasury yields precious metals intraday",
+    "silver short squeeze open interest COT report",
+    "silver industrial demand solar electronics inventory",
+    "SLV ETF net flows premium discount physical"
   ],
   "news_tickers": [
     "SLV",
@@ -27,23 +27,23 @@
     "^TNX",
     "^VIX",
     "HG=F",
-    "CL=F",
     "ES=F",
     "SLV",
-    "BTC-USD"
+    "BTC-USD",
+    "CL=F"
   ],
   "news_focus": [
-    "Enforce aggressive mean reversion: AGQ is 2x leveraged and suffers severe whipsaws; when SI=F has moved >2.5% or AGQ >5% in the prior 12 hours, default to a fade/reversion call unless an active tier-1 macro catalyst (NFP, CPI, FOMC) is unfolding.",
-    "Distinguish speculative squeeze blow-offs from sustainable trends: fast rallies into resistance or round numbers (e.g., $45, $50) frequently suffer steep profit-taking reversals (-5% to -10% in AGQ) in the next 12-hour window.",
-    "Heed the crypto/liquidity canary: Bitcoin plunges and spiking VIX drain margin liquidity across speculative assets; silver will dump as collateral even when gold appears steady.",
-    "Ignore weekend geopolitical noise unless accompanied by actual Sunday night gap openings in FX/rates (DXY, ^TNX)."
+    "Strictly separate session regimes: in PM predictions (targeting the AM open), overnight SI=F momentum heavily dictates gaps; do not fade overnight trends unless SI=F has moved >4.5% into key support/resistance.",
+    "Never buy AGQ when VIX is spiking (>10%) or BTC-USD is crashing (>5%) over 12-24 hours; silver experiences forced margin liquidation and collateral dump regardless of gold or dollar softness.",
+    "Recognize violent relief bounces after multi-day crashes: when AGQ drops >10% over 24-48 hours and SI=F prints an intraday hammer or reversal, avoid extrapolating downside momentum into oversold bounces.",
+    "Disregard generic weekend geopolitical noise (e.g. Middle East tension) for AGQ unless accompanied by Sunday evening gaps down in DXY or US yields."
   ],
-  "news_rules": "Strictly prohibit chasing 12-hour momentum after large runs. If SI=F gained >2.5% overnight or intraday, the default posture for the next 12-hour slot is neutral-to-bearish mean-reversion. Disregard commentary claiming silver is an unshakeable safe haven during broader market risk-off events; if risk assets and high-beta assets sell off, AGQ will drop.",
-  "sentiment_rules": "When SI=F has plunged >4% into oversold conditions within 12-24 hours without fresh hawkish Fed surprises, signal a sharp snapback long. When SI=F is up >3% in 12 hours without broad commodity support, signal a pullback short. If VIX is rising >5% or BTC-USD is down >4%, silver liquidity selling dominates, bias AGQ downward. Cap directional conviction at +/-0.2 unless confirmed by DXY and SI=F moving in strong reciprocal alignment.",
+  "news_rules": "Do not chase bullish moves if broader risk appetite is breaking down (spiking VIX, plunging BTC). Treat moves after tier-1 data (NFP, CPI, FOMC) as 24-hour persistent trends rather than immediate 12-hour fades. Conversely, in quiet sessions without tier-1 macro catalysts, reject trend extrapolation after 2 consecutive down sessions and watch for standard snapback mean-reversion.",
+  "sentiment_rules": "If SI=F is down >4% over 12h into strong prior support without fresh hawkish Fed surprises, do not short; bias AGQ toward a technical snapback. When VIX is expanding and equity futures (ES=F) are down, force a bearish or neutral score on AGQ even if gold is resilient. Allow directional sentiment scores to reach +/-0.45 when SI=F, DXY, and ^TNX are mutually reinforcing.",
   "calibration": {
     "AGQ": {
       "width_multiplier": 1.4,
-      "llm_shift_cap": 0.2
+      "llm_shift_cap": 0.35
     }
   },
   "changelog": [
@@ -299,6 +299,15 @@
       },
       "measure": "direction_rate",
       "note": "Replaced lagging miners with physical flow proxies (PSLV, ZSL) and added Shanghai silver premium (SHNY.SS) and oil/copper cross-currents. Explicitly instructed models to fade large 12-hour momentum runs (>3% in SI=F) due to frequent sharp 'whipsaw' mean-reversions and lowered llm_shift_cap to limit whipsaw damage."
+    },
+    {
+      "version": 30,
+      "date": "2026-12-10T18:00-05:00",
+      "accuracy_before": {
+        "AGQ": 0.4
+      },
+      "measure": "direction_rate",
+      "note": "Raised llm_shift_cap from 0.2 to 0.35 to allow decisive directional pivots, eliminated automatic premature fading of macro trends (like NFP/FOMC momentum), and prohibited buying into VIX/liquidity spikes which repeatedly caused false bullish calls."
     }
   ]
 }

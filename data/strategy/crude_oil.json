@@ -1,26 +1,26 @@
 {
   "group": "crude_oil",
-  "version": 29,
+  "version": 30,
   "seed_hash": "51a25b344f",
   "news_queries": [
-    "EIA weekly crude oil inventory report",
-    "OPEC+ production quota meeting output decision",
-    "WTI prompt vs 2nd month calendar spread",
-    "US crude oil production and rig count data",
-    "Middle East tanker attacks physical supply disruption",
-    "US macro data CPI Nonfarm payrolls employment"
+    "EIA weekly petroleum status report crude build draw",
+    "OPEC output policy cuts compliance quota",
+    "WTI crude oil prompt spread backwardation contango",
+    "Crude oil tanker rates Middle East shipping disruptions",
+    "US dollar index crude oil price macro reaction",
+    "Refinery crude runs crack spreads demand gasoline diesel"
   ],
   "news_tickers": [
     "USO",
     "XOM",
     "CVX",
-    "OXY",
-    "MPC",
+    "COP",
+    "EOG",
     "VLO",
-    "HAL",
-    "SLB",
-    "BNO",
-    "PXD"
+    "MPC",
+    "FRO",
+    "STNG",
+    "BNO"
   ],
   "market_indicators": [
     "CL=F",
@@ -29,25 +29,25 @@
     "HO=F",
     "DX-Y.NYB",
     "^VIX",
-    "^TNX",
     "ES=F",
     "XLE",
     "BNO",
-    "HYG",
-    "GC=F"
+    "GC=F",
+    "^TNX",
+    "HYG"
   ],
   "news_focus": [
-    "Prioritize prompt calendar spread structure, actual EIA inventory prints, and OPEC+ policy shifts over generic geopolitical noise.",
-    "When the market ignores bearish inventory builds due to strong multi-day momentum or escalating supply threats, do not blindly fade the rally.",
-    "Weight physical supply constraints and prompt backwardation strictly as bullish drivers; treat contango and confirmed inventory gluts as bearish.",
-    "Avoid over-relying on fade rules for geopolitical headlines when market momentum and physical tightness clearly support an ongoing trend."
+    "Treat inventory builds and draws as immediate 12h mean-reversion drivers; do not assume momentum will automatically override large EIA surprises once the initial reaction completes.",
+    "Differentiate between verified physical tanker damage/blockades (bullish) and rhetorical diplomatic de-escalation (bearish risk-premium drain).",
+    "Monitor prompt calendar spreads and refining crack spreads (HO=F, RB=F) rather than upstream producer equities to gauge true spot physical demand.",
+    "Be vigilant for 'buy-the-rumor, sell-the-fact' or profit-taking reversals after extended multi-session rallies or drops into major macro announcements."
   ],
-  "news_rules": "Do not treat all geopolitical news as automatic fade signals; differentiate between empty rhetoric and verified disruptions to supply infrastructure. Anchor directional bias firmly on actual inventory data, OPEC decisions, and prompt spreads rather than rigid contrarian rules.",
-  "sentiment_rules": "Respect established 12h/24h momentum in CL=F and refined product cracks. If momentum is strong and prices are trending despite bearish inventory reports, do not fight the tape with an oversized counter-trend prediction.",
+  "news_rules": "Avoid chasing headlines that merely rehash multi-day geopolitical friction; without concrete operational halt announcements, fading geopolitical spikes into resistance is favored. In the 12-24h window following inventory releases, watch for counter-trend rebalancing rather than persistent continuation.",
+  "sentiment_rules": "Do not treat extreme 12h CL=F momentum as automatically sustainable; when CL=F has moved >2% over 24-48h and hits technical support/resistance, evaluate mean-reversion potential rather than issuing trend-continuation forecasts. Pay close attention to DXY (DX-Y.NYB) inversely driving crude swings.",
   "calibration": {
     "USO": {
       "width_multiplier": 1.15,
-      "llm_shift_cap": 0.5
+      "llm_shift_cap": 0.35
     }
   },
   "changelog": [
@@ -305,6 +305,15 @@
       },
       "measure": "direction_rate",
       "note": "Reduced llm_shift_cap to 0.5 to prevent overconfident directional shifts following misleading contrarian geopolitical rules, and refined news queries to better capture OPEC+ decisions and actual inventory reactions."
+    },
+    {
+      "version": 30,
+      "date": "2026-12-10T18:00-05:00",
+      "accuracy_before": {
+        "USO": 0.35
+      },
+      "measure": "direction_rate",
+      "note": "Reduced llm_shift_cap to prevent excessive trend-chasing at exhaustion points, and replaced lagging upstream producer tickers with prompt spread and freight signals (FRO, STNG, EOG). Instructed rules to fade extreme 12h momentum after consecutive multi-day moves unless backed by fresh, verified physical supply disruptions."
     }
   ]
 }
