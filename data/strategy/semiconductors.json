@@ -1,6 +1,6 @@
 {
   "group": "semiconductors",
-  "version": 26,
+  "version": 27,
   "seed_hash": "3d29b6c4bf",
   "news_queries": [
     "Nvidia earnings capex Blackwell demand",
@@ -8,7 +8,7 @@
     "ASML lithography bookings guidance",
     "TSMC revenue capacity utilization updates",
     "SOX semiconductor index premarket movers",
-    "Applied Materials Lam Research equipment spending"
+    "Broadcom earnings AI guidance"
   ],
   "news_tickers": [
     "NVDA",
@@ -31,22 +31,22 @@
     "^VXN",
     "2330.TW",
     "8035.T",
-    "ASML",
     "SOXL",
     "^TNX",
-    "DX-Y.NYB"
+    "DX-Y.NYB",
+    "GC=F"
   ],
   "news_focus": [
-    "Evaluate whether headline regulatory shocks (export controls, inquiries) are fresh breaking catalysts or lingering narratives approaching seller exhaustion.",
-    "Monitor equipment supplier bellwethers (ASML, AMAT, LRCX) and TSMC monthly updates as leading demand indicators over backward-looking governance noise.",
-    "Differentiate between intraday trend continuation and high-conviction pre-earnings or oversold short-covering squeezes in 3x leveraged instruments."
+    "Evaluate whether headline regulatory shocks are fresh breaking catalysts or lingering narratives approaching seller exhaustion, particularly after violent multi-day pullbacks or spikes.",
+    "Monitor equipment supplier bellwethers and TSMC monthly updates as leading demand indicators, separating structural demand from backward-looking policy noise.",
+    "Account for extreme 3x leveraged ETF sensitivity around major macro catalysts (like FOMC) and earnings beats (like AVGO), where post-market momentum frequently triggers massive gap reversals."
   ],
-  "news_rules": "Do not chase persistent multi-day regulatory/governance gloom into major support levels or ahead of tier-1 catalysts like NVDA earnings; extreme negative news sentiment often triggers violent +10% relief rallies in SOXL due to short covering. Verify whether positive earnings beats have already been priced into premarket prints before calling for session-long upward continuation.",
-  "sentiment_rules": "When SOXL drops >15% over 72 hours and sentiment hits extreme pessimism (news/sentiment scores <= -0.8), actively check for seller exhaustion and positive divergence in NQ=F or 2330.TW before predicting further downside. Conversely, after massive multi-day rallies (+10%+), avoid chasing late upside momentum if futures show stalling or bond yields (^TNX) tick up.",
+  "news_rules": "Do not chase persistent multi-day regulatory gloom into major support levels or ahead of tier-1 earnings; extreme negative news sentiment often triggers violent relief rallies in SOXL due to short covering. Verify whether positive earnings beats or macro easing (FOMC) have already priced in before chasing continuation.",
+  "sentiment_rules": "When SOXL drops >15% over 72 hours and sentiment hits extreme pessimism, actively check for seller exhaustion and positive divergence in NQ=F or Asian proxies (2330.TW, 8035.T) before predicting further downside. Conversely, after massive multi-day or intraday rallies (+15%+), heavily discount chase momentum if futures stall or volatility compresses excessively.",
   "calibration": {
     "SOXL": {
       "width_multiplier": 1.5,
-      "llm_shift_cap": 0.5
+      "llm_shift_cap": 0.4
     },
     "SOXS": {
       "width_multiplier": 1.4,
@@ -276,6 +276,15 @@
       },
       "measure": "direction_rate",
       "note": "Raised llm_shift_cap for SOXL from 0.35 to 0.5 to prevent the model from being too timid to call large directional moves during extreme sentiment reversals and short-covering squeezes."
+    },
+    {
+      "version": 27,
+      "date": "2026-12-10T06:00-05:00",
+      "accuracy_before": {
+        "SOXL": 0.55
+      },
+      "measure": "direction_rate",
+      "note": "Refined news queries and focus to better capture post-earnings reactions and macro pivots (FOMC), and slightly lowered llm_shift_cap for SOXL to prevent over-adjusting on volatile whipsaws."
     }
   ]
 }
