@@ -1,6 +1,6 @@
 {
   "group": "crude_oil",
-  "version": 30,
+  "version": 31,
   "seed_hash": "51a25b344f",
   "news_queries": [
     "EIA weekly petroleum status report crude build draw",
@@ -47,15 +47,10 @@
   "calibration": {
     "USO": {
       "width_multiplier": 1.15,
-      "llm_shift_cap": 0.35
+      "llm_shift_cap": 0.25
     }
   },
   "changelog": [
-    {
-      "version": 1,
-      "date": "2026-10-09T07:27-04:00",
-      "note": "created from config.yaml"
-    },
     {
       "version": 2,
       "date": "2026-10-13T12:09-04:00",
@@ -314,6 +309,15 @@
       },
       "measure": "direction_rate",
       "note": "Reduced llm_shift_cap to prevent excessive trend-chasing at exhaustion points, and replaced lagging upstream producer tickers with prompt spread and freight signals (FRO, STNG, EOG). Instructed rules to fade extreme 12h momentum after consecutive multi-day moves unless backed by fresh, verified physical supply disruptions."
+    },
+    {
+      "version": 31,
+      "date": "2026-12-11T18:00-05:00",
+      "accuracy_before": {
+        "USO": 0.4
+      },
+      "measure": "direction_rate",
+      "note": "Lowered llm_shift_cap for USO from 0.35 to 0.25 to prevent over-adjusting away from statistical baselines given persistent directional misses during choppy multi-day inventory and macro transitions."
     }
   ]
 }

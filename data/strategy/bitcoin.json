@@ -1,6 +1,6 @@
 {
   "group": "bitcoin",
-  "version": 34,
+  "version": 35,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
     "bitcoin spot price 12 hour move bounce",
@@ -41,18 +41,10 @@
   "calibration": {
     "BTC": {
       "width_multiplier": 1.3,
-      "llm_shift_cap": 0.55
+      "llm_shift_cap": 0.4
     }
   },
   "changelog": [
-    {
-      "version": 5,
-      "date": "2026-10-14T06:00-04:00",
-      "accuracy_before": {
-        "BTC": 0.769
-      },
-      "note": "Increased width_multiplier and llm_shift_cap slightly for BTC to better account for rapid upside mean-reversion bounces and short-covering squeezes that previously breached the upper boundary during heavy liquidation phases."
-    },
     {
       "version": 6,
       "date": "2026-10-19T06:00-04:00",
@@ -313,6 +305,15 @@
       },
       "measure": "direction_rate",
       "note": "Realigned the strategy to prioritize the real-time gap between BTC-USD spot and the last ETF closing price over narrative headlines, preventing bearish calls during weekend/overnight spot bounces and capping false upside chases during post-FOMC liquidation reversals."
+    },
+    {
+      "version": 35,
+      "date": "2026-12-11T18:00-05:00",
+      "accuracy_before": {
+        "BTC": 0.45
+      },
+      "measure": "direction_rate",
+      "note": "Lowered llm_shift_cap to 0.4 to reduce overconfident directional flips driven by lagging sentiment narratives, enforcing strict adherence to the live spot-to-ETF arbitrage gap."
     }
   ]
 }

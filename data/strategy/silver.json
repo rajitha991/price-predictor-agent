@@ -1,6 +1,6 @@
 {
   "group": "silver",
-  "version": 30,
+  "version": 31,
   "seed_hash": "d4efc01e46",
   "news_queries": [
     "silver futures SI price action technical reversal",
@@ -43,15 +43,10 @@
   "calibration": {
     "AGQ": {
       "width_multiplier": 1.4,
-      "llm_shift_cap": 0.35
+      "llm_shift_cap": 0.25
     }
   },
   "changelog": [
-    {
-      "version": 1,
-      "date": "2026-10-08T08:46-04:00",
-      "note": "created from config.yaml"
-    },
     {
       "version": 2,
       "date": "2026-10-08T09:05-04:00",
@@ -308,6 +303,15 @@
       },
       "measure": "direction_rate",
       "note": "Raised llm_shift_cap from 0.2 to 0.35 to allow decisive directional pivots, eliminated automatic premature fading of macro trends (like NFP/FOMC momentum), and prohibited buying into VIX/liquidity spikes which repeatedly caused false bullish calls."
+    },
+    {
+      "version": 31,
+      "date": "2026-12-11T18:00-05:00",
+      "accuracy_before": {
+        "AGQ": 0.45
+      },
+      "measure": "direction_rate",
+      "note": "Lowered llm_shift_cap for AGQ from 0.35 to 0.25 to prevent overconfident directional shifts during high-volatility regime transitions where leveraged ETFs frequently whipsaw."
     }
   ]
 }
