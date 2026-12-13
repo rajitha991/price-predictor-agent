@@ -1,28 +1,29 @@
-[2026-12-12 23:00:42] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
-[2026-12-12 23:00:46] semiconductors: evidence {'headlines_google_news': 19, 'headlines_finnhub': 18, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
-[2026-12-12 23:00:46] AI call -> gemini-3.8-flash
-[2026-12-12 23:01:21] gemini-3.8-flash answered in 35s
-[2026-12-12 23:01:22] Google News 'EIA natural gas storage report injection withdrawal' failed (429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=EIA+natural+gas+storage+report+injection+withdrawal+when%3A1d&hl=en-US&gl=US&ceid=US:en)
+[2026-12-13 11:00:44] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
+[2026-12-13 11:00:49] semiconductors: evidence {'headlines_google_news': 0, 'headlines_finnhub': 22, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
+[2026-12-13 11:00:50] AI call -> gemini-3.8-flash
+[2026-12-13 11:02:00] gemini-3.8-flash answered in 70s
+[2026-12-13 11:02:00] Google News 'natural gas weather forecast GFS ECMWF 15 day' failed (429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=natural+gas+weather+forecast+GFS+ECMWF+15+day+when%3A2.0d&hl=en-US&gl=US&ceid=US:en)
+[2026-12-13 11:02:01] Google News 'US dry gas production Bcf daily' failed (429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=US+dry+gas+production+Bcf+daily+when%3A2.0d&hl=en-US&gl=US&ceid=US:en)
 HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: US10Y"}}}
 $US10Y: No data found, symbol may be delisted
-[2026-12-12 23:01:24] natural_gas: evidence {'headlines_google_news': 7, 'headlines_finnhub': 11, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 9, 'alpha_vantage_avg_sentiment': 0}
-[2026-12-12 23:01:24] AI call -> gemini-3.8-flash
-[2026-12-12 23:02:06] gemini-3.8-flash answered in 42s
-[2026-12-12 23:02:09] crude_oil: evidence {'headlines_google_news': 8, 'headlines_finnhub': 20, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
-[2026-12-12 23:02:09] AI call -> gemini-3.8-flash
-[2026-12-12 23:02:40] gemini-3.8-flash answered in 31s
-[2026-12-12 23:02:43] bitcoin: evidence {'headlines_google_news': 26, 'headlines_finnhub': 20, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
-[2026-12-12 23:02:43] AI call -> gemini-3.8-flash
-[2026-12-12 23:03:11] gemini-3.8-flash answered in 28s
-[2026-12-12 23:03:14] silver: evidence {'headlines_google_news': 7, 'headlines_finnhub': 14, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0}
-[2026-12-12 23:03:14] AI call -> gemini-3.8-flash
-[2026-12-12 23:03:41] gemini-3.8-flash answered in 28s
-[2026-12-12 23:03:42] AI call -> gemini-3.8-flash
-[2026-12-12 23:03:55] gemini-3.8-flash answered in 13s
-[2026-12-12 23:03:55] SOXL: 34.36 -> 31.32 - 38.46 (up, conf 0.60)
-[2026-12-12 23:03:55] BOIL: 20.99 -> 20.02 - 22.07 (up, conf 0.58)
-[2026-12-12 23:03:55] USO: 129.30 -> 124.39 - 132.65 (down, conf 0.65)
-[2026-12-12 23:03:55] BTC: 20.87 -> 20.41 - 21.59 (up, conf 0.62)
-[2026-12-12 23:03:55] AGQ: 32.63 -> 30.15 - 34.90 (down, conf 0.55)
-[2026-12-12 23:03:55] AI calls this run: 6, answered by: {'gemini-3.8-flash': 6}, budget left 885s
-[2026-12-12 23:03:56] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com
+[2026-12-13 11:02:04] natural_gas: evidence {'headlines_google_news': 0, 'headlines_finnhub': 11, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 9, 'alpha_vantage_avg_sentiment': 0}
+[2026-12-13 11:02:04] AI call -> gemini-3.8-flash
+[2026-12-13 11:02:55] gemini-3.8-flash answered in 50s
+[2026-12-13 11:02:58] crude_oil: evidence {'headlines_google_news': 3, 'headlines_finnhub': 22, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
+[2026-12-13 11:02:58] AI call -> gemini-3.8-flash
+[2026-12-13 11:03:58] gemini-3.8-flash answered in 60s
+[2026-12-13 11:04:03] bitcoin: evidence {'headlines_google_news': 12, 'headlines_finnhub': 26, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
+[2026-12-13 11:04:03] AI call -> gemini-3.8-flash
+[2026-12-13 11:04:50] gemini-3.8-flash answered in 47s
+[2026-12-13 11:04:54] silver: evidence {'headlines_google_news': 0, 'headlines_finnhub': 15, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0}
+[2026-12-13 11:04:54] AI call -> gemini-3.8-flash
+[2026-12-13 11:05:29] gemini-3.8-flash answered in 35s
+[2026-12-13 11:05:30] AI call -> gemini-3.8-flash
+[2026-12-13 11:05:50] gemini-3.8-flash answered in 19s
+[2026-12-13 11:05:50] SOXL: 34.36 -> 29.76 - 37.35 (down, conf 0.65)
+[2026-12-13 11:05:50] BOIL: 20.99 -> 20.20 - 22.06 (up, conf 0.68)
+[2026-12-13 11:05:50] USO: 129.30 -> 125.58 - 133.92 (up, conf 0.55)
+[2026-12-13 11:05:50] BTC: 20.87 -> 20.37 - 21.49 (up, conf 0.60)
+[2026-12-13 11:05:50] AGQ: 32.63 -> 29.95 - 34.92 (down, conf 0.65)
+[2026-12-13 11:05:50] AI calls this run: 6, answered by: {'gemini-3.8-flash': 6}, budget left 771s
+[2026-12-13 11:05:51] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com
