@@ -1,24 +1,26 @@
 {
   "group": "silver",
-  "version": 31,
+  "version": 32,
   "seed_hash": "d4efc01e46",
   "news_queries": [
-    "silver futures SI price action technical reversal",
-    "silver London fix COMEX trading volume flows",
-    "dollar index Treasury yields precious metals intraday",
-    "silver short squeeze open interest COT report",
-    "silver industrial demand solar electronics inventory",
-    "SLV ETF net flows premium discount physical"
+    "silver futures SI=F price action trend momentum",
+    "silver COMEX inventory levels industrial demand",
+    "US Dollar Index DXY Treasury yields precious metals",
+    "silver ETF SLV net flows institutional",
+    "silver market sentiment COT report positioning",
+    "macroeconomic catalysts silver price volatility"
   ],
   "news_tickers": [
     "SLV",
     "PSLV",
     "AGQ",
-    "ZSL",
     "PAAS",
     "HL",
     "SILJ",
-    "AG"
+    "AG",
+    "CDE",
+    "FSM",
+    "GOLD"
   ],
   "market_indicators": [
     "SI=F",
@@ -30,28 +32,25 @@
     "ES=F",
     "SLV",
     "BTC-USD",
-    "CL=F"
+    "CL=F",
+    "TLT",
+    "GLD"
   ],
   "news_focus": [
-    "Strictly separate session regimes: in PM predictions (targeting the AM open), overnight SI=F momentum heavily dictates gaps; do not fade overnight trends unless SI=F has moved >4.5% into key support/resistance.",
-    "Never buy AGQ when VIX is spiking (>10%) or BTC-USD is crashing (>5%) over 12-24 hours; silver experiences forced margin liquidation and collateral dump regardless of gold or dollar softness.",
-    "Recognize violent relief bounces after multi-day crashes: when AGQ drops >10% over 24-48 hours and SI=F prints an intraday hammer or reversal, avoid extrapolating downside momentum into oversold bounces.",
-    "Disregard generic weekend geopolitical noise (e.g. Middle East tension) for AGQ unless accompanied by Sunday evening gaps down in DXY or US yields."
+    "Prioritize trend persistence over mean reversion: in the presence of tier-1 macro catalysts (NFP, CPI, FOMC), assume the 12-hour move is the start of a 24-48 hour trend rather than a reversal.",
+    "Monitor the 'Silver-Gold Ratio' and 'Silver-Copper Correlation': if silver decouples from gold (GLD) while tracking copper (HG=F), it signals industrial demand dominance; if it tracks gold, it signals monetary/safe-haven dominance.",
+    "Strictly avoid fading momentum unless there is a clear technical exhaustion signal (e.g., RSI > 80 or < 20 on 4h charts) or a major support/resistance breach.",
+    "Treat AGQ as a high-beta derivative: if SI=F moves >2% in 12 hours, assume the move will accelerate in the next 12 hours unless a major reversal catalyst appears."
   ],
-  "news_rules": "Do not chase bullish moves if broader risk appetite is breaking down (spiking VIX, plunging BTC). Treat moves after tier-1 data (NFP, CPI, FOMC) as 24-hour persistent trends rather than immediate 12-hour fades. Conversely, in quiet sessions without tier-1 macro catalysts, reject trend extrapolation after 2 consecutive down sessions and watch for standard snapback mean-reversion.",
-  "sentiment_rules": "If SI=F is down >4% over 12h into strong prior support without fresh hawkish Fed surprises, do not short; bias AGQ toward a technical snapback. When VIX is expanding and equity futures (ES=F) are down, force a bearish or neutral score on AGQ even if gold is resilient. Allow directional sentiment scores to reach +/-0.45 when SI=F, DXY, and ^TNX are mutually reinforcing.",
+  "news_rules": "Stop attempting to predict 'snapbacks' after 2 days of losses; silver trends often persist for 3-5 days. If the news sentiment is negative and the price is falling, do not force a bullish bias based on 'oversold' conditions. Only pivot to bullish if there is a fundamental catalyst (e.g., unexpected dovish Fed, massive dollar drop).",
+  "sentiment_rules": "If SI=F is trending, align the sentiment score with the trend. Only use mean-reversion rules when volatility (VIX) is stable and no major macro events are pending. If VIX is rising, prioritize the 'liquidity drain' rule: sell/short AGQ regardless of silver's technicals, as margin calls will force liquidation.",
   "calibration": {
     "AGQ": {
-      "width_multiplier": 1.4,
-      "llm_shift_cap": 0.25
+      "width_multiplier": 1.6,
+      "llm_shift_cap": 0.45
     }
   },
   "changelog": [
-    {
-      "version": 2,
-      "date": "2026-10-08T09:05-04:00",
-      "note": "re-seeded because config.yaml changed"
-    },
     {
       "version": 3,
       "date": "2026-10-19T06:00-04:00",
@@ -312,6 +311,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered llm_shift_cap for AGQ from 0.35 to 0.25 to prevent overconfident directional shifts during high-volatility regime transitions where leveraged ETFs frequently whipsaw."
+    },
+    {
+      "version": 32,
+      "date": "2026-12-16T06:00-05:00",
+      "accuracy_before": {
+        "AGQ": 0.5
+      },
+      "measure": "direction_rate",
+      "note": "Shifted strategy from aggressive mean-reversion to trend-following during macro events, as the model was consistently getting 'run over' by persistent trends. Added copper and gold-ratio indicators to better distinguish between industrial and monetary silver drivers."
     }
   ]
 }

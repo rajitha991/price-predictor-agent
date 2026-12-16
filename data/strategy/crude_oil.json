@@ -1,26 +1,26 @@
 {
   "group": "crude_oil",
-  "version": 31,
+  "version": 32,
   "seed_hash": "51a25b344f",
   "news_queries": [
-    "EIA weekly petroleum status report crude build draw",
-    "OPEC output policy cuts compliance quota",
+    "EIA crude oil inventory weekly report surprise",
+    "Middle East tanker shipping disruption status",
     "WTI crude oil prompt spread backwardation contango",
-    "Crude oil tanker rates Middle East shipping disruptions",
-    "US dollar index crude oil price macro reaction",
-    "Refinery crude runs crack spreads demand gasoline diesel"
+    "US dollar index DXY crude oil correlation",
+    "Refining crack spreads gasoline diesel demand",
+    "OPEC+ production policy compliance update"
   ],
   "news_tickers": [
     "USO",
     "XOM",
     "CVX",
     "COP",
-    "EOG",
     "VLO",
     "MPC",
-    "FRO",
-    "STNG",
-    "BNO"
+    "SLB",
+    "HAL",
+    "BNO",
+    "UNG"
   ],
   "market_indicators": [
     "CL=F",
@@ -31,34 +31,26 @@
     "^VIX",
     "ES=F",
     "XLE",
-    "BNO",
     "GC=F",
     "^TNX",
-    "HYG"
+    "HYG",
+    "UNG"
   ],
   "news_focus": [
-    "Treat inventory builds and draws as immediate 12h mean-reversion drivers; do not assume momentum will automatically override large EIA surprises once the initial reaction completes.",
-    "Differentiate between verified physical tanker damage/blockades (bullish) and rhetorical diplomatic de-escalation (bearish risk-premium drain).",
-    "Monitor prompt calendar spreads and refining crack spreads (HO=F, RB=F) rather than upstream producer equities to gauge true spot physical demand.",
-    "Be vigilant for 'buy-the-rumor, sell-the-fact' or profit-taking reversals after extended multi-session rallies or drops into major macro announcements."
+    "Prioritize immediate price action in prompt spreads (CL=F) and crack spreads (RB=F, HO=F) over geopolitical headlines, as the latter are frequently 'priced in' or 'buy-the-rumor' traps.",
+    "Identify 'exhaustion' in geopolitical narratives: if news is repetitive (e.g., 'tensions remain'), treat it as neutral or bearish (risk-premium drain) rather than bullish.",
+    "Focus on the DXY (DX-Y.NYB) as the primary macro-correlation; if DXY and Crude move in the same direction, it indicates a strong trend that overrides inventory noise.",
+    "Treat EIA inventory data as a mean-reversion trigger: if the market has rallied into the report, a 'build' is a sell signal; if it has sold off, a 'draw' is a buy signal."
   ],
-  "news_rules": "Avoid chasing headlines that merely rehash multi-day geopolitical friction; without concrete operational halt announcements, fading geopolitical spikes into resistance is favored. In the 12-24h window following inventory releases, watch for counter-trend rebalancing rather than persistent continuation.",
-  "sentiment_rules": "Do not treat extreme 12h CL=F momentum as automatically sustainable; when CL=F has moved >2% over 24-48h and hits technical support/resistance, evaluate mean-reversion potential rather than issuing trend-continuation forecasts. Pay close attention to DXY (DX-Y.NYB) inversely driving crude swings.",
+  "news_rules": "Ignore repetitive geopolitical headlines that lack new operational impact (e.g., 'tensions remain high'). If the news summary is 'mixed' or 'uncertain', default to the statistical momentum of the last 12-24h rather than forcing a directional bias. Prioritize physical market data (inventories, spreads) over sentiment-based news.",
+  "sentiment_rules": "Strictly enforce mean-reversion when 12h momentum exceeds 2% (RSI-like behavior). If the VIX is rising alongside Crude, the move is likely a 'flight to safety' spike and is prone to immediate reversal. Do not chase trends that are driven solely by geopolitical rhetoric without supporting volume or spread expansion.",
   "calibration": {
     "USO": {
-      "width_multiplier": 1.15,
-      "llm_shift_cap": 0.25
+      "width_multiplier": 1.25,
+      "llm_shift_cap": 0.4
     }
   },
   "changelog": [
-    {
-      "version": 2,
-      "date": "2026-10-13T12:09-04:00",
-      "accuracy_before": {
-        "USO": 0.778
-      },
-      "note": "Added specific Middle East attack and infrastructure search queries and the VIX market indicator to better track geopolitical volatility spikes. Slightly widened USO's width_multiplier to account for sharp, unexpected geopolitical repricing events."
-    },
     {
       "version": 3,
       "date": "2026-10-15T18:00-04:00",
@@ -318,6 +310,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered llm_shift_cap for USO from 0.35 to 0.25 to prevent over-adjusting away from statistical baselines given persistent directional misses during choppy multi-day inventory and macro transitions."
+    },
+    {
+      "version": 32,
+      "date": "2026-12-16T06:00-05:00",
+      "accuracy_before": {
+        "USO": 0.3
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to allow for stronger directional conviction when signals align, and added strict rules to ignore repetitive geopolitical noise that has been causing 'buy-the-rumor' traps. Shifted focus from producer equities to refined product spreads (RB=F, HO=F) to better capture real-time demand."
     }
   ]
 }

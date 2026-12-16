@@ -1,14 +1,14 @@
 {
   "group": "semiconductors",
-  "version": 28,
+  "version": 29,
   "seed_hash": "3d29b6c4bf",
   "news_queries": [
-    "Nvidia Blackwell production supply chain capacity",
-    "semiconductor export controls US China policy updates",
-    "TSMC revenue capacity utilization updates",
-    "SOX semiconductor index premarket movers",
-    "Broadcom earnings AI guidance",
-    "Applied Materials Lam Research equipment bookings"
+    "semiconductor sector overnight price action",
+    "SOXL ETF premarket sentiment",
+    "TSMC 2330.TW overnight performance",
+    "Nvidia Blackwell supply chain news",
+    "semiconductor equipment bookings data",
+    "SOX index technical support levels"
   ],
   "news_tickers": [
     "NVDA",
@@ -28,29 +28,29 @@
     "^SOX",
     "SMH",
     "^VIX",
-    "^VXN",
     "2330.TW",
     "8035.T",
     "SOXL",
     "^TNX",
     "DX-Y.NYB",
-    "GC=F"
+    "GC=F",
+    "USDJPY=X"
   ],
   "news_focus": [
-    "Prioritize fresh structural capex and equipment delivery data over stale regulatory export control headlines that the market has repeatedly front-run and oversold.",
-    "Track Asian supply chain proxies (2330.TW, 8035.T) and equipment bellwethers (AMAT, LRCX) as leading indicators for overnight stabilization.",
-    "Account for extreme 3x leveraged ETF mean-reversion tendencies following heavy multi-day liquidations (>15% drops), where negative news sentiment consistently fails to drive further downside."
+    "Prioritize immediate overnight price action of Asian proxies (2330.TW, 8035.T) and NQ=F futures over long-term fundamental narratives.",
+    "Ignore repetitive export control headlines unless they are accompanied by a specific, new, and material revenue guidance revision from a major constituent.",
+    "Focus on the 'momentum gap': if SOXL has moved >5% in the previous session, prioritize mean-reversion signals over trend-following news."
   ],
-  "news_rules": "Do not treat recurring export control warnings as fresh catalysts when previous drops have already priced them in. Recognize that extreme negative news sentiment near multi-day support levels frequently produces sharp short-covering relief rallies in SOXL.",
-  "sentiment_rules": "When SOXL drops >15% over 72 hours, heavily weight seller exhaustion signals, VIX compression, and resilient Asian proxy closes (2330.TW) over lingering bearish headlines. Avoid betting on continued downside after exhaustion points are reached.",
+  "news_rules": "Treat recurring geopolitical/export control headlines as noise. Only react to news if it explicitly mentions a change in production capacity, revenue guidance, or a specific, quantifiable supply chain disruption. If no new material data exists, default to technical momentum and mean-reversion indicators.",
+  "sentiment_rules": "When SOXL has experienced a >10% move in the last 24 hours, prioritize mean-reversion (VIX compression/expansion) over news sentiment. If VIX is rising while SOXL is down, favor continued downside. If VIX is falling while SOXL is down, favor a relief bounce. Do not fight the trend of NQ=F futures.",
   "calibration": {
     "SOXL": {
-      "width_multiplier": 1.5,
-      "llm_shift_cap": 0.55
+      "width_multiplier": 1.2,
+      "llm_shift_cap": 0.75
     },
     "SOXS": {
-      "width_multiplier": 1.4,
-      "llm_shift_cap": 0.35
+      "width_multiplier": 1.2,
+      "llm_shift_cap": 0.45
     }
   },
   "changelog": [
@@ -294,6 +294,15 @@
       },
       "measure": "direction_rate",
       "note": "Raised llm_shift_cap for SOXL to allow the model to fully flip directions during violent oversold reversals, and updated news queries to focus more sharply on equipment bookings and supply chain capacity rather than stale export control noise."
+    },
+    {
+      "version": 29,
+      "date": "2026-12-16T06:00-05:00",
+      "accuracy_before": {
+        "SOXL": 0.5
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to allow for more decisive direction flips when sentiment indicators contradict stale news. Added USDJPY=X to track currency-driven volatility in Japanese chip stocks and prioritized NQ=F futures as the primary directional anchor over qualitative news summaries."
     }
   ]
 }

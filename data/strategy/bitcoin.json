@@ -1,59 +1,50 @@
 {
   "group": "bitcoin",
-  "version": 35,
+  "version": 36,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
-    "bitcoin spot price 12 hour move bounce",
-    "bitcoin futures premium CME open interest",
-    "bitcoin funding rate liquidation short squeeze",
-    "bitcoin ETF net flows daily inflow",
-    "bitcoin coinbase premium index",
-    "crypto liquidations heatmap leverage"
+    "bitcoin spot price vs ETF premium discount",
+    "bitcoin CME futures basis spread",
+    "bitcoin spot ETF net flows daily",
+    "bitcoin funding rates liquidation",
+    "BTC-USD 12 hour price momentum",
+    "bitcoin market maker arbitrage gap"
   ],
   "news_tickers": [
     "IBIT",
     "FBTC",
     "BITO",
-    "MSTR",
     "COIN",
-    "MARA"
+    "MSTR",
+    "GLXY",
+    "SI"
   ],
   "market_indicators": [
     "BTC-USD",
-    "ETH-USD",
     "BTC=F",
     "IBIT",
     "BITO",
-    "MSTR",
-    "COIN",
-    "NQ=F",
     "ES=F",
-    "^VIX"
+    "NQ=F",
+    "^VIX",
+    "DX-Y.NYB",
+    "^TNX"
   ],
   "news_focus": [
-    "The ETF (BTC) holds spot bitcoin 1:1 and trades only during US market hours, whereas BTC-USD trades 24/7. The expected ETF direction MUST equal the spot delta from the ETF's last closing price to current BTC-USD.",
-    "Never use macro panic headlines (quantum security scares, AI encryption warnings, regulatory dread) to forecast negative moves if BTC-USD is currently trading above the ETF's previous close or has stabilized with positive 12h momentum.",
-    "Over weekends and US holidays, if spot BTC rallies (+2% to +7%), the ETF MUST open with an upward gap to eliminate the discount; never predict continuation drops into a spot relief rally.",
-    "Beware of violent bull traps and bear squeezes: if spot BTC drops sharply in the 12 hours preceding the forecast window (e.g. post-FOMC or CPI), do not predict continuation upward purely on prior-day ETF inflows."
+    "The ETF (BTC) is a spot-tracking vehicle. Its price MUST converge to the spot BTC-USD price. If BTC-USD has moved significantly since the ETF's last close, the ETF direction is mathematically forced to close that gap.",
+    "Ignore all 'narrative' news (AI fears, quantum threats, regulatory dread) if they contradict the 12-hour spot price momentum. Price action is the only truth; sentiment is noise.",
+    "During weekends/holidays, the ETF is closed but spot BTC is open. The prediction MUST account for the full weekend spot move to calculate the Monday opening gap.",
+    "Do not use 'Extreme Fear' or 'Sentiment' indices to predict reversals. In crypto, extreme fear often coincides with local bottoms and short squeezes. Only use momentum and arbitrage gaps."
   ],
-  "news_rules": "Direction is strictly determined by the spot-to-ETF arbitrage gap: (Current BTC-USD spot price / BTC-USD spot price at last ETF regular close - 1). If this gap is positive, prediction must be positive; if negative, prediction must be negative. Ignore stale sentiment narratives and prior-day flow data whenever they conflict with current 12-hour spot price action.",
-  "sentiment_rules": "Extreme Fear (<15) is an invalid reason for a bearish forecast when short-term spot momentum (12h BTC-USD) is green or flat, as short squeezes are explosive. Conversely, during aggressive fresh liquidation waterfalls with rising VIX, do not predict premature reversals until spot prints a higher high on the 12-hour chart.",
+  "news_rules": "Direction is strictly determined by the spot-to-ETF arbitrage gap: (Current BTC-USD spot price / BTC-USD spot price at last ETF regular close - 1). If this gap is positive, prediction must be positive; if negative, prediction must be negative. Sentiment and macro news are secondary and should only be used to explain the move, never to override the mathematical gap.",
+  "sentiment_rules": "Sentiment is a lagging indicator. Never predict a reversal based on 'Extreme Fear' or 'Capitulation' headlines. If spot BTC is rallying, the ETF must follow, regardless of how 'scary' the news headlines are. If spot BTC is falling, the ETF must follow, regardless of 'buy the dip' sentiment.",
   "calibration": {
     "BTC": {
-      "width_multiplier": 1.3,
-      "llm_shift_cap": 0.4
+      "width_multiplier": 1.1,
+      "llm_shift_cap": 0.2
     }
   },
   "changelog": [
-    {
-      "version": 6,
-      "date": "2026-10-19T06:00-04:00",
-      "accuracy_before": {
-        "BTC": 0.25
-      },
-      "measure": "direction_rate",
-      "note": "Increased llm_shift_cap to 0.65 to allow stronger directional conviction, and refined news rules to heavily discount lagging macro/ETF outflow narratives when massive liquidation flushes signal impending short squeezes."
-    },
     {
       "version": 7,
       "date": "2026-10-20T18:00-04:00",
@@ -314,6 +305,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered llm_shift_cap to 0.4 to reduce overconfident directional flips driven by lagging sentiment narratives, enforcing strict adherence to the live spot-to-ETF arbitrage gap."
+    },
+    {
+      "version": 36,
+      "date": "2026-12-16T06:00-05:00",
+      "accuracy_before": {
+        "BTC": 0.35
+      },
+      "measure": "direction_rate",
+      "note": "Drastically reduced the weight of sentiment and macro narratives, which caused the model to miss rallies by over-focusing on 'fear' headlines. Enforced a strict mathematical arbitrage-gap rule to ensure the ETF prediction tracks the underlying spot price."
     }
   ]
 }

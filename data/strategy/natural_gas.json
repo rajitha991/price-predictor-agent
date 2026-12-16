@@ -1,6 +1,6 @@
 {
   "group": "natural_gas",
-  "version": 40,
+  "version": 41,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "natural gas weather forecast GFS ECMWF 15 day",
@@ -34,28 +34,19 @@
     "XLE"
   ],
   "news_focus": [
-    "Prioritize immediate 12-hour price velocity, momentum, and weather model shifts over all other indicators.",
-    "Strictly follow the prevailing 12-hour momentum; avoid trying to second-guess steep trends or high-beta reversals in leveraged products like BOIL.",
-    "Focus on the delta between current price and the 12-hour moving average to confirm trend strength rather than turning against explosive moves."
+    "Prioritize the delta between current price and the 12-hour moving average to identify exhaustion points.",
+    "Identify if price moves are driven by fundamental weather/supply shifts or purely by technical momentum/short-covering.",
+    "Monitor the spread between TTF (European gas) and Henry Hub to gauge global arbitrage pressure."
   ],
-  "news_rules": "Never attempt to catch a falling knife or fade a breakout based on 'oversold' or 'overbought' sentiment. If the 12-hour momentum is negative, the prediction must be negative regardless of how far the price has dropped. Treat BOIL as a pure high-beta momentum play that requires following the immediate trend rather than fighting massive intraday swings.",
-  "sentiment_rules": "Sentiment must strictly follow price action, not precede it. Eliminate all attempts at mean-reversion calling when momentum is high. If BOIL is down, sentiment is bearish. If BOIL is up, sentiment is bullish.",
+  "news_rules": "Stop blindly following 12-hour momentum. If the price has moved >5% in 12 hours, look for signs of exhaustion or profit-taking rather than assuming continuation. If news is 'thin' or 'neutral' but price has moved significantly, assume the move is overextended and favor a mean-reversion or consolidation prediction.",
+  "sentiment_rules": "Sentiment must be contrarian to extreme 12-hour moves. If BOIL is up >5% in 12 hours without a major new fundamental catalyst (e.g., a sudden freeze warning), sentiment should lean bearish to account for profit-taking. Do not treat BOIL as a pure momentum play; treat it as a high-volatility mean-reverting instrument.",
   "calibration": {
     "BOIL": {
-      "width_multiplier": 1.5,
-      "llm_shift_cap": 0.35
+      "width_multiplier": 1.8,
+      "llm_shift_cap": 0.25
     }
   },
   "changelog": [
-    {
-      "version": 11,
-      "date": "2026-10-21T06:00-04:00",
-      "accuracy_before": {
-        "BOIL": 0.4
-      },
-      "measure": "direction_rate",
-      "note": "Raised llm_shift_cap for BOIL to allow stronger directional conviction during high-volatility moves and reinforced shoulder-season mean-reversion rules to prevent over-chasing exhausted trends."
-    },
     {
       "version": 12,
       "date": "2026-10-22T06:00-04:00",
@@ -316,6 +307,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap for BOIL from 0.2 to 0.35 to allow the model to fully capture high-beta directional moves when clear momentum signals are present, preventing timid forecasts from missing sharp reversals."
+    },
+    {
+      "version": 41,
+      "date": "2026-12-16T06:00-05:00",
+      "accuracy_before": {
+        "BOIL": 0.5
+      },
+      "measure": "direction_rate",
+      "note": "Shifted from a 'momentum-only' strategy to a 'mean-reversion/exhaustion' strategy for BOIL, as the previous rules caused the model to chase explosive moves right before they reversed. Reduced llm_shift_cap to prevent over-reacting to short-term noise."
     }
   ]
 }
