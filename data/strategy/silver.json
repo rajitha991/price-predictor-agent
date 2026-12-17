@@ -1,14 +1,14 @@
 {
   "group": "silver",
-  "version": 32,
+  "version": 33,
   "seed_hash": "d4efc01e46",
   "news_queries": [
-    "silver futures SI=F price action trend momentum",
-    "silver COMEX inventory levels industrial demand",
-    "US Dollar Index DXY Treasury yields precious metals",
+    "silver futures SI=F technical trend analysis",
+    "silver industrial demand vs monetary demand outlook",
+    "US Dollar Index DXY correlation silver price",
+    "COMEX silver inventory and warehouse stocks",
     "silver ETF SLV net flows institutional",
-    "silver market sentiment COT report positioning",
-    "macroeconomic catalysts silver price volatility"
+    "silver market sentiment COT report positioning"
   ],
   "news_tickers": [
     "SLV",
@@ -37,29 +37,20 @@
     "GLD"
   ],
   "news_focus": [
-    "Prioritize trend persistence over mean reversion: in the presence of tier-1 macro catalysts (NFP, CPI, FOMC), assume the 12-hour move is the start of a 24-48 hour trend rather than a reversal.",
+    "Prioritize momentum over mean reversion: in high-volatility regimes (VIX > 20), assume the current 12-hour trend will continue rather than reverse.",
     "Monitor the 'Silver-Gold Ratio' and 'Silver-Copper Correlation': if silver decouples from gold (GLD) while tracking copper (HG=F), it signals industrial demand dominance; if it tracks gold, it signals monetary/safe-haven dominance.",
     "Strictly avoid fading momentum unless there is a clear technical exhaustion signal (e.g., RSI > 80 or < 20 on 4h charts) or a major support/resistance breach.",
     "Treat AGQ as a high-beta derivative: if SI=F moves >2% in 12 hours, assume the move will accelerate in the next 12 hours unless a major reversal catalyst appears."
   ],
   "news_rules": "Stop attempting to predict 'snapbacks' after 2 days of losses; silver trends often persist for 3-5 days. If the news sentiment is negative and the price is falling, do not force a bullish bias based on 'oversold' conditions. Only pivot to bullish if there is a fundamental catalyst (e.g., unexpected dovish Fed, massive dollar drop).",
-  "sentiment_rules": "If SI=F is trending, align the sentiment score with the trend. Only use mean-reversion rules when volatility (VIX) is stable and no major macro events are pending. If VIX is rising, prioritize the 'liquidity drain' rule: sell/short AGQ regardless of silver's technicals, as margin calls will force liquidation.",
+  "sentiment_rules": "If SI=F is trending, align the sentiment score with the trend. Only use mean-reversion rules when volatility (VIX) is stable and no major macro events are pending. If VIX is rising, prioritize the 'liquidity drain' rule: sell/short AGQ regardless of silver's technicals, as margin calls will force liquidation. If VIX is falling, prioritize trend-following.",
   "calibration": {
     "AGQ": {
       "width_multiplier": 1.6,
-      "llm_shift_cap": 0.45
+      "llm_shift_cap": 0.6
     }
   },
   "changelog": [
-    {
-      "version": 3,
-      "date": "2026-10-19T06:00-04:00",
-      "accuracy_before": {
-        "AGQ": 0.45
-      },
-      "measure": "direction_rate",
-      "note": "Added ^VIX and solar demand queries to better capture risk-off shifts and industrial components, and tightened rules to prevent fighting strong 12-hour momentum pivots."
-    },
     {
       "version": 4,
       "date": "2026-10-20T06:00-04:00",
@@ -320,6 +311,15 @@
       },
       "measure": "direction_rate",
       "note": "Shifted strategy from aggressive mean-reversion to trend-following during macro events, as the model was consistently getting 'run over' by persistent trends. Added copper and gold-ratio indicators to better distinguish between industrial and monetary silver drivers."
+    },
+    {
+      "version": 33,
+      "date": "2026-12-17T06:00-05:00",
+      "accuracy_before": {
+        "AGQ": 0.55
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to 0.6 to allow the model to be more decisive in trend-following scenarios, and updated sentiment_rules to explicitly prioritize trend-following when VIX is falling, correcting the previous over-reliance on mean-reversion during volatility spikes."
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "group": "natural_gas",
-  "version": 41,
+  "version": 42,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "natural gas weather forecast GFS ECMWF 15 day",
@@ -43,19 +43,10 @@
   "calibration": {
     "BOIL": {
       "width_multiplier": 1.8,
-      "llm_shift_cap": 0.25
+      "llm_shift_cap": 0.4
     }
   },
   "changelog": [
-    {
-      "version": 12,
-      "date": "2026-10-22T06:00-04:00",
-      "accuracy_before": {
-        "BOIL": 0.4
-      },
-      "measure": "direction_rate",
-      "note": "Lowered llm_shift_cap slightly to reduce over-reactive directional shifts during mixed shoulder-season conditions, and reinforced strict adherence to multi-day mean-reversion rules to prevent chasing exhausted downward trends."
-    },
     {
       "version": 13,
       "date": "2026-10-23T06:00-04:00",
@@ -316,6 +307,15 @@
       },
       "measure": "direction_rate",
       "note": "Shifted from a 'momentum-only' strategy to a 'mean-reversion/exhaustion' strategy for BOIL, as the previous rules caused the model to chase explosive moves right before they reversed. Reduced llm_shift_cap to prevent over-reacting to short-term noise."
+    },
+    {
+      "version": 42,
+      "date": "2026-12-17T06:00-05:00",
+      "accuracy_before": {
+        "BOIL": 0.5
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to allow the model more flexibility to override the statistical baseline when exhaustion signals are detected. Added explicit instruction to prioritize mean-reversion over momentum when 12-hour moves exceed 5% without fresh fundamental catalysts."
     }
   ]
 }

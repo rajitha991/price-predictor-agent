@@ -1,6 +1,6 @@
 {
   "group": "semiconductors",
-  "version": 29,
+  "version": 30,
   "seed_hash": "3d29b6c4bf",
   "news_queries": [
     "semiconductor sector overnight price action",
@@ -38,15 +38,15 @@
   ],
   "news_focus": [
     "Prioritize immediate overnight price action of Asian proxies (2330.TW, 8035.T) and NQ=F futures over long-term fundamental narratives.",
-    "Ignore repetitive export control headlines unless they are accompanied by a specific, new, and material revenue guidance revision from a major constituent.",
-    "Focus on the 'momentum gap': if SOXL has moved >5% in the previous session, prioritize mean-reversion signals over trend-following news."
+    "Strictly filter out recycled export control and geopolitical headlines as priced-in noise unless a new, binding enforcement mechanism or direct financial penalty is announced.",
+    "Focus heavily on the momentum gap: when SOXL experiences an outsized move (>5%) in either direction during the prior session, prioritize immediate mean-reversion unless strongly contradicted by NQ=F futures."
   ],
   "news_rules": "Treat recurring geopolitical/export control headlines as noise. Only react to news if it explicitly mentions a change in production capacity, revenue guidance, or a specific, quantifiable supply chain disruption. If no new material data exists, default to technical momentum and mean-reversion indicators.",
-  "sentiment_rules": "When SOXL has experienced a >10% move in the last 24 hours, prioritize mean-reversion (VIX compression/expansion) over news sentiment. If VIX is rising while SOXL is down, favor continued downside. If VIX is falling while SOXL is down, favor a relief bounce. Do not fight the trend of NQ=F futures.",
+  "sentiment_rules": "When SOXL has experienced a >10% move in the last 24 hours, prioritize mean-reversion over news sentiment. If VIX is rising while SOXL is down, evaluate if the move is overextended; do not blindly chase exhaustion lows. Align strictly with NQ=F futures direction for the 12-hour window and lower the shift cap to prevent over-interpreting contradictory headlines.",
   "calibration": {
     "SOXL": {
       "width_multiplier": 1.2,
-      "llm_shift_cap": 0.75
+      "llm_shift_cap": 0.5
     },
     "SOXS": {
       "width_multiplier": 1.2,
@@ -303,6 +303,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap to allow for more decisive direction flips when sentiment indicators contradict stale news. Added USDJPY=X to track currency-driven volatility in Japanese chip stocks and prioritized NQ=F futures as the primary directional anchor over qualitative news summaries."
+    },
+    {
+      "version": 30,
+      "date": "2026-12-17T06:00-05:00",
+      "accuracy_before": {
+        "SOXL": 0.5
+      },
+      "measure": "direction_rate",
+      "note": "Lowered the llm_shift_cap for SOXL from 0.75 to 0.50 to reduce susceptibility to misleading sentiment swings, and updated news/sentiment rules to aggressively discount recycled export-control noise while strictly respecting mean-reversion after outsized sessions."
     }
   ]
 }

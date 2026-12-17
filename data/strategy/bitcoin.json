@@ -1,6 +1,6 @@
 {
   "group": "bitcoin",
-  "version": 36,
+  "version": 37,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
     "bitcoin spot price vs ETF premium discount",
@@ -17,18 +17,21 @@
     "COIN",
     "MSTR",
     "GLXY",
-    "SI"
+    "SI",
+    "MARA",
+    "RIOT"
   ],
   "market_indicators": [
     "BTC-USD",
     "BTC=F",
     "IBIT",
-    "BITO",
     "ES=F",
     "NQ=F",
     "^VIX",
     "DX-Y.NYB",
-    "^TNX"
+    "^TNX",
+    "GC=F",
+    "SI=F"
   ],
   "news_focus": [
     "The ETF (BTC) is a spot-tracking vehicle. Its price MUST converge to the spot BTC-USD price. If BTC-USD has moved significantly since the ETF's last close, the ETF direction is mathematically forced to close that gap.",
@@ -37,23 +40,14 @@
     "Do not use 'Extreme Fear' or 'Sentiment' indices to predict reversals. In crypto, extreme fear often coincides with local bottoms and short squeezes. Only use momentum and arbitrage gaps."
   ],
   "news_rules": "Direction is strictly determined by the spot-to-ETF arbitrage gap: (Current BTC-USD spot price / BTC-USD spot price at last ETF regular close - 1). If this gap is positive, prediction must be positive; if negative, prediction must be negative. Sentiment and macro news are secondary and should only be used to explain the move, never to override the mathematical gap.",
-  "sentiment_rules": "Sentiment is a lagging indicator. Never predict a reversal based on 'Extreme Fear' or 'Capitulation' headlines. If spot BTC is rallying, the ETF must follow, regardless of how 'scary' the news headlines are. If spot BTC is falling, the ETF must follow, regardless of 'buy the dip' sentiment.",
+  "sentiment_rules": "Sentiment is a lagging indicator and often a contrarian signal in crypto. Never predict a reversal based on 'Extreme Fear' or 'Capitulation' headlines. If spot BTC is rallying, the ETF must follow, regardless of how 'scary' the news headlines are. If spot BTC is falling, the ETF must follow, regardless of 'buy the dip' sentiment.",
   "calibration": {
     "BTC": {
       "width_multiplier": 1.1,
-      "llm_shift_cap": 0.2
+      "llm_shift_cap": 0.5
     }
   },
   "changelog": [
-    {
-      "version": 7,
-      "date": "2026-10-20T18:00-04:00",
-      "accuracy_before": {
-        "BTC": 0.2
-      },
-      "measure": "direction_rate",
-      "note": "Replaced lagging equity proxy MARA with BTC=F and BITO to track CME futures basis and overnight session gaps, and added strict rules against over-interpreting stale ETF outflows or lagging liquidation bounce narratives. Lowered llm_shift_cap from 0.65 to 0.40 to prevent excessive directional flip-flopping driven by noisy news sentiment."
-    },
     {
       "version": 8,
       "date": "2026-10-21T18:00-04:00",
@@ -314,6 +308,15 @@
       },
       "measure": "direction_rate",
       "note": "Drastically reduced the weight of sentiment and macro narratives, which caused the model to miss rallies by over-focusing on 'fear' headlines. Enforced a strict mathematical arbitrage-gap rule to ensure the ETF prediction tracks the underlying spot price."
+    },
+    {
+      "version": 37,
+      "date": "2026-12-17T06:00-05:00",
+      "accuracy_before": {
+        "BTC": 0.3
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to allow the model to override its own sentiment bias more aggressively when spot momentum is clear. Explicitly instructed the model to treat 'Extreme Fear' as a contrarian signal rather than a bearish one to prevent the recurring failure of predicting downside during local bottoms."
     }
   ]
 }

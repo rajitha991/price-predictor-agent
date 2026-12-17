@@ -1,14 +1,14 @@
 {
   "group": "crude_oil",
-  "version": 32,
+  "version": 33,
   "seed_hash": "51a25b344f",
   "news_queries": [
     "EIA crude oil inventory weekly report surprise",
-    "Middle East tanker shipping disruption status",
     "WTI crude oil prompt spread backwardation contango",
     "US dollar index DXY crude oil correlation",
     "Refining crack spreads gasoline diesel demand",
-    "OPEC+ production policy compliance update"
+    "OPEC+ production policy compliance update",
+    "US crude oil production weekly output"
   ],
   "news_tickers": [
     "USO",
@@ -37,28 +37,20 @@
     "UNG"
   ],
   "news_focus": [
-    "Prioritize immediate price action in prompt spreads (CL=F) and crack spreads (RB=F, HO=F) over geopolitical headlines, as the latter are frequently 'priced in' or 'buy-the-rumor' traps.",
-    "Identify 'exhaustion' in geopolitical narratives: if news is repetitive (e.g., 'tensions remain'), treat it as neutral or bearish (risk-premium drain) rather than bullish.",
+    "Prioritize physical market data (prompt spreads, crack spreads, inventory builds) over geopolitical headlines, which are frequently priced in or used as liquidity traps.",
+    "Treat geopolitical news as 'noise' unless it involves a confirmed, physical stoppage of infrastructure (e.g., pipeline explosion, port closure). If the news is just 'tensions' or 'threats', ignore it.",
     "Focus on the DXY (DX-Y.NYB) as the primary macro-correlation; if DXY and Crude move in the same direction, it indicates a strong trend that overrides inventory noise.",
     "Treat EIA inventory data as a mean-reversion trigger: if the market has rallied into the report, a 'build' is a sell signal; if it has sold off, a 'draw' is a buy signal."
   ],
-  "news_rules": "Ignore repetitive geopolitical headlines that lack new operational impact (e.g., 'tensions remain high'). If the news summary is 'mixed' or 'uncertain', default to the statistical momentum of the last 12-24h rather than forcing a directional bias. Prioritize physical market data (inventories, spreads) over sentiment-based news.",
-  "sentiment_rules": "Strictly enforce mean-reversion when 12h momentum exceeds 2% (RSI-like behavior). If the VIX is rising alongside Crude, the move is likely a 'flight to safety' spike and is prone to immediate reversal. Do not chase trends that are driven solely by geopolitical rhetoric without supporting volume or spread expansion.",
+  "news_rules": "Ignore repetitive geopolitical headlines that lack new operational impact. If the news summary is 'mixed' or 'uncertain', default to the statistical momentum of the last 12-24h rather than forcing a directional bias. Prioritize physical market data (inventories, spreads) over sentiment-based news.",
+  "sentiment_rules": "Strictly enforce mean-reversion when 12h momentum exceeds 2% (RSI-like behavior). If the VIX is rising alongside Crude, the move is likely a 'flight to safety' spike and is prone to immediate reversal. Do not chase trends that are driven solely by geopolitical rhetoric without supporting volume or spread expansion. If the market is oversold (down >3% in 24h), prioritize mean-reversion over bearish news.",
   "calibration": {
     "USO": {
       "width_multiplier": 1.25,
-      "llm_shift_cap": 0.4
+      "llm_shift_cap": 0.3
     }
   },
   "changelog": [
-    {
-      "version": 3,
-      "date": "2026-10-15T18:00-04:00",
-      "accuracy_before": {
-        "USO": 0.786
-      },
-      "note": "Added a shadow fleet sanctions query to capture supply-easing news and slightly increased USO width_multiplier to account for extreme geopolitical mean-reversions and high volatility."
-    },
     {
       "version": 4,
       "date": "2026-10-19T06:00-04:00",
@@ -319,6 +311,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap to allow for stronger directional conviction when signals align, and added strict rules to ignore repetitive geopolitical noise that has been causing 'buy-the-rumor' traps. Shifted focus from producer equities to refined product spreads (RB=F, HO=F) to better capture real-time demand."
+    },
+    {
+      "version": 33,
+      "date": "2026-12-17T06:00-05:00",
+      "accuracy_before": {
+        "USO": 0.4
+      },
+      "measure": "direction_rate",
+      "note": "Reduced llm_shift_cap to prevent over-reacting to noisy geopolitical headlines and added a rule to prioritize mean-reversion when the market is oversold, as the model was consistently chasing momentum into reversals."
     }
   ]
 }
