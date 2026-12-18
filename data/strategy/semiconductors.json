@@ -1,14 +1,14 @@
 {
   "group": "semiconductors",
-  "version": 30,
+  "version": 31,
   "seed_hash": "3d29b6c4bf",
   "news_queries": [
-    "semiconductor sector overnight price action",
-    "SOXL ETF premarket sentiment",
-    "TSMC 2330.TW overnight performance",
-    "Nvidia Blackwell supply chain news",
-    "semiconductor equipment bookings data",
-    "SOX index technical support levels"
+    "semiconductor earnings guidance AI",
+    "SOXL ETF premarket momentum",
+    "TSMC 2330.TW price action today",
+    "Nvidia AMD AI server demand",
+    "semiconductor export restrictions update",
+    "Nasdaq futures tech momentum"
   ],
   "news_tickers": [
     "NVDA",
@@ -19,7 +19,7 @@
     "MU",
     "AMAT",
     "LRCX",
-    "INTC",
+    "ARM",
     "QCOM"
   ],
   "market_indicators": [
@@ -27,38 +27,33 @@
     "ES=F",
     "^SOX",
     "SMH",
+    "^VXN",
     "^VIX",
     "2330.TW",
     "8035.T",
     "SOXL",
     "^TNX",
     "DX-Y.NYB",
-    "GC=F",
     "USDJPY=X"
   ],
   "news_focus": [
-    "Prioritize immediate overnight price action of Asian proxies (2330.TW, 8035.T) and NQ=F futures over long-term fundamental narratives.",
-    "Strictly filter out recycled export control and geopolitical headlines as priced-in noise unless a new, binding enforcement mechanism or direct financial penalty is announced.",
-    "Focus heavily on the momentum gap: when SOXL experiences an outsized move (>5%) in either direction during the prior session, prioritize immediate mean-reversion unless strongly contradicted by NQ=F futures."
+    "Heavily weight live 12h momentum in NQ=F and overnight moves in 2330.TW and 8035.T over narrative commentary.",
+    "Differentiate multi-day continuation from immediate mean-reversion: do not fade large moves (>5%) on session 1 if driven by earnings (e.g. AVGO, NVDA) or macro pivots.",
+    "Filter out rehashed export controls unless explicit immediate sanctions or tariff actions are formally enacted."
   ],
-  "news_rules": "Treat recurring geopolitical/export control headlines as noise. Only react to news if it explicitly mentions a change in production capacity, revenue guidance, or a specific, quantifiable supply chain disruption. If no new material data exists, default to technical momentum and mean-reversion indicators.",
-  "sentiment_rules": "When SOXL has experienced a >10% move in the last 24 hours, prioritize mean-reversion over news sentiment. If VIX is rising while SOXL is down, evaluate if the move is overextended; do not blindly chase exhaustion lows. Align strictly with NQ=F futures direction for the 12-hour window and lower the shift cap to prevent over-interpreting contradictory headlines.",
+  "news_rules": "Treat repeated geopolitical/export chatter as completely noise unless verified by new US government or corporate 8-K filings. When major earnings beats (AVGO, NVDA, TSM) drive sector momentum, predict continuation into regular/overnight sessions rather than assuming an immediate mean-reversion top.",
+  "sentiment_rules": "Prioritize NQ=F futures trend and ^VXN movement over contrarian mean-reversion assumptions. If SOXL experiences a >10% move, do not assume an immediate reversal unless ^VXN spikes sharply in opposition or Asian proxies (2330.TW, 8035.T) show deep divergence. In low-news weekend periods, default to existing multi-day trend rather than assuming continuation.",
   "calibration": {
     "SOXL": {
       "width_multiplier": 1.2,
-      "llm_shift_cap": 0.5
+      "llm_shift_cap": 0.35
     },
     "SOXS": {
       "width_multiplier": 1.2,
-      "llm_shift_cap": 0.45
+      "llm_shift_cap": 0.35
     }
   },
   "changelog": [
-    {
-      "version": 1,
-      "date": "2026-10-08T08:46-04:00",
-      "note": "created from config.yaml"
-    },
     {
       "version": 2,
       "date": "2026-10-08T09:05-04:00",
@@ -312,6 +307,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered the llm_shift_cap for SOXL from 0.75 to 0.50 to reduce susceptibility to misleading sentiment swings, and updated news/sentiment rules to aggressively discount recycled export-control noise while strictly respecting mean-reversion after outsized sessions."
+    },
+    {
+      "version": 31,
+      "date": "2026-12-18T06:00-05:00",
+      "accuracy_before": {
+        "SOXL": 0.5
+      },
+      "measure": "direction_rate",
+      "note": "Replaced lagging macroeconomic indicators with VXN and ARM to capture tech-specific implied volatility and high-beta semi moves. Refined sentiment and news rules to eliminate the premature mean-reversion trap on single-day surges, enforcing continuation bias during post-earnings and post-FOMC momentum unless overnight Asian proxies definitively reverse."
     }
   ]
 }

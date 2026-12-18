@@ -1,6 +1,6 @@
 {
   "group": "natural_gas",
-  "version": 42,
+  "version": 43,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "natural gas weather forecast GFS ECMWF 15 day",
@@ -34,28 +34,19 @@
     "XLE"
   ],
   "news_focus": [
-    "Prioritize the delta between current price and the 12-hour moving average to identify exhaustion points.",
-    "Identify if price moves are driven by fundamental weather/supply shifts or purely by technical momentum/short-covering.",
-    "Monitor the spread between TTF (European gas) and Henry Hub to gauge global arbitrage pressure."
+    "Prioritize the delta between current price and short-term moving averages to spot exhaustion in leveraged ETFs like BOIL.",
+    "Distinguish between weather-driven fundamental shifts and purely technical momentum or profit-taking sell-offs.",
+    "Monitor the spread between TTF (European gas) and Henry Hub alongside prompt LNG feedgas data."
   ],
-  "news_rules": "Stop blindly following 12-hour momentum. If the price has moved >5% in 12 hours, look for signs of exhaustion or profit-taking rather than assuming continuation. If news is 'thin' or 'neutral' but price has moved significantly, assume the move is overextended and favor a mean-reversion or consolidation prediction.",
-  "sentiment_rules": "Sentiment must be contrarian to extreme 12-hour moves. If BOIL is up >5% in 12 hours without a major new fundamental catalyst (e.g., a sudden freeze warning), sentiment should lean bearish to account for profit-taking. Do not treat BOIL as a pure momentum play; treat it as a high-volatility mean-reverting instrument.",
+  "news_rules": "Do not treat BOIL as a simple momentum continuation play; leveraged ETFs suffer from severe decay and overextension. When BOIL moves more than 4-5% in 12 hours, heavily weigh mean-reversion and profit-taking unless backed by a fresh, high-impact fundamental catalyst such as an abrupt freezing weather shift or major supply outage.",
+  "sentiment_rules": "Adopt a strict contrarian stance on extreme 12-hour moves for leveraged natural gas products. If sentiment or price action chases a >5% move without fresh news, force a counter-trend bias to account for exhaustion and sharp reversals.",
   "calibration": {
     "BOIL": {
       "width_multiplier": 1.8,
-      "llm_shift_cap": 0.4
+      "llm_shift_cap": 0.5
     }
   },
   "changelog": [
-    {
-      "version": 13,
-      "date": "2026-10-23T06:00-04:00",
-      "accuracy_before": {
-        "BOIL": 0.5
-      },
-      "measure": "direction_rate",
-      "note": "Retained the existing robust query and calibration setup while reinforcing strict adherence to multi-day shoulder-season mean reversion rules to prevent chasing exhausted directional moves."
-    },
     {
       "version": 14,
       "date": "2026-10-26T06:00-04:00",
@@ -316,6 +307,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap to allow the model more flexibility to override the statistical baseline when exhaustion signals are detected. Added explicit instruction to prioritize mean-reversion over momentum when 12-hour moves exceed 5% without fresh fundamental catalysts."
+    },
+    {
+      "version": 43,
+      "date": "2026-12-18T06:00-05:00",
+      "accuracy_before": {
+        "BOIL": 0.45
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap slightly to allow the model to more aggressively fight overextended moves, and reinforced strict mean-reversion rules to prevent chasing volatile gaps in BOIL."
     }
   ]
 }
