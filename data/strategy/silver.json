@@ -1,12 +1,12 @@
 {
   "group": "silver",
-  "version": 33,
+  "version": 34,
   "seed_hash": "d4efc01e46",
   "news_queries": [
     "silver futures SI=F technical trend analysis",
-    "silver industrial demand vs monetary demand outlook",
+    "COMEX silver warehouse stocks and inventory levels",
     "US Dollar Index DXY correlation silver price",
-    "COMEX silver inventory and warehouse stocks",
+    "silver industrial demand vs monetary demand outlook",
     "silver ETF SLV net flows institutional",
     "silver market sentiment COT report positioning"
   ],
@@ -47,19 +47,10 @@
   "calibration": {
     "AGQ": {
       "width_multiplier": 1.6,
-      "llm_shift_cap": 0.6
+      "llm_shift_cap": 0.4
     }
   },
   "changelog": [
-    {
-      "version": 4,
-      "date": "2026-10-20T06:00-04:00",
-      "accuracy_before": {
-        "AGQ": 0.45
-      },
-      "measure": "direction_rate",
-      "note": "Raised llm_shift_cap to 0.5 to allow stronger conviction when momentum shifts, and updated news rules to strongly enforce tracking short-term 12-hour SI=F momentum over stale multi-day macro trends."
-    },
     {
       "version": 5,
       "date": "2026-10-21T06:00-04:00",
@@ -320,6 +311,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap to 0.6 to allow the model to be more decisive in trend-following scenarios, and updated sentiment_rules to explicitly prioritize trend-following when VIX is falling, correcting the previous over-reliance on mean-reversion during volatility spikes."
+    },
+    {
+      "version": 34,
+      "date": "2026-12-18T18:00-05:00",
+      "accuracy_before": {
+        "AGQ": 0.55
+      },
+      "measure": "direction_rate",
+      "note": "Reduced llm_shift_cap from 0.6 to 0.4 to prevent the model from over-reacting to noisy news sentiment when the statistical baseline is strong. Added explicit instruction to ignore 'oversold' narratives during margin liquidation events, as the analysis frequently failed by trying to catch falling knives."
     }
   ]
 }

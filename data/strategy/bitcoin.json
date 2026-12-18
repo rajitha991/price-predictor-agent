@@ -1,6 +1,6 @@
 {
   "group": "bitcoin",
-  "version": 37,
+  "version": 38,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
     "bitcoin spot price vs ETF premium discount",
@@ -17,9 +17,10 @@
     "COIN",
     "MSTR",
     "GLXY",
-    "SI",
     "MARA",
-    "RIOT"
+    "RIOT",
+    "HOOD",
+    "SQ"
   ],
   "market_indicators": [
     "BTC-USD",
@@ -31,32 +32,24 @@
     "DX-Y.NYB",
     "^TNX",
     "GC=F",
-    "SI=F"
+    "SI=F",
+    "ETH-USD"
   ],
   "news_focus": [
     "The ETF (BTC) is a spot-tracking vehicle. Its price MUST converge to the spot BTC-USD price. If BTC-USD has moved significantly since the ETF's last close, the ETF direction is mathematically forced to close that gap.",
     "Ignore all 'narrative' news (AI fears, quantum threats, regulatory dread) if they contradict the 12-hour spot price momentum. Price action is the only truth; sentiment is noise.",
     "During weekends/holidays, the ETF is closed but spot BTC is open. The prediction MUST account for the full weekend spot move to calculate the Monday opening gap.",
-    "Do not use 'Extreme Fear' or 'Sentiment' indices to predict reversals. In crypto, extreme fear often coincides with local bottoms and short squeezes. Only use momentum and arbitrage gaps."
+    "Do not use 'Extreme Fear' or 'Sentiment' indices to predict reversals. In crypto, extreme fear often coincides with local bottoms, but it also persists during sustained downtrends. Only use momentum and arbitrage gaps."
   ],
   "news_rules": "Direction is strictly determined by the spot-to-ETF arbitrage gap: (Current BTC-USD spot price / BTC-USD spot price at last ETF regular close - 1). If this gap is positive, prediction must be positive; if negative, prediction must be negative. Sentiment and macro news are secondary and should only be used to explain the move, never to override the mathematical gap.",
-  "sentiment_rules": "Sentiment is a lagging indicator and often a contrarian signal in crypto. Never predict a reversal based on 'Extreme Fear' or 'Capitulation' headlines. If spot BTC is rallying, the ETF must follow, regardless of how 'scary' the news headlines are. If spot BTC is falling, the ETF must follow, regardless of 'buy the dip' sentiment.",
+  "sentiment_rules": "Sentiment is a lagging indicator. Never predict a reversal based on 'Extreme Fear' or 'Capitulation' headlines. If spot BTC is rallying, the ETF must follow, regardless of how 'scary' the news headlines are. If spot BTC is falling, the ETF must follow, regardless of 'buy the dip' sentiment.",
   "calibration": {
     "BTC": {
       "width_multiplier": 1.1,
-      "llm_shift_cap": 0.5
+      "llm_shift_cap": 0.3
     }
   },
   "changelog": [
-    {
-      "version": 8,
-      "date": "2026-10-21T18:00-04:00",
-      "accuracy_before": {
-        "BTC": 0.3
-      },
-      "measure": "direction_rate",
-      "note": "Replaced misleading equity volatility (^VIX) with Treasury yield (^TNX), lowered llm_shift_cap from 0.4 to 0.25 to prevent sentiment swings from fighting statistical support, and instructed the analyst to treat lagging ETF outflows as priced-in exhaustion bottoms rather than momentum drivers."
-    },
     {
       "version": 9,
       "date": "2026-10-22T18:00-04:00",
@@ -317,6 +310,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap to allow the model to override its own sentiment bias more aggressively when spot momentum is clear. Explicitly instructed the model to treat 'Extreme Fear' as a contrarian signal rather than a bearish one to prevent the recurring failure of predicting downside during local bottoms."
+    },
+    {
+      "version": 38,
+      "date": "2026-12-18T18:00-05:00",
+      "accuracy_before": {
+        "BTC": 0.35
+      },
+      "measure": "direction_rate",
+      "note": "Reduced llm_shift_cap to 0.3 to prevent the model from over-interpreting sentiment noise and overriding the mathematical arbitrage gap. Explicitly prohibited the use of 'Extreme Fear' as a contrarian signal, as it has consistently led to false reversal predictions during sustained downtrends."
     }
   ]
 }

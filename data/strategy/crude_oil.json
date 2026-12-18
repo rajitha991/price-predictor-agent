@@ -1,6 +1,6 @@
 {
   "group": "crude_oil",
-  "version": 33,
+  "version": 34,
   "seed_hash": "51a25b344f",
   "news_queries": [
     "EIA crude oil inventory weekly report surprise",
@@ -37,8 +37,8 @@
     "UNG"
   ],
   "news_focus": [
-    "Prioritize physical market data (prompt spreads, crack spreads, inventory builds) over geopolitical headlines, which are frequently priced in or used as liquidity traps.",
-    "Treat geopolitical news as 'noise' unless it involves a confirmed, physical stoppage of infrastructure (e.g., pipeline explosion, port closure). If the news is just 'tensions' or 'threats', ignore it.",
+    "Prioritize physical market data (prompt spreads, crack spreads, inventory builds) over geopolitical headlines.",
+    "Geopolitical news is 'noise' unless it involves a confirmed, physical stoppage of infrastructure (e.g., pipeline explosion, port closure). If the news is just 'tensions' or 'threats', ignore it.",
     "Focus on the DXY (DX-Y.NYB) as the primary macro-correlation; if DXY and Crude move in the same direction, it indicates a strong trend that overrides inventory noise.",
     "Treat EIA inventory data as a mean-reversion trigger: if the market has rallied into the report, a 'build' is a sell signal; if it has sold off, a 'draw' is a buy signal."
   ],
@@ -47,19 +47,10 @@
   "calibration": {
     "USO": {
       "width_multiplier": 1.25,
-      "llm_shift_cap": 0.3
+      "llm_shift_cap": 0.2
     }
   },
   "changelog": [
-    {
-      "version": 4,
-      "date": "2026-10-19T06:00-04:00",
-      "accuracy_before": {
-        "USO": 0.45
-      },
-      "measure": "direction_rate",
-      "note": "Lowered llm_shift_cap for USO from 0.4 to 0.25 to prevent over-indexing on persistent geopolitical headlines when markets are experiencing mean-reversion and profit-taking. Added explicit rules to guard against chasing stale geopolitical risk premiums."
-    },
     {
       "version": 5,
       "date": "2026-10-20T06:00-04:00",
@@ -320,6 +311,15 @@
       },
       "measure": "direction_rate",
       "note": "Reduced llm_shift_cap to prevent over-reacting to noisy geopolitical headlines and added a rule to prioritize mean-reversion when the market is oversold, as the model was consistently chasing momentum into reversals."
+    },
+    {
+      "version": 34,
+      "date": "2026-12-18T18:00-05:00",
+      "accuracy_before": {
+        "USO": 0.4
+      },
+      "measure": "direction_rate",
+      "note": "Reduced llm_shift_cap to 0.2 to prevent the model from over-reacting to noisy geopolitical headlines that frequently lead to false directional calls. The strategy now reinforces a stricter adherence to statistical mean-reversion when momentum is extreme, rather than chasing sentiment-driven trends."
     }
   ]
 }
