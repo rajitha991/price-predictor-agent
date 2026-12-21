@@ -1,14 +1,14 @@
 {
   "group": "crude_oil",
-  "version": 34,
+  "version": 35,
   "seed_hash": "51a25b344f",
   "news_queries": [
     "EIA crude oil inventory weekly report surprise",
     "WTI crude oil prompt spread backwardation contango",
     "US dollar index DXY crude oil correlation",
-    "Refining crack spreads gasoline diesel demand",
     "OPEC+ production policy compliance update",
-    "US crude oil production weekly output"
+    "Middle East oil tanker attack physical supply disruption",
+    "US crude oil production weekly output rig count"
   ],
   "news_tickers": [
     "USO",
@@ -20,7 +20,7 @@
     "SLB",
     "HAL",
     "BNO",
-    "UNG"
+    "PXD"
   ],
   "market_indicators": [
     "CL=F",
@@ -37,29 +37,20 @@
     "UNG"
   ],
   "news_focus": [
-    "Prioritize physical market data (prompt spreads, crack spreads, inventory builds) over geopolitical headlines.",
-    "Geopolitical news is 'noise' unless it involves a confirmed, physical stoppage of infrastructure (e.g., pipeline explosion, port closure). If the news is just 'tensions' or 'threats', ignore it.",
+    "Prioritize physical market data (prompt spreads, crack spreads, inventory builds) over geopolitical headlines unless verified physical supply disruptions occur.",
+    "Treat confirmed infrastructure attacks (e.g., Basra port strikes, verified tanker damage) as immediate bullish supply shocks that override stale de-escalation narratives.",
     "Focus on the DXY (DX-Y.NYB) as the primary macro-correlation; if DXY and Crude move in the same direction, it indicates a strong trend that overrides inventory noise.",
-    "Treat EIA inventory data as a mean-reversion trigger: if the market has rallied into the report, a 'build' is a sell signal; if it has sold off, a 'draw' is a buy signal."
+    "Strictly enforce mean-reversion when 12h-24h momentum exceeds 2-3% in either direction to avoid chasing exhausted trends."
   ],
-  "news_rules": "Ignore repetitive geopolitical headlines that lack new operational impact. If the news summary is 'mixed' or 'uncertain', default to the statistical momentum of the last 12-24h rather than forcing a directional bias. Prioritize physical market data (inventories, spreads) over sentiment-based news.",
-  "sentiment_rules": "Strictly enforce mean-reversion when 12h momentum exceeds 2% (RSI-like behavior). If the VIX is rising alongside Crude, the move is likely a 'flight to safety' spike and is prone to immediate reversal. Do not chase trends that are driven solely by geopolitical rhetoric without supporting volume or spread expansion. If the market is oversold (down >3% in 24h), prioritize mean-reversion over bearish news.",
+  "news_rules": "Ignore repetitive geopolitical headlines lacking operational impact, but immediately price in confirmed physical supply outages. When news is mixed, default to strong multi-day momentum rather than assuming continuous mean-reversion.",
+  "sentiment_rules": "Enforce strict mean-reversion when 12h momentum exceeds 2%. If the VIX spikes alongside crude, evaluate whether it is a supply shock (bullish crude) or a macro risk-off event (bearish crude). Do not blindly fade strong momentum if confirmed physical disruptions are driving the move.",
   "calibration": {
     "USO": {
       "width_multiplier": 1.25,
-      "llm_shift_cap": 0.2
+      "llm_shift_cap": 0.35
     }
   },
   "changelog": [
-    {
-      "version": 5,
-      "date": "2026-10-20T06:00-04:00",
-      "accuracy_before": {
-        "USO": 0.4
-      },
-      "measure": "direction_rate",
-      "note": "Lowered llm_shift_cap to 0.20 and updated news rules to strongly penalize chasing exhausted geopolitical risk premiums following recurring headlines without physical flow disruptions."
-    },
     {
       "version": 6,
       "date": "2026-10-21T06:00-04:00",
@@ -320,6 +311,15 @@
       },
       "measure": "direction_rate",
       "note": "Reduced llm_shift_cap to 0.2 to prevent the model from over-reacting to noisy geopolitical headlines that frequently lead to false directional calls. The strategy now reinforces a stricter adherence to statistical mean-reversion when momentum is extreme, rather than chasing sentiment-driven trends."
+    },
+    {
+      "version": 35,
+      "date": "2026-12-21T06:00-05:00",
+      "accuracy_before": {
+        "USO": 0.35
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to allow the model to properly reverse directions when physical supply shocks or trend reversals occur, and updated news queries to better capture verified physical disruptions over stale geopolitical rhetoric."
     }
   ]
 }

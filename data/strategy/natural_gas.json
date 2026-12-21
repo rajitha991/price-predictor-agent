@@ -1,6 +1,6 @@
 {
   "group": "natural_gas",
-  "version": 43,
+  "version": 44,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "natural gas weather forecast GFS ECMWF 15 day",
@@ -34,28 +34,19 @@
     "XLE"
   ],
   "news_focus": [
-    "Prioritize the delta between current price and short-term moving averages to spot exhaustion in leveraged ETFs like BOIL.",
+    "Prioritize immediate 12-hour price velocity and momentum over stale macro narratives or long-term structural demand themes.",
     "Distinguish between weather-driven fundamental shifts and purely technical momentum or profit-taking sell-offs.",
     "Monitor the spread between TTF (European gas) and Henry Hub alongside prompt LNG feedgas data."
   ],
-  "news_rules": "Do not treat BOIL as a simple momentum continuation play; leveraged ETFs suffer from severe decay and overextension. When BOIL moves more than 4-5% in 12 hours, heavily weigh mean-reversion and profit-taking unless backed by a fresh, high-impact fundamental catalyst such as an abrupt freezing weather shift or major supply outage.",
-  "sentiment_rules": "Adopt a strict contrarian stance on extreme 12-hour moves for leveraged natural gas products. If sentiment or price action chases a >5% move without fresh news, force a counter-trend bias to account for exhaustion and sharp reversals.",
+  "news_rules": "Avoid fading powerful momentum trends prematurely in leveraged ETFs unless there is an explicit exhaustion signal combined with a fresh fundamental catalyst. When price action shows strong 12-hour directional persistence, align with the momentum rather than attempting to catch a mean-reversion top or bottom.",
+  "sentiment_rules": "Do not adopt a knee-jerk contrarian stance on multi-day trends. If momentum is robust and backed by underlying futures velocity, follow the trend rather than fighting it with unverified exhaustion assumptions.",
   "calibration": {
     "BOIL": {
       "width_multiplier": 1.8,
-      "llm_shift_cap": 0.5
+      "llm_shift_cap": 0.65
     }
   },
   "changelog": [
-    {
-      "version": 14,
-      "date": "2026-10-26T06:00-04:00",
-      "accuracy_before": {
-        "BOIL": 0.5
-      },
-      "measure": "direction_rate",
-      "note": "Raised llm_shift_cap slightly to allow the model to fully commit to strong mean-reversion signals after extreme multi-day moves, preventing overly timid directional forecasts during shoulder season bounces."
-    },
     {
       "version": 15,
       "date": "2026-10-27T06:00-04:00",
@@ -316,6 +307,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap slightly to allow the model to more aggressively fight overextended moves, and reinforced strict mean-reversion rules to prevent chasing volatile gaps in BOIL."
+    },
+    {
+      "version": 44,
+      "date": "2026-12-21T06:00-05:00",
+      "accuracy_before": {
+        "BOIL": 0.5
+      },
+      "measure": "direction_rate",
+      "note": "Increased the llm_shift_cap to allow stronger directional conviction and updated sentiment rules to stop fading robust momentum moves without concrete exhaustion catalysts."
     }
   ]
 }

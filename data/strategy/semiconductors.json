@@ -1,26 +1,26 @@
 {
   "group": "semiconductors",
-  "version": 31,
+  "version": 32,
   "seed_hash": "3d29b6c4bf",
   "news_queries": [
-    "semiconductor earnings guidance AI",
-    "SOXL ETF premarket momentum",
-    "TSMC 2330.TW price action today",
-    "Nvidia AMD AI server demand",
-    "semiconductor export restrictions update",
-    "Nasdaq futures tech momentum"
+    "semiconductor export controls policy BIS",
+    "Nvidia AMD AI datacenter demand",
+    "SOXL semiconductor futures premarket",
+    "TSMC monthly revenue foundry",
+    "Broadcom AVGO earnings chip guidance",
+    "Micron MU memory pricing HBM"
   ],
   "news_tickers": [
     "NVDA",
     "TSM",
-    "ASML",
-    "AMD",
     "AVGO",
+    "AMD",
+    "ASML",
     "MU",
+    "QCOM",
     "AMAT",
     "LRCX",
-    "ARM",
-    "QCOM"
+    "ARM"
   ],
   "market_indicators": [
     "NQ=F",
@@ -37,28 +37,23 @@
     "USDJPY=X"
   ],
   "news_focus": [
-    "Heavily weight live 12h momentum in NQ=F and overnight moves in 2330.TW and 8035.T over narrative commentary.",
-    "Differentiate multi-day continuation from immediate mean-reversion: do not fade large moves (>5%) on session 1 if driven by earnings (e.g. AVGO, NVDA) or macro pivots.",
-    "Filter out rehashed export controls unless explicit immediate sanctions or tariff actions are formally enacted."
+    "Strictly discount post-rally earnings digestions (e.g. MU guidance dips) if broader hyperscaler AI demand and NQ futures remain upwardly trending.",
+    "Ignore stale weekend narrative recaps and regulatory rhetoric unless concrete BIS or commerce enforcement rules are published.",
+    "Heavily weight live NQ=F premarket and overnight moves in 2330.TW/8035.T over speculative macro commentary before US cash open."
   ],
-  "news_rules": "Treat repeated geopolitical/export chatter as completely noise unless verified by new US government or corporate 8-K filings. When major earnings beats (AVGO, NVDA, TSM) drive sector momentum, predict continuation into regular/overnight sessions rather than assuming an immediate mean-reversion top.",
-  "sentiment_rules": "Prioritize NQ=F futures trend and ^VXN movement over contrarian mean-reversion assumptions. If SOXL experiences a >10% move, do not assume an immediate reversal unless ^VXN spikes sharply in opposition or Asian proxies (2330.TW, 8035.T) show deep divergence. In low-news weekend periods, default to existing multi-day trend rather than assuming continuation.",
+  "news_rules": "Do not treat secondary earnings misses (such as memory cyclicality in MU) as sector-wide reversal catalysts when tier-1 leaders (NVDA, AVGO, TSM) are intact. Disregard recurring export control headlines unless backed by new official US/EU sanctions or 8-K filings. Avoid projecting continuation over weekends or multi-day consolidation periods without fresh fundamental catalysts.",
+  "sentiment_rules": "Do not assume continuation after multiple consecutive green days (>20% 72-hour gains in SOXL) unless NQ=F is actively breaking out overnight; expect mean-reversion pullbacks or flat consolidation. Over weekends, default to flat or slightly negative mean reversion rather than projecting extended upside when VXN has already compressed. Base intraday direction primarily on NQ=F futures momentum and 2330.TW overnight performance.",
   "calibration": {
     "SOXL": {
-      "width_multiplier": 1.2,
-      "llm_shift_cap": 0.35
+      "width_multiplier": 1.25,
+      "llm_shift_cap": 0.28
     },
     "SOXS": {
       "width_multiplier": 1.2,
-      "llm_shift_cap": 0.35
+      "llm_shift_cap": 0.3
     }
   },
   "changelog": [
-    {
-      "version": 2,
-      "date": "2026-10-08T09:05-04:00",
-      "note": "re-seeded because config.yaml changed"
-    },
     {
       "version": 3,
       "date": "2026-10-12T06:00-04:00",
@@ -316,6 +311,15 @@
       },
       "measure": "direction_rate",
       "note": "Replaced lagging macroeconomic indicators with VXN and ARM to capture tech-specific implied volatility and high-beta semi moves. Refined sentiment and news rules to eliminate the premature mean-reversion trap on single-day surges, enforcing continuation bias during post-earnings and post-FOMC momentum unless overnight Asian proxies definitively reverse."
+    },
+    {
+      "version": 32,
+      "date": "2026-12-21T06:00-05:00",
+      "accuracy_before": {
+        "SOXL": 0.35
+      },
+      "measure": "direction_rate",
+      "note": "Reduced SOXL llm_shift_cap from 0.35 to 0.28 to restrain the model from excessively chasing multi-day post-earnings rallies into consolidation and over-reacting to stale weekend news; added explicit rules to prevent extrapolating multi-day runs after large surges without active overnight futures momentum."
     }
   ]
 }
