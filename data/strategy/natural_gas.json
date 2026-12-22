@@ -1,6 +1,6 @@
 {
   "group": "natural_gas",
-  "version": 44,
+  "version": 45,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "natural gas weather forecast GFS ECMWF 15 day",
@@ -43,19 +43,10 @@
   "calibration": {
     "BOIL": {
       "width_multiplier": 1.8,
-      "llm_shift_cap": 0.65
+      "llm_shift_cap": 0.45
     }
   },
   "changelog": [
-    {
-      "version": 15,
-      "date": "2026-10-27T06:00-04:00",
-      "accuracy_before": {
-        "BOIL": 0.45
-      },
-      "measure": "direction_rate",
-      "note": "Lowered llm_shift_cap slightly to reduce over-reactive sentiment swings, and reinforced instructions to strictly honor technical mean-reversion rules after oversold multi-day moves during shoulder season."
-    },
     {
       "version": 16,
       "date": "2026-10-28T06:00-04:00",
@@ -316,6 +307,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased the llm_shift_cap to allow stronger directional conviction and updated sentiment rules to stop fading robust momentum moves without concrete exhaustion catalysts."
+    },
+    {
+      "version": 45,
+      "date": "2026-12-22T06:00-05:00",
+      "accuracy_before": {
+        "BOIL": 0.5
+      },
+      "measure": "direction_rate",
+      "note": "Lowered llm_shift_cap for BOIL from 0.65 to 0.45 to reduce over-reliance on aggressive directional shifts when sentiment and technical signals conflict, preventing premature contrarian positioning."
     }
   ]
 }
