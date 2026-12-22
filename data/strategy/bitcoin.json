@@ -1,6 +1,6 @@
 {
   "group": "bitcoin",
-  "version": 39,
+  "version": 40,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
     "bitcoin spot price vs ETF premium discount",
@@ -38,19 +38,10 @@
   "calibration": {
     "BTC": {
       "width_multiplier": 1.1,
-      "llm_shift_cap": 0.4
+      "llm_shift_cap": 0.3
     }
   },
   "changelog": [
-    {
-      "version": 10,
-      "date": "2026-10-23T18:00-04:00",
-      "accuracy_before": {
-        "BTC": 0.35
-      },
-      "measure": "direction_rate",
-      "note": "Added ^VIX and US Dollar tracking while reorienting search queries toward funding rate traps, pre-market basis, and CME basis. Prohibited blindly treating liquidation cascades as bullish exhaustion bottoms when equity futures or macro momentum are rolling over, and reduced shift cap to prevent aggressive directional overshoots."
-    },
     {
       "version": 11,
       "date": "2026-10-26T06:00-04:00",
@@ -311,6 +302,15 @@
       },
       "measure": "direction_rate",
       "note": "Adjusted llm_shift_cap and stripped out noisy tickers and sentiment rules to ensure strict adherence to mathematical spot-to-ETF arbitrage gaps."
+    },
+    {
+      "version": 40,
+      "date": "2026-12-22T18:00-05:00",
+      "accuracy_before": {
+        "BTC": 0.3
+      },
+      "measure": "direction_rate",
+      "note": "Reduced the llm_shift_cap slightly to limit overconfident shifts when noise outweighs the true spot-to-ETF convergence gap, and tightened focus on strict spot-price delta calculations to avoid falling for false weekend narrative momentum."
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "group": "crude_oil",
-  "version": 35,
+  "version": 36,
   "seed_hash": "51a25b344f",
   "news_queries": [
     "EIA crude oil inventory weekly report surprise",
@@ -47,19 +47,10 @@
   "calibration": {
     "USO": {
       "width_multiplier": 1.25,
-      "llm_shift_cap": 0.35
+      "llm_shift_cap": 0.45
     }
   },
   "changelog": [
-    {
-      "version": 6,
-      "date": "2026-10-21T06:00-04:00",
-      "accuracy_before": {
-        "USO": 0.3
-      },
-      "measure": "direction_rate",
-      "note": "Reduced llm_shift_cap from 0.2 to 0.15 to curb over-extending bullish forecasts during persistent geopolitical headlines that suffer from profit-taking and mean-reversion exhaustion."
-    },
     {
       "version": 7,
       "date": "2026-10-22T06:00-04:00",
@@ -320,6 +311,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap to allow the model to properly reverse directions when physical supply shocks or trend reversals occur, and updated news queries to better capture verified physical disruptions over stale geopolitical rhetoric."
+    },
+    {
+      "version": 36,
+      "date": "2026-12-22T18:00-05:00",
+      "accuracy_before": {
+        "USO": 0.45
+      },
+      "measure": "direction_rate",
+      "note": "Raised llm_shift_cap from 0.35 to 0.45 to prevent overly timid directional predictions when strong physical supply disruptions or inventory draws are identified."
     }
   ]
 }
