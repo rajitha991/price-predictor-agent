@@ -1,14 +1,14 @@
 {
   "group": "silver",
-  "version": 35,
+  "version": 36,
   "seed_hash": "d4efc01e46",
   "news_queries": [
-    "silver futures SI=F technical trend analysis",
-    "COMEX silver warehouse stocks and inventory levels",
-    "US Dollar Index DXY correlation silver price",
-    "silver industrial demand vs monetary demand outlook",
-    "silver ETF SLV net flows institutional",
-    "silver market sentiment COT report positioning"
+    "silver futures SI=F price action 12h trend",
+    "COMEX silver inventory levels change",
+    "US Dollar Index DXY impact on silver",
+    "silver industrial demand vs monetary demand",
+    "silver ETF SLV net flows",
+    "silver market sentiment COT report"
   ],
   "news_tickers": [
     "SLV",
@@ -37,29 +37,20 @@
     "GLD"
   ],
   "news_focus": [
-    "Prioritize momentum over mean reversion: in high-volatility regimes, assume the current 12-hour trend will continue rather than reverse.",
-    "Monitor the 'Silver-Gold Ratio' and 'Silver-Copper Correlation': if silver decouples from gold (GLD) while tracking copper (HG=F), it signals industrial demand dominance; if it tracks gold, it signals monetary/safe-haven dominance.",
-    "Strictly avoid fading momentum unless there is a clear technical exhaustion signal (e.g., RSI > 80 or < 20 on 4h charts) or a major support/resistance breach.",
-    "Treat AGQ as a high-beta derivative: if SI=F moves >2% in 12 hours, assume the move will accelerate in the next 12 hours unless a major reversal catalyst appears."
+    "Prioritize 12-hour momentum over all other signals: if the 12-hour trend is negative, assume continuation unless a major macro catalyst (e.g., Fed rate decision, CPI print) occurs.",
+    "Ignore 'technical floor' or 'oversold' narratives: these are traps in leveraged silver ETFs. Only pivot if there is a fundamental catalyst.",
+    "Monitor the 'Silver-Dollar Correlation': if DXY is rising, AGQ must be shorted regardless of silver's industrial demand outlook.",
+    "Treat AGQ as a high-beta derivative: if SI=F moves >1.5% in 12 hours, the trend is confirmed; do not attempt to fade it."
   ],
-  "news_rules": "Stop attempting to predict 'snapbacks' after consecutive losses; silver trends often persist. If the news sentiment is negative and the price is falling, do not force a bullish bias based on 'oversold' conditions. Only pivot to bullish if there is a fundamental catalyst.",
-  "sentiment_rules": "If SI=F is trending, align the sentiment score with the trend. Only use mean-reversion rules when volatility (VIX) is stable and no major macro events are pending. If VIX is rising, prioritize the 'liquidity drain' rule: sell/short AGQ regardless of silver's technicals, as margin calls will force liquidation. If VIX is falling, prioritize trend-following.",
+  "news_rules": "Stop predicting 'snapbacks' or 'technical rebounds' after consecutive losses. If the news sentiment is negative and the price is falling, maintain a bearish bias. Only pivot to bullish if there is a clear, high-impact fundamental catalyst (e.g., unexpected rate cut, major supply shock).",
+  "sentiment_rules": "If SI=F is trending, align the sentiment score strictly with the trend. Ignore mean-reversion rules entirely unless VIX is stable AND there is a clear divergence between silver and gold (GLD). If VIX is rising, prioritize the 'liquidity drain' rule: sell/short AGQ regardless of silver's technicals.",
   "calibration": {
     "AGQ": {
       "width_multiplier": 1.6,
-      "llm_shift_cap": 0.5
+      "llm_shift_cap": 0.3
     }
   },
   "changelog": [
-    {
-      "version": 6,
-      "date": "2026-10-22T06:00-04:00",
-      "accuracy_before": {
-        "AGQ": 0.4
-      },
-      "measure": "direction_rate",
-      "note": "Added ES=F and COMEX inventory searches to improve short-term sentiment tracking, and raised the llm_shift_cap slightly to prevent overly timid direction calls during active momentum phases."
-    },
     {
       "version": 7,
       "date": "2026-10-23T06:00-04:00",
@@ -320,6 +311,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap slightly to 0.5 to allow stronger directional conviction on high-beta moves, and reinforced strict adherence to momentum over premature oversold bounce predictions."
+    },
+    {
+      "version": 36,
+      "date": "2026-12-23T18:00-05:00",
+      "accuracy_before": {
+        "AGQ": 0.55
+      },
+      "measure": "direction_rate",
+      "note": "Reduced llm_shift_cap to prevent over-correction and added strict rules to ignore 'technical floor' narratives, which caused multiple failed mean-reversion predictions. The strategy now mandates trend-following unless a major fundamental catalyst is present."
     }
   ]
 }

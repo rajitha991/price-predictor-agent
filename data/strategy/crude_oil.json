@@ -1,14 +1,14 @@
 {
   "group": "crude_oil",
-  "version": 36,
+  "version": 37,
   "seed_hash": "51a25b344f",
   "news_queries": [
-    "EIA crude oil inventory weekly report surprise",
-    "WTI crude oil prompt spread backwardation contango",
-    "US dollar index DXY crude oil correlation",
-    "OPEC+ production policy compliance update",
-    "Middle East oil tanker attack physical supply disruption",
-    "US crude oil production weekly output rig count"
+    "WTI crude oil prompt calendar spread Cushing",
+    "EIA crude inventory report consensus vs actual",
+    "Middle East oil supply disruption tanker attack",
+    "OPEC crude oil exports production quota compliance",
+    "Refinery crude demand maintenance crack spread",
+    "US dollar index crude oil inverse correlation"
   ],
   "news_tickers": [
     "USO",
@@ -17,10 +17,10 @@
     "COP",
     "VLO",
     "MPC",
-    "SLB",
-    "HAL",
+    "EOG",
+    "OXY",
     "BNO",
-    "PXD"
+    "XLE"
   ],
   "market_indicators": [
     "CL=F",
@@ -31,35 +31,26 @@
     "^VIX",
     "ES=F",
     "XLE",
-    "GC=F",
+    "OIH",
     "^TNX",
     "HYG",
-    "UNG"
+    "GC=F"
   ],
   "news_focus": [
-    "Prioritize physical market data (prompt spreads, crack spreads, inventory builds) over geopolitical headlines unless verified physical supply disruptions occur.",
-    "Treat confirmed infrastructure attacks (e.g., Basra port strikes, verified tanker damage) as immediate bullish supply shocks that override stale de-escalation narratives.",
-    "Focus on the DXY (DX-Y.NYB) as the primary macro-correlation; if DXY and Crude move in the same direction, it indicates a strong trend that overrides inventory noise.",
-    "Strictly enforce mean-reversion when 12h-24h momentum exceeds 2-3% in either direction to avoid chasing exhausted trends."
+    "Strictly respect oversold rebounds after multi-day sell-offs (>5% drops over 48-72h); avoid chasing bearish sentiment into technical support even if peace or inventory build headlines persist.",
+    "Distinguish between initial headline shock and post-rally exhaustion: when oil rallies >4% over 24-48h on geopolitical disruptions, assume near-term profit-taking and mean-reversion unless fresh physical outages are confirmed in the current 12h window.",
+    "Track prompt calendar spreads (backwardation vs contango) and refined product cracks (RB=F, HO=F) as leading indicators; weakening cracks during a crude rally signal an imminent reversal lower.",
+    "Differentiate weekend/holiday lull drifts from directional trends: absent fresh physical supply loss, weekend gains tend to fade at market open."
   ],
-  "news_rules": "Ignore repetitive geopolitical headlines lacking operational impact, but immediately price in confirmed physical supply outages. When news is mixed, default to strong multi-day momentum rather than assuming continuous mean-reversion.",
-  "sentiment_rules": "Enforce strict mean-reversion when 12h momentum exceeds 2%. If the VIX spikes alongside crude, evaluate whether it is a supply shock (bullish crude) or a macro risk-off event (bearish crude). Do not blindly fade strong momentum if confirmed physical disruptions are driving the move.",
+  "news_rules": "Do not chase multi-day trends at extreme extension. After 3+ consecutive sessions of uniform movement (up or down), heavily bias toward a 12-hour consolidation or mean-reversion bounce. Disregard recycled geopolitical threat headlines that repeat previous days' incident details without new damage.",
+  "sentiment_rules": "Enforce strict mean-reversion rules: if crude has moved >3% over 24h or >6% over 72h, flip the directional bias toward mean reversion unless verified new physical flow stops occurred in the last 12 hours. Do not let sentiment score follow multi-day momentum off a cliff or into blow-off tops.",
   "calibration": {
     "USO": {
       "width_multiplier": 1.25,
-      "llm_shift_cap": 0.45
+      "llm_shift_cap": 0.35
     }
   },
   "changelog": [
-    {
-      "version": 7,
-      "date": "2026-10-22T06:00-04:00",
-      "accuracy_before": {
-        "USO": 0.3
-      },
-      "measure": "direction_rate",
-      "note": "Lowered the llm_shift_cap for USO to 0.15 to mitigate over-confident directional shifts during periods of high geopolitical noise and mean-reversion exhaustion."
-    },
     {
       "version": 8,
       "date": "2026-10-23T06:00-04:00",
@@ -320,6 +311,15 @@
       },
       "measure": "direction_rate",
       "note": "Raised llm_shift_cap from 0.35 to 0.45 to prevent overly timid directional predictions when strong physical supply disruptions or inventory draws are identified."
+    },
+    {
+      "version": 37,
+      "date": "2026-12-23T18:00-05:00",
+      "accuracy_before": {
+        "USO": 0.4
+      },
+      "measure": "direction_rate",
+      "note": "Lowered llm_shift_cap from 0.45 to 0.35 and introduced strict exhaustion and mean-reversion rules to prevent chasing multi-day sell-offs at bottoms (Dec 11-13) and overstaying geopolitical rallies at tops (Dec 18-20, Dec 22)."
     }
   ]
 }

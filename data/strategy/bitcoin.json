@@ -1,13 +1,12 @@
 {
   "group": "bitcoin",
-  "version": 40,
+  "version": 41,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
-    "bitcoin spot price vs ETF premium discount",
-    "bitcoin CME futures basis spread",
-    "bitcoin spot ETF net flows daily",
-    "BTC-USD 12 hour price momentum",
-    "bitcoin hourly price action gap"
+    "bitcoin spot price 12 hour momentum",
+    "bitcoin CME futures basis gap",
+    "bitcoin ETF net inflows daily",
+    "BTC-USD weekend price action"
   ],
   "news_tickers": [
     "IBIT",
@@ -21,36 +20,25 @@
     "BTC=F",
     "IBIT",
     "ES=F",
-    "NQ=F",
     "^VIX",
     "DX-Y.NYB",
-    "^TNX",
     "GC=F",
     "ETH-USD"
   ],
   "news_focus": [
-    "The ETF (BTC) is a spot-tracking vehicle. Its price MUST mathematically converge to the spot BTC-USD price change since the previous ETF close.",
-    "Ignore lagging sentiment, extreme fear indices, and stale macro narratives entirely. Focus exclusively on the 12-hour spot price change and the resulting arbitrage gap.",
-    "During weekends, accumulate the full 24/7 spot price delta to accurately capture the opening gap for the next US session."
+    "The ETF (BTC) is a spot-tracking vehicle whose price must mathematically reflect the exact spot BTC-USD change between the prior ETF close and the current session open.",
+    "Disregard stale macroeconomic narratives, recurring FUD, and lagging sentiment scores entirely.",
+    "Strictly compute the spot-to-ETF delta over the exact closed window to determine the precise directional opening gap."
   ],
-  "news_rules": "Direction must strictly follow the spot-to-ETF arbitrage gap calculated from the exact spot price movement since the last ETF close. If the spot price dropped during the closed window, the prediction must be negative regardless of narrative news.",
-  "sentiment_rules": "Sentiment and Fear & Greed indexes are completely disabled as directional inputs to prevent contrarian false-positives during sustained trends.",
+  "news_rules": "Direction must strictly map to the exact underlying spot BTC-USD movement during the closed ETF window. If spot gained, the prediction must be positive; if spot dropped, it must be negative.",
+  "sentiment_rules": "Sentiment metrics and Fear & Greed indices are disabled as directional inputs to eliminate contrarian false-positives.",
   "calibration": {
     "BTC": {
       "width_multiplier": 1.1,
-      "llm_shift_cap": 0.3
+      "llm_shift_cap": 0.4
     }
   },
   "changelog": [
-    {
-      "version": 11,
-      "date": "2026-10-26T06:00-04:00",
-      "accuracy_before": {
-        "BTC": 0.55
-      },
-      "measure": "direction_rate",
-      "note": "Added specific queries tracking exchange inflows and whale accumulation, included GBTC in news_tickers for a complete ETF flow picture, and refined news and sentiment rules to prevent premature bullish bottom-calling during heavy institutional outflow cycles."
-    },
     {
       "version": 12,
       "date": "2026-11-03T18:00-05:00",
@@ -311,6 +299,15 @@
       },
       "measure": "direction_rate",
       "note": "Reduced the llm_shift_cap slightly to limit overconfident shifts when noise outweighs the true spot-to-ETF convergence gap, and tightened focus on strict spot-price delta calculations to avoid falling for false weekend narrative momentum."
+    },
+    {
+      "version": 41,
+      "date": "2026-12-23T18:00-05:00",
+      "accuracy_before": {
+        "BTC": 0.25
+      },
+      "measure": "direction_rate",
+      "note": "Increased the llm_shift_cap slightly to allow the model to fully capture spot-to-ETF arbitrage gaps, and refined news queries to focus purely on mechanical 12-hour spot price deltas rather than narrative summaries."
     }
   ]
 }
