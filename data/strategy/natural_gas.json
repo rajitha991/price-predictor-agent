@@ -1,6 +1,6 @@
 {
   "group": "natural_gas",
-  "version": 45,
+  "version": 46,
   "seed_hash": "cea4cadc36",
   "news_queries": [
     "natural gas weather forecast GFS ECMWF 15 day",
@@ -38,24 +38,15 @@
     "Distinguish between weather-driven fundamental shifts and purely technical momentum or profit-taking sell-offs.",
     "Monitor the spread between TTF (European gas) and Henry Hub alongside prompt LNG feedgas data."
   ],
-  "news_rules": "Avoid fading powerful momentum trends prematurely in leveraged ETFs unless there is an explicit exhaustion signal combined with a fresh fundamental catalyst. When price action shows strong 12-hour directional persistence, align with the momentum rather than attempting to catch a mean-reversion top or bottom.",
+  "news_rules": "Avoid fading powerful momentum trends prematurely in leveraged ETFs unless there is an exhaustion signal combined with a fresh fundamental catalyst. When price action shows strong 12-hour directional persistence, align with the momentum rather than attempting to catch a mean-reversion top or bottom.",
   "sentiment_rules": "Do not adopt a knee-jerk contrarian stance on multi-day trends. If momentum is robust and backed by underlying futures velocity, follow the trend rather than fighting it with unverified exhaustion assumptions.",
   "calibration": {
     "BOIL": {
       "width_multiplier": 1.8,
-      "llm_shift_cap": 0.45
+      "llm_shift_cap": 0.55
     }
   },
   "changelog": [
-    {
-      "version": 16,
-      "date": "2026-10-28T06:00-04:00",
-      "accuracy_before": {
-        "BOIL": 0.5
-      },
-      "measure": "direction_rate",
-      "note": "Raised llm_shift_cap slightly to allow the model to more aggressively capture counter-trend mean-reversion bounces after extreme multi-day sell-offs, addressing directional misses caused by chasing exhausted momentum."
-    },
     {
       "version": 17,
       "date": "2026-10-29T06:00-04:00",
@@ -316,6 +307,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered llm_shift_cap for BOIL from 0.65 to 0.45 to reduce over-reliance on aggressive directional shifts when sentiment and technical signals conflict, preventing premature contrarian positioning."
+    },
+    {
+      "version": 46,
+      "date": "2026-12-23T06:00-05:00",
+      "accuracy_before": {
+        "BOIL": 0.55
+      },
+      "measure": "direction_rate",
+      "note": "Increased the llm_shift_cap for BOIL from 0.45 to 0.55 to allow the model to more decisively capture strong momentum shifts without being overly timid during high-velocity moves."
     }
   ]
 }

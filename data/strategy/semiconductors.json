@@ -1,11 +1,11 @@
 {
   "group": "semiconductors",
-  "version": 33,
+  "version": 34,
   "seed_hash": "3d29b6c4bf",
   "news_queries": [
-    "semiconductor sector overnight price action",
-    "SOXL premarket sentiment analysis",
-    "Nvidia AMD TSMC overnight news",
+    "semiconductor export controls China US news",
+    "SOXL overnight sentiment analysis",
+    "Nvidia AMD TSMC supply chain news",
     "semiconductor index futures overnight",
     "chip sector mean reversion signals",
     "semiconductor earnings calendar"
@@ -37,31 +37,23 @@
     "USDJPY=X"
   ],
   "news_focus": [
-    "Prioritize immediate overnight price action in Asian proxies (2330.TW, 8035.T) over long-term fundamental narratives.",
-    "Identify 'exhaustion gaps' where SOXL has moved >5% in 24 hours; prioritize mean-reversion over trend continuation in these scenarios.",
-    "Treat weekend/holiday periods as 'neutral' and avoid projecting momentum unless specific, high-impact catalysts (e.g., earnings, major policy shifts) occur."
+    "Prioritize immediate overnight price action in Asian proxies (2330.TW, 8035.T) and US index futures over long-term fundamental AI narratives.",
+    "Identify exhaustion and mean-reversion triggers when SOXL has moved >5% in 24 hours, overriding persistent bullish or bearish sentiment loops.",
+    "Treat weekend/holiday periods as strictly range-bound unless high-impact macro or trade policy catalysts occur."
   ],
-  "news_rules": "Ignore stale earnings reports or recurring geopolitical rhetoric that the market has already digested. If the sector has rallied for 3+ consecutive sessions, prioritize mean-reversion signals (VIX/VXN spikes, RSI-like exhaustion) over bullish news sentiment. Do not assume news-driven 'fundamental support' overrides technical overextension.",
-  "sentiment_rules": "Default to mean-reversion when SOXL is up >10% over 72 hours. If NQ=F is flat or down overnight, do not force a bullish prediction based on 'long-term AI demand'. Use the 12-hour change in 2330.TW as the primary directional lead for the US open; if it diverges from US futures, favor the Asian proxy's signal.",
+  "news_rules": "Ignore stale earnings reports or recurring geopolitical rhetoric that the market has already digested. Give immediate weight to regulatory export curbs or trade policy updates rather than dismissing them as noise. Avoid assuming long-term AI demand overrides multi-day overextension.",
+  "sentiment_rules": "Strictly enforce mean-reversion when SOXL is up or down >10% over 72 hours. Do not chase momentum into extremes. If NQ=F and Asian proxies (2330.TW) diverge from the prevailing US trend, heavily favor the Asian proxy lead for the upcoming session open. Respect volatility compression signals as exhaustion warnings rather than continuous trend fuel.",
   "calibration": {
     "SOXL": {
       "width_multiplier": 1.25,
-      "llm_shift_cap": 0.22
+      "llm_shift_cap": 0.2
     },
     "SOXS": {
       "width_multiplier": 1.2,
-      "llm_shift_cap": 0.22
+      "llm_shift_cap": 0.2
     }
   },
   "changelog": [
-    {
-      "version": 4,
-      "date": "2026-10-12T18:00-04:00",
-      "accuracy_before": {
-        "SOXL": 0.714
-      },
-      "note": "Tuned sentiment and news rules to stop penalizing SOXL after completed regular-session drops, preventing false bearish skews that missed sharp mean-reversion bounces; reduced llm_shift_cap and raised width_multiplier to account for 3X leveraged ETF intraday rebound volatility."
-    },
     {
       "version": 5,
       "date": "2026-10-14T18:00-04:00",
@@ -321,6 +313,15 @@
       },
       "measure": "direction_rate",
       "note": "Reduced llm_shift_cap to prevent over-confident directional flips and added strict mean-reversion rules for overextended rallies (>5% in 24h). Shifted focus to prioritize Asian proxy performance (2330.TW) over stale fundamental narratives to correct the persistent 'buy-the-dip' bias that ignored technical exhaustion."
+    },
+    {
+      "version": 34,
+      "date": "2026-12-23T06:00-05:00",
+      "accuracy_before": {
+        "SOXL": 0.5
+      },
+      "measure": "direction_rate",
+      "note": "Reduced llm_shift_cap to prevent overconfident directional shifts during exhaustion phases and updated news rules/queries to better capture regulatory and export control impacts rather than dismissing them as stale."
     }
   ]
 }
