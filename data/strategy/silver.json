@@ -1,6 +1,6 @@
 {
   "group": "silver",
-  "version": 36,
+  "version": 37,
   "seed_hash": "d4efc01e46",
   "news_queries": [
     "silver futures SI=F price action 12h trend",
@@ -37,29 +37,20 @@
     "GLD"
   ],
   "news_focus": [
-    "Prioritize 12-hour momentum over all other signals: if the 12-hour trend is negative, assume continuation unless a major macro catalyst (e.g., Fed rate decision, CPI print) occurs.",
-    "Ignore 'technical floor' or 'oversold' narratives: these are traps in leveraged silver ETFs. Only pivot if there is a fundamental catalyst.",
-    "Monitor the 'Silver-Dollar Correlation': if DXY is rising, AGQ must be shorted regardless of silver's industrial demand outlook.",
-    "Treat AGQ as a high-beta derivative: if SI=F moves >1.5% in 12 hours, the trend is confirmed; do not attempt to fade it."
+    "Prioritize immediate 12-hour momentum of SI=F over multi-day fundamentals: leveraged silver frequently reverses when short-term momentum shifts, making blind trend-continuation dangerous after multi-day drops.",
+    "Respect technical rebounds and oversold bounces: unlike the previous rule, short-term oversold conditions in AGQ require quicker tactical pivots rather than assuming continuous bleeding.",
+    "Monitor the 'Silver-Dollar Correlation': if DXY is rising, AGQ must be shorted, but verify if the dollar move is already exhausted or priced in.",
+    "Treat AGQ as a high-beta derivative: if SI=F moves >1.5% in 12 hours, respect the directional velocity but avoid over-extending predictions when price action shows exhaustion."
   ],
-  "news_rules": "Stop predicting 'snapbacks' or 'technical rebounds' after consecutive losses. If the news sentiment is negative and the price is falling, maintain a bearish bias. Only pivot to bullish if there is a clear, high-impact fundamental catalyst (e.g., unexpected rate cut, major supply shock).",
-  "sentiment_rules": "If SI=F is trending, align the sentiment score strictly with the trend. Ignore mean-reversion rules entirely unless VIX is stable AND there is a clear divergence between silver and gold (GLD). If VIX is rising, prioritize the 'liquidity drain' rule: sell/short AGQ regardless of silver's technicals.",
+  "news_rules": "Avoid dogmatic trend-following after extended moves; watch for exhaustion gaps and mean-reversion bounces in leveraged silver. If short-term futures show aggressive recovery attempts despite macro headwinds, scale back bearish conviction.",
+  "sentiment_rules": "Do not ignore potential snapbacks after consecutive multi-day losses. Balance the liquidity drain rule with immediate 12-hour price action proxies to capture sharp counter-trend bounces in AGQ.",
   "calibration": {
     "AGQ": {
       "width_multiplier": 1.6,
-      "llm_shift_cap": 0.3
+      "llm_shift_cap": 0.4
     }
   },
   "changelog": [
-    {
-      "version": 7,
-      "date": "2026-10-23T06:00-04:00",
-      "accuracy_before": {
-        "AGQ": 0.45
-      },
-      "measure": "direction_rate",
-      "note": "Increased llm_shift_cap slightly to allow the model to better capture sharp 2x leveraged reversals, and added a specific query on positioning/options to catch intraday whipsaws that previously caused directional misses."
-    },
     {
       "version": 8,
       "date": "2026-10-26T06:00-04:00",
@@ -320,6 +311,15 @@
       },
       "measure": "direction_rate",
       "note": "Reduced llm_shift_cap to prevent over-correction and added strict rules to ignore 'technical floor' narratives, which caused multiple failed mean-reversion predictions. The strategy now mandates trend-following unless a major fundamental catalyst is present."
+    },
+    {
+      "version": 37,
+      "date": "2026-12-24T18:00-05:00",
+      "accuracy_before": {
+        "AGQ": 0.55
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to allow better directional responsiveness and relaxed the rigid anti-rebound rule to capture sharp short-term silver reversals."
     }
   ]
 }

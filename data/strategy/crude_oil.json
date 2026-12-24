@@ -1,14 +1,14 @@
 {
   "group": "crude_oil",
-  "version": 37,
+  "version": 38,
   "seed_hash": "51a25b344f",
   "news_queries": [
-    "WTI crude oil prompt calendar spread Cushing",
-    "EIA crude inventory report consensus vs actual",
-    "Middle East oil supply disruption tanker attack",
+    "WTI crude oil prompt calendar spread Cushing inventory",
     "OPEC crude oil exports production quota compliance",
-    "Refinery crude demand maintenance crack spread",
-    "US dollar index crude oil inverse correlation"
+    "Middle East oil supply disruption tanker attack Strait of Hormuz",
+    "Refinery crude demand maintenance crack spread gasoline heating oil",
+    "US dollar index crude oil inverse correlation",
+    "EIA crude inventory report consensus actual draw build"
   ],
   "news_tickers": [
     "USO",
@@ -37,29 +37,20 @@
     "GC=F"
   ],
   "news_focus": [
-    "Strictly respect oversold rebounds after multi-day sell-offs (>5% drops over 48-72h); avoid chasing bearish sentiment into technical support even if peace or inventory build headlines persist.",
-    "Distinguish between initial headline shock and post-rally exhaustion: when oil rallies >4% over 24-48h on geopolitical disruptions, assume near-term profit-taking and mean-reversion unless fresh physical outages are confirmed in the current 12h window.",
-    "Track prompt calendar spreads (backwardation vs contango) and refined product cracks (RB=F, HO=F) as leading indicators; weakening cracks during a crude rally signal an imminent reversal lower.",
-    "Differentiate weekend/holiday lull drifts from directional trends: absent fresh physical supply loss, weekend gains tend to fade at market open."
+    "Prioritize immediate confirmation of physical supply outages or inventory draws over recycled geopolitical rhetoric or speculative de-escalation headlines.",
+    "Distinguish between initial headline shock and post-rally exhaustion: when oil moves >3% in 24h, aggressively favor mean-reversion unless a verified physical flow disruption expands.",
+    "Track prompt calendar spreads (backwardation vs contango) and refined product cracks (RB=F, HO=F) as primary indicators of physical market tightness.",
+    "Account for weekend and holiday drift patterns where illiquid sessions can create fake directional momentum that snaps back upon regular market open."
   ],
-  "news_rules": "Do not chase multi-day trends at extreme extension. After 3+ consecutive sessions of uniform movement (up or down), heavily bias toward a 12-hour consolidation or mean-reversion bounce. Disregard recycled geopolitical threat headlines that repeat previous days' incident details without new damage.",
-  "sentiment_rules": "Enforce strict mean-reversion rules: if crude has moved >3% over 24h or >6% over 72h, flip the directional bias toward mean reversion unless verified new physical flow stops occurred in the last 12 hours. Do not let sentiment score follow multi-day momentum off a cliff or into blow-off tops.",
+  "news_rules": "Disregard recycled geopolitical threat headlines that repeat previous days' incident details without new physical damage. Do not chase multi-day trends at extreme extension; after 3 consecutive sessions of uniform movement, heavily bias toward consolidation.",
+  "sentiment_rules": "Enforce strict mean-reversion rules: if crude has moved >3% over 24h or >6% over 72h, flip directional bias toward mean reversion unless verified new physical flow stops occurred in the last 12 hours. Do not let sentiment score follow momentum off a cliff or into blow-off tops.",
   "calibration": {
     "USO": {
       "width_multiplier": 1.25,
-      "llm_shift_cap": 0.35
+      "llm_shift_cap": 0.25
     }
   },
   "changelog": [
-    {
-      "version": 8,
-      "date": "2026-10-23T06:00-04:00",
-      "accuracy_before": {
-        "USO": 0.3
-      },
-      "measure": "direction_rate",
-      "note": "Kept current strategy intact while addressing directional misfires by tightening focus on mean-reversion signals during geopolitical exhaustion and counter-headline releases (e.g., sanction waivers)."
-    },
     {
       "version": 9,
       "date": "2026-10-26T06:00-04:00",
@@ -320,6 +311,15 @@
       },
       "measure": "direction_rate",
       "note": "Lowered llm_shift_cap from 0.45 to 0.35 and introduced strict exhaustion and mean-reversion rules to prevent chasing multi-day sell-offs at bottoms (Dec 11-13) and overstaying geopolitical rallies at tops (Dec 18-20, Dec 22)."
+    },
+    {
+      "version": 38,
+      "date": "2026-12-24T18:00-05:00",
+      "accuracy_before": {
+        "USO": 0.4
+      },
+      "measure": "direction_rate",
+      "note": "Reduced llm_shift_cap from 0.35 to 0.25 to prevent over-reacting to noisy headline shifts and false geopolitical de-escalations, while refining news_queries to better capture prompt physical spreads and inventory realities."
     }
   ]
 }
