@@ -1,32 +1,32 @@
-[2026-12-25 11:00:37] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
-[2026-12-25 11:00:42] semiconductors: evidence {'headlines_google_news': 20, 'headlines_finnhub': 12, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 1, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
-[2026-12-25 11:00:42] AI call -> gemini-3.8-flash
-[2026-12-25 11:02:26] gemini-3.8-flash answered in 103s
+[2026-12-25 23:00:40] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
+[2026-12-25 23:00:44] semiconductors: evidence {'headlines_google_news': 29, 'headlines_finnhub': 22, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
+[2026-12-25 23:00:44] AI call -> gemini-3.8-flash
+[2026-12-25 23:01:33] gemini-3.8-flash answered in 49s
 $US10Y: No data found, symbol may be delisted
-[2026-12-25 11:02:30] natural_gas: evidence {'headlines_google_news': 6, 'headlines_finnhub': 4, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 1, 'earnings_until_target': 0, 'market_indicators': 9, 'alpha_vantage_avg_sentiment': 0}
-[2026-12-25 11:02:30] AI call -> gemini-3.8-flash
-[2026-12-25 11:02:32] Gemini gemini-3.8-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2026-12-25 11:02:36] AI call -> gemini-3.7-flash
-[2026-12-25 11:02:40] Gemini gemini-3.7-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2026-12-25 11:02:42] AI call -> gemini-3.5-flash-lite
-[2026-12-25 11:02:43] Gemini gemini-3.5-flash-lite failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2026-12-25 11:02:48] AI call -> gemini-3.1-flash-lite
-[2026-12-25 11:02:49] gemini-3.1-flash-lite answered in 2s
-[2026-12-25 11:02:53] crude_oil: evidence {'headlines_google_news': 9, 'headlines_finnhub': 7, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 1, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
-[2026-12-25 11:02:54] AI call -> gemini-3.1-flash-lite
-[2026-12-25 11:02:56] gemini-3.1-flash-lite answered in 2s
-[2026-12-25 11:02:59] bitcoin: evidence {'headlines_google_news': 18, 'headlines_finnhub': 10, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 1, 'earnings_until_target': 0, 'market_indicators': 8, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
-[2026-12-25 11:03:00] AI call -> gemini-3.1-flash-lite
-[2026-12-25 11:03:05] gemini-3.1-flash-lite answered in 5s
-[2026-12-25 11:03:08] silver: evidence {'headlines_google_news': 10, 'headlines_finnhub': 3, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 1, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
-[2026-12-25 11:03:08] AI call -> gemini-3.1-flash-lite
-[2026-12-25 11:03:12] gemini-3.1-flash-lite answered in 4s
-[2026-12-25 11:03:14] AI call -> gemini-3.1-flash-lite
-[2026-12-25 11:03:16] gemini-3.1-flash-lite answered in 2s
-[2026-12-25 11:03:16] SOXL: 38.38 -> 33.70 - 41.78 (down, conf 0.85)
-[2026-12-25 11:03:16] BOIL: 17.72 -> 16.53 - 18.18 (down, conf 0.70)
-[2026-12-25 11:03:16] USO: 136.91 -> 132.70 - 139.73 (down, conf 0.60)
-[2026-12-25 11:03:16] BTC: 21.41 -> 21.09 - 22.19 (up, conf 0.75)
-[2026-12-25 11:03:16] AGQ: 30.71 -> 28.39 - 33.38 (up, conf 0.65)
-[2026-12-25 11:03:16] AI calls this run: 9, answered by: {'gemini-3.8-flash': 1, 'gemini-3.1-flash-lite': 5}, budget left 917s
-[2026-12-25 11:03:17] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com
+[2026-12-25 23:01:36] natural_gas: evidence {'headlines_google_news': 4, 'headlines_finnhub': 10, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 9, 'alpha_vantage_avg_sentiment': 0}
+[2026-12-25 23:01:36] AI call -> gemini-3.8-flash
+[2026-12-25 23:03:35] Gemini gemini-3.8-flash failed: 504 Deadline expired before operation could complete.
+[2026-12-25 23:03:35] AI call -> gemini-3.7-flash
+[2026-12-25 23:03:37] Gemini gemini-3.7-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-12-25 23:03:41] AI call -> gemini-3.5-flash-lite
+[2026-12-25 23:03:42] gemini-3.5-flash-lite answered in 1s
+[2026-12-25 23:03:46] crude_oil: evidence {'headlines_google_news': 16, 'headlines_finnhub': 18, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
+[2026-12-25 23:03:47] AI call -> gemini-3.5-flash-lite
+[2026-12-25 23:03:48] gemini-3.5-flash-lite answered in 1s
+[2026-12-25 23:03:50] bitcoin: evidence {'headlines_google_news': 24, 'headlines_finnhub': 17, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 8, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
+[2026-12-25 23:03:53] AI call -> gemini-3.5-flash-lite
+[2026-12-25 23:03:54] Gemini gemini-3.5-flash-lite failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2026-12-25 23:03:59] AI call -> gemini-3.1-flash-lite
+[2026-12-25 23:04:01] gemini-3.1-flash-lite answered in 2s
+[2026-12-25 23:04:03] silver: evidence {'headlines_google_news': 11, 'headlines_finnhub': 12, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 12, 'alpha_vantage_avg_sentiment': 0}
+[2026-12-25 23:04:05] AI call -> gemini-3.1-flash-lite
+[2026-12-25 23:04:07] gemini-3.1-flash-lite answered in 2s
+[2026-12-25 23:04:11] AI call -> gemini-3.1-flash-lite
+[2026-12-25 23:04:13] gemini-3.1-flash-lite answered in 2s
+[2026-12-25 23:04:13] SOXL: 38.38 -> 34.00 - 41.41 (down, conf 0.85)
+[2026-12-25 23:04:13] BOIL: 17.72 -> 16.96 - 18.26 (down, conf 0.55)
+[2026-12-25 23:04:13] USO: 136.91 -> 132.70 - 139.73 (down, conf 0.60)
+[2026-12-25 23:04:13] BTC: 21.41 -> 20.46 - 21.74 (down, conf 0.75)
+[2026-12-25 23:04:13] AGQ: 30.71 -> 28.10 - 32.08 (down, conf 0.65)
+[2026-12-25 23:04:13] AI calls this run: 9, answered by: {'gemini-3.8-flash': 1, 'gemini-3.5-flash-lite': 2, 'gemini-3.1-flash-lite': 3}, budget left 865s
+[2026-12-25 23:04:14] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com
