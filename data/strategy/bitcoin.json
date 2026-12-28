@@ -1,53 +1,43 @@
 {
   "group": "bitcoin",
-  "version": 42,
+  "version": 43,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
-    "bitcoin spot 12 hour price change",
-    "bitcoin spot vs etf closing gap",
-    "cme bitcoin futures basis 12h",
-    "bitcoin weekend liquidity volume"
+    "bitcoin spot price 12 hour change",
+    "BTC-USD overnight price action",
+    "bitcoin futures premium vs spot",
+    "crypto exchange net flows 24h"
   ],
   "news_tickers": [
-    "IBIT",
-    "FBTC",
-    "BITO",
     "COIN",
-    "MSTR"
+    "MSTR",
+    "IBIT",
+    "HOOD"
   ],
   "market_indicators": [
     "BTC-USD",
     "BTC=F",
-    "IBIT",
     "ES=F",
     "^VIX",
     "DX-Y.NYB",
     "GC=F",
-    "ETH-USD"
+    "ETH-USD",
+    "SOL-USD"
   ],
   "news_focus": [
-    "The ETF (BTC) is a spot-tracking vehicle whose price must mathematically reflect the exact spot BTC-USD change between the prior ETF close and the current session open.",
-    "Focus exclusively on the exact percentage return of BTC-USD over the specific closed ETF non-trading window (e.g., overnight or weekend).",
-    "Strictly ignore lagging narrative summaries, sentiment indices, and multi-day macro trends that do not directly map to the opening auction delta."
+    "The ETF (BTC) is a spot-tracking vehicle. Its opening price is mechanically determined by the change in the underlying BTC-USD spot price during the ETF's closed hours.",
+    "Ignore all narrative-based news (e.g., 'whale accumulation', 'fear index', 'security breaches', 'macro trade truce') unless they have caused an immediate, measurable shift in the BTC-USD spot price.",
+    "Focus exclusively on the delta between the ETF's last closing price and the current BTC-USD spot price."
   ],
-  "news_rules": "Direction must strictly map to the exact underlying spot BTC-USD movement during the closed ETF window. If spot gained, the prediction must be positive; if spot dropped, it must be negative.",
-  "sentiment_rules": "Sentiment metrics and Fear & Greed indices are disabled as directional inputs to eliminate contrarian false-positives.",
+  "news_rules": "Direction must be determined solely by the BTC-USD spot price movement during the ETF's closed window. If BTC-USD is up, the prediction is up. If BTC-USD is down, the prediction is down. Do not attempt to 'predict' a reversal or 'price in' news sentiment that hasn't moved the spot price.",
+  "sentiment_rules": "Sentiment metrics (Fear & Greed, analyst commentary, news headlines) are strictly prohibited as inputs. They are lagging indicators that frequently contradict the mechanical arbitrage requirement of the ETF.",
   "calibration": {
     "BTC": {
-      "width_multiplier": 1.1,
-      "llm_shift_cap": 0.5
+      "width_multiplier": 0.9,
+      "llm_shift_cap": 0.3
     }
   },
   "changelog": [
-    {
-      "version": 13,
-      "date": "2026-11-04T18:00-05:00",
-      "accuracy_before": {
-        "BTC": 0.55
-      },
-      "measure": "direction_rate",
-      "note": "Adjusted rules to prevent over-indexing on stale bearish news and trailing momentum when markets reach oversold support levels, allowing for more responsive mean-reversion detection."
-    },
     {
       "version": 14,
       "date": "2026-11-05T18:00-05:00",
@@ -308,6 +298,15 @@
       },
       "measure": "direction_rate",
       "note": "Refined news queries to target precise 12-hour spot-to-ETF delta windows and slightly increased llm_shift_cap to ensure the model fully captures strong overnight spot momentum without capping directional shifts."
+    },
+    {
+      "version": 43,
+      "date": "2026-12-28T06:00-05:00",
+      "accuracy_before": {
+        "BTC": 0.45
+      },
+      "measure": "direction_rate",
+      "note": "The strategy was over-relying on narrative-driven sentiment (e.g., 'Extreme Fear' or 'hacks') which led to false contrarian bets. I have stripped out all sentiment-based analysis and forced the model to act as a mechanical arbitrage calculator based strictly on the BTC-USD spot delta."
     }
   ]
 }
