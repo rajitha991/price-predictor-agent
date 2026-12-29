@@ -1,6 +1,6 @@
 {
   "group": "crude_oil",
-  "version": 39,
+  "version": 40,
   "seed_hash": "51a25b344f",
   "news_queries": [
     "WTI crude oil prompt calendar spread Cushing inventory",
@@ -43,23 +43,14 @@
     "Focus on the 'crack spread' (RB=F, HO=F) to determine if the move in crude is supported by actual demand for refined products."
   ],
   "news_rules": "Ignore all geopolitical threat headlines that do not cite a specific, confirmed physical infrastructure outage. If the news is 'rhetoric' or 'threats' without physical damage, assume it is already priced in or irrelevant. If crude has moved >3% in 24h, prioritize mean-reversion regardless of news sentiment.",
-  "sentiment_rules": "Strictly enforce mean-reversion after 3 consecutive sessions of uniform movement. If the market is at an extreme (3% in 24h or 6% in 72h), assume the news is 'priced in' and bias toward the opposite direction. Do not chase momentum into blow-off tops.",
+  "sentiment_rules": "Strictly enforce mean-reversion after 3 consecutive sessions of uniform movement. If the market is at an extreme (3% in 24h or 6% in 72h), assume the news is 'priced in' and bias toward the opposite direction. Do not chase momentum into blow-off tops. If the 12h move is divergent from the 72h trend, favor the 72h trend unless a hard physical supply shock is confirmed.",
   "calibration": {
     "USO": {
       "width_multiplier": 1.25,
-      "llm_shift_cap": 0.2
+      "llm_shift_cap": 0.35
     }
   },
   "changelog": [
-    {
-      "version": 10,
-      "date": "2026-10-27T06:00-04:00",
-      "accuracy_before": {
-        "USO": 0.25
-      },
-      "measure": "direction_rate",
-      "note": "Lowered llm_shift_cap to 0.15 to reduce over-reactive directional shifts and tightened news queries to focus strictly on verified supply impacts rather than repetitive geopolitical noise."
-    },
     {
       "version": 11,
       "date": "2026-10-28T06:00-04:00",
@@ -320,6 +311,15 @@
       },
       "measure": "direction_rate",
       "note": "Reduced llm_shift_cap to prevent over-reaction to noise and tightened news_rules to explicitly ignore non-physical geopolitical rhetoric. Added specific focus on crack spreads and macro indicators (DXY/TNX) to anchor predictions in fundamental data rather than speculative headlines."
+    },
+    {
+      "version": 40,
+      "date": "2026-12-29T06:00-05:00",
+      "accuracy_before": {
+        "USO": 0.45
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to allow for stronger conviction when technical mean-reversion signals conflict with noise. Added a rule to prioritize 72h trends over 12h volatility to prevent over-reacting to intraday geopolitical headlines that lack physical substance."
     }
   ]
 }
