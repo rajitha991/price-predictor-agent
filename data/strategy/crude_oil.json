@@ -1,6 +1,6 @@
 {
   "group": "crude_oil",
-  "version": 40,
+  "version": 41,
   "seed_hash": "51a25b344f",
   "news_queries": [
     "WTI crude oil prompt calendar spread Cushing inventory",
@@ -42,24 +42,15 @@
     "Monitor the DXY (US Dollar Index) and Treasury yields (^TNX) as primary macro-drivers; if oil moves against these, it is likely a temporary anomaly.",
     "Focus on the 'crack spread' (RB=F, HO=F) to determine if the move in crude is supported by actual demand for refined products."
   ],
-  "news_rules": "Ignore all geopolitical threat headlines that do not cite a specific, confirmed physical infrastructure outage. If the news is 'rhetoric' or 'threats' without physical damage, assume it is already priced in or irrelevant. If crude has moved >3% in 24h, prioritize mean-reversion regardless of news sentiment.",
-  "sentiment_rules": "Strictly enforce mean-reversion after 3 consecutive sessions of uniform movement. If the market is at an extreme (3% in 24h or 6% in 72h), assume the news is 'priced in' and bias toward the opposite direction. Do not chase momentum into blow-off tops. If the 12h move is divergent from the 72h trend, favor the 72h trend unless a hard physical supply shock is confirmed.",
+  "news_rules": "Ignore all geopolitical threat headlines that do not cite a specific, confirmed physical infrastructure outage. If the news is 'rhetoric' or 'threats' without physical damage, assume it is already priced in or irrelevant. If crude has moved >3% in 24h, prioritize mean-reversion regardless of news sentiment. If the 12h move is divergent from the 72h trend, favor the 72h trend unless a hard physical supply shock is confirmed.",
+  "sentiment_rules": "Strictly enforce mean-reversion after 3 consecutive sessions of uniform movement. If the market is at an extreme (3% in 24h or 6% in 72h), assume the news is 'priced in' and bias toward the opposite direction. Do not chase momentum into blow-off tops. If the 12h move is divergent from the 72h trend, favor the 72h trend unless a hard physical supply shock is confirmed. Crucially, if geopolitical news is 'rhetoric' without physical damage, treat it as a 'sell the news' event if the price has already rallied.",
   "calibration": {
     "USO": {
       "width_multiplier": 1.25,
-      "llm_shift_cap": 0.35
+      "llm_shift_cap": 0.25
     }
   },
   "changelog": [
-    {
-      "version": 11,
-      "date": "2026-10-28T06:00-04:00",
-      "accuracy_before": {
-        "USO": 0.25
-      },
-      "measure": "direction_rate",
-      "note": "Increased llm_shift_cap to allow stronger directional conviction when clear inventory or momentum signals emerge, and refined news queries to better distinguish between stale geopolitical noise and actual supply-demand changes."
-    },
     {
       "version": 12,
       "date": "2026-10-29T06:00-04:00",
@@ -320,6 +311,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap to allow for stronger conviction when technical mean-reversion signals conflict with noise. Added a rule to prioritize 72h trends over 12h volatility to prevent over-reacting to intraday geopolitical headlines that lack physical substance."
+    },
+    {
+      "version": 41,
+      "date": "2026-12-30T06:00-05:00",
+      "accuracy_before": {
+        "USO": 0.5
+      },
+      "measure": "direction_rate",
+      "note": "Reduced llm_shift_cap to 0.25 to prevent over-reacting to geopolitical noise that often results in 'sell the news' reversals. Added a specific rule to treat non-physical geopolitical rhetoric as a potential 'sell the news' event to avoid chasing rallies that lack fundamental support."
     }
   ]
 }
