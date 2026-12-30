@@ -1,52 +1,39 @@
 {
   "group": "bitcoin",
-  "version": 44,
+  "version": 45,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
     "BTC-USD spot price 12h change",
-    "bitcoin funding rates 24h",
-    "crypto exchange net flows 24h",
-    "BTC-USD price action vs ETF close"
+    "bitcoin spot volume exchange flows",
+    "crypto liquidations long short 12h"
   ],
   "news_tickers": [
     "COIN",
     "IBIT",
-    "MSTR",
-    "GBTC"
+    "MSTR"
   ],
   "market_indicators": [
     "BTC-USD",
     "ETH-USD",
-    "SOL-USD",
     "ES=F",
     "NQ=F",
     "DX-Y.NYB",
-    "^VIX",
-    "GC=F"
+    "^VIX"
   ],
   "news_focus": [
-    "The ETF (BTC) is a spot-tracking vehicle. Its opening price is mechanically determined by the change in the underlying BTC-USD spot price during the ETF's closed hours.",
-    "Ignore all narrative-based news (e.g., 'whale accumulation', 'fear index', 'security breaches', 'macro trade truce') unless they have caused an immediate, measurable shift in the BTC-USD spot price.",
-    "Focus exclusively on the delta between the ETF's last closing price and the current BTC-USD spot price."
+    "The ETF (BTC) purely tracks spot Bitcoin during closed hours. The direction must strictly match the exact 12-hour percentage change of BTC-USD leading up to the US session open.",
+    "Ignore broader macro narratives, exchange exploits, and sentiment surveys unless they directly force a liquidation-driven spot price move in BTC-USD.",
+    "Focus on precise real-time delta between the last ETF close and current BTC-USD spot."
   ],
-  "news_rules": "Direction must be determined solely by the BTC-USD spot price movement during the ETF's closed window. If BTC-USD is up, the prediction is up. If BTC-USD is down, the prediction is down. Do not attempt to 'predict' a reversal or 'price in' news sentiment that hasn't moved the spot price.",
-  "sentiment_rules": "Sentiment metrics (Fear & Greed, analyst commentary, news headlines) are strictly prohibited as inputs. They are lagging indicators that frequently contradict the mechanical arbitrage requirement of the ETF.",
+  "news_rules": "Direction is exclusively a mechanical function of the BTC-USD spot movement over the 12-hour window. If BTC-USD is positive, predict UP. If negative, predict DOWN. Eliminate narrative interpretation.",
+  "sentiment_rules": "Sentiment metrics and fear/greed indices are strictly prohibited as they lag actual price discovery and have consistently misled the directional model.",
   "calibration": {
     "BTC": {
       "width_multiplier": 0.8,
-      "llm_shift_cap": 0.2
+      "llm_shift_cap": 0.3
     }
   },
   "changelog": [
-    {
-      "version": 15,
-      "date": "2026-11-06T18:00-05:00",
-      "accuracy_before": {
-        "BTC": 0.35
-      },
-      "measure": "direction_rate",
-      "note": "Increased llm_shift_cap to 0.55 to allow the predictor to more decisively capture sharp mean-reversion bounces and short squeezes following extreme liquidation events, preventing overly timid directional calls."
-    },
     {
       "version": 16,
       "date": "2026-11-09T06:00-05:00",
@@ -307,6 +294,15 @@
       },
       "measure": "direction_rate",
       "note": "Reduced llm_shift_cap to 0.2 to force the model to stick strictly to the mechanical spot-price delta rather than letting 'sentiment' or 'news' override the math. Removed narrative-heavy tickers and queries to minimize noise."
+    },
+    {
+      "version": 45,
+      "date": "2026-12-30T18:00-05:00",
+      "accuracy_before": {
+        "BTC": 0.5
+      },
+      "measure": "direction_rate",
+      "note": "Streamlined news queries and removed lagging sentiment inputs to enforce a purely mechanical spot-tracking arbitrage strategy based strictly on BTC-USD 12h price delta."
     }
   ]
 }
