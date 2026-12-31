@@ -1,12 +1,12 @@
 {
   "group": "silver",
-  "version": 37,
+  "version": 38,
   "seed_hash": "d4efc01e46",
   "news_queries": [
-    "silver futures SI=F price action 12h trend",
-    "COMEX silver inventory levels change",
-    "US Dollar Index DXY impact on silver",
-    "silver industrial demand vs monetary demand",
+    "silver futures SI=F 12h price action",
+    "COMEX silver warehouse stocks change",
+    "US Dollar Index DXY 12h trend",
+    "silver industrial demand news",
     "silver ETF SLV net flows",
     "silver market sentiment COT report"
   ],
@@ -37,29 +37,20 @@
     "GLD"
   ],
   "news_focus": [
-    "Prioritize immediate 12-hour momentum of SI=F over multi-day fundamentals: leveraged silver frequently reverses when short-term momentum shifts, making blind trend-continuation dangerous after multi-day drops.",
-    "Respect technical rebounds and oversold bounces: unlike the previous rule, short-term oversold conditions in AGQ require quicker tactical pivots rather than assuming continuous bleeding.",
-    "Monitor the 'Silver-Dollar Correlation': if DXY is rising, AGQ must be shorted, but verify if the dollar move is already exhausted or priced in.",
-    "Treat AGQ as a high-beta derivative: if SI=F moves >1.5% in 12 hours, respect the directional velocity but avoid over-extending predictions when price action shows exhaustion."
+    "Prioritize 12-hour momentum of SI=F over macro narratives: the model is over-indexing on 'long-term bearish' headlines while ignoring immediate price-action reversals.",
+    "Identify 'Oversold Snapback' signals: if SI=F has dropped for 3 consecutive sessions, prioritize mean-reversion signals over trend-continuation, even if macro news is negative.",
+    "Monitor the 'Silver-Dollar Divergence': if DXY is rising but silver is holding support, prioritize the silver price action as the leading indicator of a potential trend shift.",
+    "Treat AGQ as a momentum-chasing instrument: if SI=F shows a 12-hour breakout above its 12-hour moving average, ignore bearish macro sentiment and follow the momentum."
   ],
-  "news_rules": "Avoid dogmatic trend-following after extended moves; watch for exhaustion gaps and mean-reversion bounces in leveraged silver. If short-term futures show aggressive recovery attempts despite macro headwinds, scale back bearish conviction.",
-  "sentiment_rules": "Do not ignore potential snapbacks after consecutive multi-day losses. Balance the liquidity drain rule with immediate 12-hour price action proxies to capture sharp counter-trend bounces in AGQ.",
+  "news_rules": "Stop letting long-term bearish macro narratives override short-term price action. If the 12-hour price change of SI=F is positive, the prediction must be bullish regardless of 'hawkish Fed' or 'strong dollar' headlines. Only use macro news to explain the magnitude, not the direction.",
+  "sentiment_rules": "Prioritize 12-hour price momentum over 72-hour sentiment. If the 12-hour move is contrary to the 72-hour trend, assume a reversal is in progress. Do not allow 'historical underperformance' narratives to bias the model toward shorting a market that is currently rallying.",
   "calibration": {
     "AGQ": {
       "width_multiplier": 1.6,
-      "llm_shift_cap": 0.4
+      "llm_shift_cap": 0.6
     }
   },
   "changelog": [
-    {
-      "version": 8,
-      "date": "2026-10-26T06:00-04:00",
-      "accuracy_before": {
-        "AGQ": 0.25
-      },
-      "measure": "direction_rate",
-      "note": "Added crude oil (CL=F) to market indicators to better capture commodity-wide shocks and lowered llm_shift_cap slightly to reduce over-aggressive directional flips during choppy periods."
-    },
     {
       "version": 9,
       "date": "2026-10-27T06:00-04:00",
@@ -320,6 +311,15 @@
       },
       "measure": "direction_rate",
       "note": "Increased llm_shift_cap to allow better directional responsiveness and relaxed the rigid anti-rebound rule to capture sharp short-term silver reversals."
+    },
+    {
+      "version": 38,
+      "date": "2026-12-31T06:00-05:00",
+      "accuracy_before": {
+        "AGQ": 0.55
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to allow the model to more aggressively pivot against its own bearish bias when short-term momentum signals a reversal. Added strict rules to prioritize 12-hour price action over long-term macro narratives, which were causing the model to miss sharp counter-trend rallies."
     }
   ]
 }
