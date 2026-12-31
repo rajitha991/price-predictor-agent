@@ -1,16 +1,18 @@
 {
   "group": "bitcoin",
-  "version": 45,
+  "version": 46,
   "seed_hash": "0bba5ee43f",
   "news_queries": [
-    "BTC-USD spot price 12h change",
-    "bitcoin spot volume exchange flows",
+    "BTC-USD spot price 12h change delta",
+    "bitcoin Coinbase premium exchange flows",
     "crypto liquidations long short 12h"
   ],
   "news_tickers": [
     "COIN",
     "IBIT",
-    "MSTR"
+    "MSTR",
+    "HOOD",
+    "SQ"
   ],
   "market_indicators": [
     "BTC-USD",
@@ -21,28 +23,19 @@
     "^VIX"
   ],
   "news_focus": [
-    "The ETF (BTC) purely tracks spot Bitcoin during closed hours. The direction must strictly match the exact 12-hour percentage change of BTC-USD leading up to the US session open.",
-    "Ignore broader macro narratives, exchange exploits, and sentiment surveys unless they directly force a liquidation-driven spot price move in BTC-USD.",
-    "Focus on precise real-time delta between the last ETF close and current BTC-USD spot."
+    "The ETF purely tracks spot Bitcoin during closed hours. The direction must strictly match the exact 12-hour percentage change of BTC-USD leading up to the US session open.",
+    "Completely ignore lagging fear/greed indices, narrative commentaries, and stale multi-day trend analysis that contradict the immediate 12-hour spot price delta.",
+    "Focus exclusively on the real-time mathematical delta between the previous ETF close and the current underlying BTC-USD spot price."
   ],
-  "news_rules": "Direction is exclusively a mechanical function of the BTC-USD spot movement over the 12-hour window. If BTC-USD is positive, predict UP. If negative, predict DOWN. Eliminate narrative interpretation.",
-  "sentiment_rules": "Sentiment metrics and fear/greed indices are strictly prohibited as they lag actual price discovery and have consistently misled the directional model.",
+  "news_rules": "Direction is exclusively a mechanical function of the BTC-USD spot movement over the 12-hour window. If BTC-USD is positive, predict UP. If negative, predict DOWN. Eliminate narrative interpretation and psychological sentiment weights entirely.",
+  "sentiment_rules": "Sentiment metrics and fear/greed indices are strictly prohibited as they lag actual price discovery and have consistently misled the directional model into false contrarian predictions.",
   "calibration": {
     "BTC": {
       "width_multiplier": 0.8,
-      "llm_shift_cap": 0.3
+      "llm_shift_cap": 0.5
     }
   },
   "changelog": [
-    {
-      "version": 16,
-      "date": "2026-11-09T06:00-05:00",
-      "accuracy_before": {
-        "BTC": 0.5
-      },
-      "measure": "direction_rate",
-      "note": "Lowered the llm_shift_cap to 0.45 to reduce over-reactive directional shifts driven by lagging negative headlines and updated news/sentiment rules to heavily favor immediate price stabilization and support defense over chasing fear."
-    },
     {
       "version": 17,
       "date": "2026-11-10T06:00-05:00",
@@ -303,6 +296,15 @@
       },
       "measure": "direction_rate",
       "note": "Streamlined news queries and removed lagging sentiment inputs to enforce a purely mechanical spot-tracking arbitrage strategy based strictly on BTC-USD 12h price delta."
+    },
+    {
+      "version": 46,
+      "date": "2026-12-31T18:00-05:00",
+      "accuracy_before": {
+        "BTC": 0.5
+      },
+      "measure": "direction_rate",
+      "note": "Increased llm_shift_cap to allow the model to fully commit to clear 12h spot price deltas, and tightened the focus strictly to 12h BTC-USD spot delta while banning lagging sentiment indicators."
     }
   ]
 }
