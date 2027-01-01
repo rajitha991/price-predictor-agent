@@ -1,49 +1,48 @@
-[2027-01-01 11:00:36] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
+[2027-01-01 23:00:33] Alpha Vantage: Thank you for using Alpha Vantage! This is a premium endpoint. You may subscribe to any of the premium plans at https://
 $NQ=F: possibly delisted; no price data found  (period=5d)
 $ES=F: possibly delisted; no price data found  (period=5d)
-[2027-01-01 11:00:40] semiconductors: evidence {'headlines_google_news': 23, 'headlines_finnhub': 17, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0}
-[2027-01-01 11:00:40] AI call -> gemini-3.8-flash
-[2027-01-01 11:00:42] Gemini gemini-3.8-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2027-01-01 11:00:46] AI call -> gemini-3.7-flash
-[2027-01-01 11:00:51] Gemini gemini-3.7-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
-[2027-01-01 11:00:52] AI call -> gemini-3.5-flash-lite
-[2027-01-01 11:00:54] gemini-3.5-flash-lite answered in 1s
+[2027-01-01 23:00:38] semiconductors: evidence {'headlines_google_news': 27, 'headlines_finnhub': 22, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 10, 'alpha_vantage_avg_sentiment': 0}
+[2027-01-01 23:00:38] AI call -> gemini-3.8-flash
+[2027-01-01 23:00:55] gemini-3.8-flash answered in 16s
+[2027-01-01 23:00:55] Google News 'natural gas weather forecast GFS ECMWF 15 day' failed (429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=natural+gas+weather+forecast+GFS+ECMWF+15+day+when%3A1d&hl=en-US&gl=US&ceid=US:en)
+[2027-01-01 23:00:56] Google News 'Henry Hub prompt cash natural gas price' failed (429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=Henry+Hub+prompt+cash+natural+gas+price+when%3A1d&hl=en-US&gl=US&ceid=US:en)
 $NG=F: possibly delisted; no price data found  (period=5d)
 $TTF=F: possibly delisted; no price data found  (period=5d)
 $CL=F: possibly delisted; no price data found  (period=5d)
 $US10Y: No data found, symbol may be delisted
-[2027-01-01 11:00:57] natural_gas: evidence {'headlines_google_news': 2, 'headlines_finnhub': 4, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 6, 'alpha_vantage_avg_sentiment': 0}
-[2027-01-01 11:00:58] AI call -> gemini-3.5-flash-lite
-[2027-01-01 11:01:00] gemini-3.5-flash-lite answered in 1s
+[2027-01-01 23:00:59] natural_gas: evidence {'headlines_google_news': 7, 'headlines_finnhub': 13, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 6, 'alpha_vantage_avg_sentiment': 0}
+[2027-01-01 23:00:59] AI call -> gemini-3.8-flash
+[2027-01-01 23:01:07] gemini-3.8-flash answered in 8s
+[2027-01-01 23:01:08] Google News 'EIA weekly petroleum status report actual vs consensus' failed (429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=EIA+weekly+petroleum+status+report+actual+vs+consensus+when%3A1d&hl=en-US&gl=US&ceid=US:en)
 $BZ=F: possibly delisted; no price data found  (period=5d)
 $RB=F: possibly delisted; no price data found  (period=5d)
 $HO=F: possibly delisted; no price data found  (period=5d)
 $GC=F: possibly delisted; no price data found  (period=5d)
-[2027-01-01 11:01:02] crude_oil: evidence {'headlines_google_news': 1, 'headlines_finnhub': 5, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 6, 'alpha_vantage_avg_sentiment': 0}
-[2027-01-01 11:01:04] AI call -> gemini-3.5-flash-lite
-[2027-01-01 11:01:06] gemini-3.5-flash-lite answered in 1s
-[2027-01-01 11:01:06] Google News 'BTC-USD spot price 12h change delta' failed (429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=BTC-USD+spot+price+12h+change+delta+when%3A1d&hl=en-US&gl=US&ceid=US:en)
-[2027-01-01 11:01:07] Google News 'crypto liquidations long short 12h' failed (429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=crypto+liquidations+long+short+12h+when%3A1d&hl=en-US&gl=US&ceid=US:en)
-[2027-01-01 11:01:08] bitcoin: evidence {'headlines_google_news': 0, 'headlines_finnhub': 6, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 4, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
-[2027-01-01 11:01:10] AI call -> gemini-3.5-flash-lite
-[2027-01-01 11:01:11] gemini-3.5-flash-lite answered in 1s
-[2027-01-01 11:01:12] Google News 'US Dollar Index DXY 12h trend' failed (429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=US+Dollar+Index+DXY+12h+trend+when%3A1d&hl=en-US&gl=US&ceid=US:en)
-[2027-01-01 11:01:13] Google News 'silver ETF SLV net flows' failed (429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=silver+ETF+SLV+net+flows+when%3A1d&hl=en-US&gl=US&ceid=US:en)
+[2027-01-01 23:01:10] crude_oil: evidence {'headlines_google_news': 5, 'headlines_finnhub': 25, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 6, 'alpha_vantage_avg_sentiment': 0}
+[2027-01-01 23:01:10] AI call -> gemini-3.8-flash
+[2027-01-01 23:01:26] gemini-3.8-flash answered in 16s
+[2027-01-01 23:01:27] bitcoin: evidence {'headlines_google_news': 1, 'headlines_finnhub': 17, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 4, 'alpha_vantage_avg_sentiment': 0, 'crypto_fear_greed': 1}
+[2027-01-01 23:01:27] AI call -> gemini-3.8-flash
+[2027-01-01 23:02:14] gemini-3.8-flash answered in 47s
 $SI=F: possibly delisted; no price data found  (period=5d)
 $HG=F: possibly delisted; no price data found  (period=5d)
-[2027-01-01 11:01:15] silver: evidence {'headlines_google_news': 9, 'headlines_finnhub': 3, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 7, 'alpha_vantage_avg_sentiment': 0}
-[2027-01-01 11:01:16] AI call -> gemini-3.5-flash-lite
-[2027-01-01 11:01:18] gemini-3.5-flash-lite answered in 1s
+[2027-01-01 23:02:17] silver: evidence {'headlines_google_news': 11, 'headlines_finnhub': 16, 'headlines_alpha_vantage': 0, 'economic_calendar_recent_and_upcoming': 0, 'earnings_until_target': 0, 'market_indicators': 7, 'alpha_vantage_avg_sentiment': 0}
+[2027-01-01 23:02:17] AI call -> gemini-3.8-flash
+[2027-01-01 23:02:21] Gemini gemini-3.8-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2027-01-01 23:02:23] AI call -> gemini-3.7-flash
+[2027-01-01 23:02:29] Gemini gemini-3.7-flash failed: 503 This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+[2027-01-01 23:02:29] AI call -> gemini-3.5-flash-lite
+[2027-01-01 23:02:33] gemini-3.5-flash-lite answered in 3s
 $NQ=F: possibly delisted; no price data found  (period=5d)
 $NG=F: possibly delisted; no price data found  (period=5d)
 $CL=F: possibly delisted; no price data found  (period=5d)
 $SI=F: possibly delisted; no price data found  (period=5d)
-[2027-01-01 11:01:22] AI call -> gemini-3.5-flash-lite
-[2027-01-01 11:01:24] gemini-3.5-flash-lite answered in 1s
-[2027-01-01 11:01:24] SOXL: 33.42 -> 29.96 - 35.88 (down, conf 0.65)
-[2027-01-01 11:01:24] BOIL: 14.52 -> 13.47 - 15.17 (down, conf 0.55)
-[2027-01-01 11:01:24] USO: 136.30 -> 132.45 - 139.92 (down, conf 0.50)
-[2027-01-01 11:01:24] BTC: 21.70 -> 21.45 - 22.17 (up, conf 0.60)
-[2027-01-01 11:01:24] AGQ: 30.21 -> 27.57 - 32.11 (down, conf 0.55)
-[2027-01-01 11:01:24] AI calls this run: 8, answered by: {'gemini-3.5-flash-lite': 6}, budget left 1031s
-[2027-01-01 11:01:25] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com
+[2027-01-01 23:02:35] AI call -> gemini-3.5-flash-lite
+[2027-01-01 23:02:37] gemini-3.5-flash-lite answered in 1s
+[2027-01-01 23:02:37] SOXL: 33.42 -> 30.17 - 36.09 (down, conf 0.60)
+[2027-01-01 23:02:37] BOIL: 14.52 -> 13.47 - 15.01 (down, conf 0.65)
+[2027-01-01 23:02:37] USO: 136.30 -> 132.58 - 141.42 (up, conf 0.55)
+[2027-01-01 23:02:37] BTC: 21.70 -> 21.03 - 21.98 (down, conf 0.80)
+[2027-01-01 23:02:37] AGQ: 30.21 -> 28.06 - 33.00 (up, conf 0.60)
+[2027-01-01 23:02:37] AI calls this run: 8, answered by: {'gemini-3.8-flash': 4, 'gemini-3.5-flash-lite': 2}, budget left 954s
+[2027-01-01 23:02:38] email sent to rajitha.ammu@gmail.com, nc_rohith@yahoo.com
